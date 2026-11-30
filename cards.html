@@ -1330,6 +1330,16 @@ details.ym-subj>summary small{font-weight:600;color:var(--mute);font-size:12.5px
 .c-copy-btn.copied, .c-copy-tag.copied{color:var(--c-green, #30D158);}
 .c-copy-btn.copied .ic-copy, .c-copy-tag.copied .ic-copy{display:none;}
 .c-copy-btn.copied .ic-check, .c-copy-tag.copied .ic-check{display:inline-block !important;}
+/* ── TTS (음성 읽기 · 따라 읽기 하이라이트 · 미니 컨트롤 바) ── */
+#btnTtsFront.active{color:var(--c-acc,#007AFF);background:var(--c-acc-tint,rgba(0,122,255,.14));animation:ttsPulse 1.8s ease-in-out infinite;}
+@keyframes ttsPulse{0%,100%{box-shadow:0 0 0 0 rgba(0,122,255,.28);}50%{box-shadow:0 0 0 5px rgba(0,122,255,0);}}
+#ttsBar{display:none;align-items:center;gap:6px;padding:6px 14px;margin:0 0 2px;background:var(--c-fill);border-bottom:1px solid var(--c-sep);font-size:12px;color:var(--c-sec);flex-wrap:wrap;}
+#ttsBar.on{display:flex;}
+.tts-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:26px;padding:0 9px;border:0;border-radius:var(--r-pill,999px);background:var(--c-card);color:var(--c-label);font-size:12px;font-weight:600;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.06);}
+.tts-btn:hover{opacity:.85;}
+.tts-btn.on{background:var(--c-acc,#007AFF);color:#fff;}
+.tts-status{margin-left:auto;font-size:11px;color:var(--c-sec);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px;}
+.tts-speaking{background:color-mix(in srgb,var(--c-acc,#007AFF) 12%,transparent) !important;box-shadow:inset 3px 0 0 var(--c-acc,#007AFF);border-radius:8px;transition:background .18s ease, box-shadow .18s ease;}
 .last-action-chip{background:var(--c-fill);color:var(--c-label);border-radius:10px;padding:2px 8px;font-size:11px;font-weight:500;display:inline-flex;align-items:center;gap:4px;cursor:pointer;border:none;flex:0 0 auto;white-space:nowrap;user-select:none;-webkit-user-select:none;transition:transform .1s, background .15s;}
 .last-action-chip:active{transform:scale(0.94);background:var(--c-fill-hi,rgba(120,120,128,0.22));}
 .last-action-chip .lac-dot{width:6px;height:6px;border-radius:50%;flex:0 0 auto;}
@@ -3549,7 +3559,14 @@ details.gr-fold[open]>summary .s2-chev{transform:rotate(90deg);}
         <!-- 🔴 디자인 이식 09-24: 카드 = 위아래 반반. 답면 내용은 **앞면에서도 미리 채워 visibility:hidden**으로 깔고 가림 면으로 덮는다 →
              앞면↔답면에서 질문·선·버튼이 1px도 안 움직인다(디자인_언어 §1-1 · §7.1). 가림은 visibility라 글자가 선택·낭독되지 않는다. -->
         <div id="card">
-          <div id="cHead"><div class="c-head-top"><div id="cScope"></div><div id="phaseLine"></div></div><div class="c-head-sub" id="cHeadSub"><span id="lastActionChip" class="last-action-chip" style="display:none;" title="직전 채점 (탭하면 되돌리기)"></span><span id="solveStudyChip" class="sc-badge"></span><div class="c-upper-act"><a id="btnPdfFront" class="c-pdf-btn" href="#" target="_blank" title="문제 PDF 열기" style="display:none;">문제 PDF ↗</a><button type="button" class="c-copy-btn c-gpt-btn" id="btnGptFront" title="ChatGPT 앱 열기" aria-label="ChatGPT 앱 열기"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1683a.071.071 0 0 1 .038.052v5.5826a4.5045 4.5045 0 0 1-4.4945 4.4947zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4998 4.4998 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1683a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.8956zm16.0993 3.8558L12.5973 8.3829l2.02-1.1636a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.402-.6862zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L8.909 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4998 4.4998 0 0 1 6.6802 4.6604v.0001zm-4.4664 4.3713L10.1504 9.7348 12.0142 8.66l5.834 3.3685-1.8638 1.0709zm-2.006 1.1541L12 15.3401l-5.834-3.3685 1.8638-1.0709 3.834 2.2132v2.1378z"/></svg></button><button type="button" class="c-copy-btn" id="btnCopyFront" title="카드 내용 복사" aria-label="카드 내용 복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;"><path d="M20 6 9 17l-5-5"/></svg></button><button type="button" class="c-copy-btn" id="btnEditCard" title="카드 내용 수정 (e)" aria-label="카드 내용 수정" onclick="openCardEditor()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px;"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button><button type="button" class="c-copy-btn" id="btnToggleSplit" title="좌우 분할 / 상하 배치 전환" aria-label="레이아웃 전환"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:15px;height:15px;"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18"/></svg></button></div></div></div>
+          <div id="cHead"><div class="c-head-top"><div id="cScope"></div><div id="phaseLine"></div></div><div class="c-head-sub" id="cHeadSub"><span id="lastActionChip" class="last-action-chip" style="display:none;" title="직전 채점 (탭하면 되돌리기)"></span><span id="solveStudyChip" class="sc-badge"></span><div class="c-upper-act"><a id="btnPdfFront" class="c-pdf-btn" href="#" target="_blank" title="문제 PDF 열기" style="display:none;">문제 PDF ↗</a><button type="button" class="c-copy-btn c-gpt-btn" id="btnGptFront" title="ChatGPT 앱 열기" aria-label="ChatGPT 앱 열기"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1683a.071.071 0 0 1 .038.052v5.5826a4.5045 4.5045 0 0 1-4.4945 4.4947zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4998 4.4998 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1683a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.8956zm16.0993 3.8558L12.5973 8.3829l2.02-1.1636a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.402-.6862zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L8.909 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4998 4.4998 0 0 1 6.6802 4.6604v.0001zm-4.4664 4.3713L10.1504 9.7348 12.0142 8.66l5.834 3.3685-1.8638 1.0709zm-2.006 1.1541L12 15.3401l-5.834-3.3685 1.8638-1.0709 3.834 2.2132v2.1378z"/></svg></button><button type="button" class="c-copy-btn" id="btnCopyFront" title="카드 내용 복사" aria-label="카드 내용 복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;"><path d="M20 6 9 17l-5-5"/></svg></button><button type="button" class="c-copy-btn" id="btnEditCard" title="카드 내용 수정 (e)" aria-label="카드 내용 수정" onclick="openCardEditor()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px;"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button><button type="button" class="c-copy-btn" id="btnTtsFront" title="음성으로 읽기 (R)" aria-label="음성으로 읽기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:15px;height:15px;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button><button type="button" class="c-copy-btn" id="btnToggleSplit" title="좌우 분할 / 상하 배치 전환" aria-label="레이아웃 전환"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:15px;height:15px;"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18"/></svg></button></div></div></div>
+          <div id="ttsBar" role="region" aria-label="음성 읽기 제어">
+            <button type="button" class="tts-btn" id="ttsPauseBtn" title="일시정지/재개">⏸ 일시정지</button>
+            <button type="button" class="tts-btn" id="ttsStopBtn" title="정지">⏹ 정지</button>
+            <button type="button" class="tts-btn" id="ttsRateBtn" title="배속 변경">1.1x</button>
+            <button type="button" class="tts-btn" id="ttsLoopBtn" title="질문→대기→정답·해설→다음 카드 자동 진행">연속듣기 OFF</button>
+            <span class="tts-status" id="ttsStatus"></span>
+          </div>
           <div id="cardScroll"><div id="cSplit">
             <div id="cUpper">
               <div class="c-imgs front" id="cImgF"></div>
@@ -4221,6 +4238,15 @@ details.gr-fold[open]>summary .s2-chev{transform:rotate(90deg);}
     <div class="tgl-row"><span>여백 눌러도 정답 보기</span><div class="tgl" id="tglZtap"></div></div>
     <div class="tgl-row"><span>스와이프 채점</span><div class="tgl" id="tglSwipe"></div></div>
     <div class="tgl-row"><span>키보드 단축키</span><div class="tgl" id="tglKbd"></div></div>
+  </div>
+  <div class="field"><label>음성 읽기 (TTS)</label>
+    <div class="set-row"><span>카드 넘기면 자동 읽기</span><div class="seg" id="ttsAutoSeg"><button data-ta="off">끄기</button><button data-ta="front">앞면</button><button data-ta="loop">연속</button></div></div>
+    <div class="rng-row" style="margin-top:8px"><span>읽기 속도</span><span class="rng-v" id="ttsRateVal">1.1x</span></div>
+    <input class="rng" id="ttsRateRange" type="range" min="0.8" max="2.0" step="0.1" value="1.1">
+    <div class="rng-ends"><span>천천히 0.8x</span><span>빠르게 2.0x</span></div>
+    <div class="set-row" style="margin-top:8px"><span>목소리</span><select id="ttsVoiceSel" style="max-width:170px;font-size:13px;padding:4px 8px;border-radius:8px;border:1px solid var(--c-sep);background:var(--c-card);color:var(--c-label)"><option value="">시스템 기본 (한국어)</option></select></div>
+    <div class="tgl-row"><span>선지(①~⑤)도 함께 읽기</span><div class="tgl" id="tglTtsChoices"></div></div>
+    <div class="tgl-row"><span>괄호 안 영문 건너뛰기</span><div class="tgl" id="tglTtsSkipEn"></div></div>
   </div>
   <div class="field"><label>스터디</label>
     <div id="scBox"></div>
@@ -15942,6 +15968,7 @@ document.addEventListener('keydown',e=>{
   if(k==='/'){ e.preventDefault(); go('scrList'); $('qSearch').focus(); return; }
   if(k==='h'){ e.preventDefault(); push(); go('scrHome'); return; }
   if(!$('scrSolve').classList.contains('on'))return;
+  if(k==='r'){ e.preventDefault(); if(typeof ttsToggle==='function') ttsToggle(); return; }
   if($('summary').style.display!=='none'){          // 요약 화면 = Enter/Space가 [다음]
     if(k===' '||k==='enter'){ e.preventDefault(); const b=$('smNew'); if(b)b.click(); }
     return;
@@ -19068,6 +19095,363 @@ $('ovlImg').onclick=closeImg;
     requestAnimationFrame(fitCard); return r; };
   const _s2=showCard; showCard=function(){ const Z=$('cardZone'); Z.classList.remove('anchored'); $('card').style.marginTop=''; return _s2.apply(this,arguments); }; }
 
+/* ═══════════════ TTS (음성 읽기 · 따라 읽기 하이라이트 · 연속 듣기) ═══════════════ */
+(function(){
+  const K_TTS = 'cards_tts_cfg_v1';
+  const RATES = [0.9, 1.0, 1.1, 1.25, 1.4, 1.6, 1.8];
+  let cfg = { autoMode: 'off', rate: 1.1, voiceURI: '', readChoices: true, skipParenEn: true };
+  try {
+    const saved = JSON.parse(lsGet(K_TTS) || 'null');
+    if (saved && typeof saved === 'object') cfg = Object.assign(cfg, saved);
+  } catch (e) {}
+  function saveCfg() { lsSet(K_TTS, JSON.stringify(cfg)); }
+
+  const synth = window.speechSynthesis || null;
+  let sessionId = 0;
+  let playing = false;
+  let paused = false;
+  let loopTimer = null;
+  let activeEl = null;
+
+  function clearHighlight() {
+    if (activeEl) { activeEl.classList.remove('tts-speaking'); activeEl = null; }
+    document.querySelectorAll('.tts-speaking').forEach(el => el.classList.remove('tts-speaking'));
+  }
+  function setHighlight(el) {
+    clearHighlight();
+    if (!el) return;
+    activeEl = el;
+    el.classList.add('tts-speaking');
+    try { el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+  }
+
+  function syncUi() {
+    const btn = $('btnTtsFront');
+    const bar = $('ttsBar');
+    const pBtn = $('ttsPauseBtn');
+    const rBtn = $('ttsRateBtn');
+    const lBtn = $('ttsLoopBtn');
+    if (btn) btn.classList.toggle('active', playing);
+    if (bar) bar.classList.toggle('on', playing);
+    if (pBtn) pBtn.textContent = paused ? '▶ 재개' : '⏸ 일시정지';
+    if (rBtn) rBtn.textContent = Number(cfg.rate).toFixed(1).replace(/\.0$/, '') + 'x';
+    if (lBtn) {
+      const isLoop = cfg.autoMode === 'loop';
+      lBtn.classList.toggle('on', isLoop);
+      lBtn.textContent = isLoop ? '연속듣기 ON' : '연속듣기 OFF';
+    }
+  }
+
+  function syncSettingsUi() {
+    document.querySelectorAll('#ttsAutoSeg button').forEach(b => b.classList.toggle('on', b.dataset.ta === cfg.autoMode));
+    const rv = $('ttsRateVal'), rr = $('ttsRateRange');
+    if (rv) rv.textContent = Number(cfg.rate).toFixed(1) + 'x';
+    if (rr) rr.value = String(cfg.rate);
+    const tc = $('tglTtsChoices'), te = $('tglTtsSkipEn');
+    if (tc) tc.classList.toggle('on', !!cfg.readChoices);
+    if (te) te.classList.toggle('on', !!cfg.skipParenEn);
+  }
+
+  function populateVoices() {
+    const sel = $('ttsVoiceSel');
+    if (!sel || !synth) return;
+    const voices = synth.getVoices() || [];
+    const koVoices = voices.filter(v => /^ko/i.test(v.lang));
+    const list = koVoices.length ? koVoices : voices.slice(0, 20);
+    const prev = cfg.voiceURI;
+    sel.innerHTML = '<option value="">시스템 기본 (한국어)</option>';
+    list.forEach(v => {
+      const opt = document.createElement('option');
+      opt.value = v.voiceURI;
+      opt.textContent = `${v.name} (${v.lang})`;
+      if (v.voiceURI === prev) opt.selected = true;
+      sel.appendChild(opt);
+    });
+  }
+  if (synth) {
+    populateVoices();
+    if (typeof synth.onvoiceschanged !== 'undefined') synth.onvoiceschanged = populateVoices;
+  }
+
+  function pickVoice() {
+    if (!synth) return null;
+    const voices = synth.getVoices() || [];
+    if (cfg.voiceURI) {
+      const found = voices.find(v => v.voiceURI === cfg.voiceURI);
+      if (found) return found;
+    }
+    const ko = voices.filter(v => /^ko/i.test(v.lang));
+    if (!ko.length) return null;
+    return ko.find(v => /SunHi|Google|Yuna|Sora|Natural/i.test(v.name)) || ko[0];
+  }
+
+  function cleanText(raw, isChoice) {
+    let t = String(raw || '').replace(/<[^>]+>/g, ' ')
+      .replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+    if (cfg.skipParenEn) {
+      // 한국어 글자가 없는 영문/기호 위주 괄호 병기 제거 (예: (efficiency))
+      t = t.replace(/\(([A-Za-z0-9\s.,;:'"\/\-+&]+)\)/g, '');
+    }
+    const numMap = { '①':'1번 ', '②':'2번 ', '③':'3번 ', '④':'4번 ', '⑤':'5번 ' };
+    t = t.replace(/[①②③④⑤]/g, m => isChoice ? '' : numMap[m]);
+    t = t.replace(/^ㄱ[\.\s]/, '기역. ').replace(/^ㄴ[\.\s]/, '니은. ').replace(/^ㄷ[\.\s]/, '디귿. ')
+         .replace(/^ㄹ[\.\s]/, '리을. ').replace(/^ㅁ[\.\s]/, '미음. ');
+    return t.replace(/\s+/g, ' ').trim();
+  }
+
+  function splitSentences(text, maxLen) {
+    const clean = cleanText(text, false);
+    if (!clean) return [];
+    const parts = clean.split(/(?<=[.!?다요음임함]\s)/);
+    const chunks = [];
+    let curBuf = '';
+    for (const p of parts) {
+      if ((curBuf + ' ' + p).trim().length > (maxLen || 160) && curBuf) {
+        chunks.push(curBuf.trim());
+        curBuf = p;
+      } else {
+        curBuf = (curBuf + ' ' + p).trim();
+      }
+    }
+    if (curBuf.trim()) chunks.push(curBuf.trim());
+    return chunks;
+  }
+
+  function ttsStop() {
+    sessionId++;
+    if (loopTimer) { clearTimeout(loopTimer); loopTimer = null; }
+    playing = false;
+    paused = false;
+    clearHighlight();
+    if ($('ttsStatus')) $('ttsStatus').textContent = '';
+    if (synth) { try { synth.cancel(); } catch (e) {} }
+    syncUi();
+  }
+
+  function speakQueue(items, onDone) {
+    if (!synth) {
+      if (typeof toast === 'function') toast('이 브라우저는 음성 읽기를 지원하지 않아요');
+      return;
+    }
+    ttsStop();
+    if (!items.length) return;
+    const myId = ++sessionId;
+    playing = true;
+    paused = false;
+    syncUi();
+
+    const voice = pickVoice();
+    let idx = 0;
+
+    function next() {
+      if (myId !== sessionId) return;
+      if (idx >= items.length) {
+        clearHighlight();
+        if (onDone) { onDone(myId); }
+        else { playing = false; paused = false; syncUi(); }
+        return;
+      }
+      const item = items[idx++];
+      if (!item.text) { next(); return; }
+      const u = new SpeechSynthesisUtterance(item.text);
+      u.lang = (voice && voice.lang) || 'ko-KR';
+      if (voice) u.voice = voice;
+      u.rate = Number(cfg.rate) || 1.1;
+      u.onstart = () => {
+        if (myId !== sessionId) return;
+        setHighlight(item.el || null);
+        if ($('ttsStatus')) $('ttsStatus').textContent = item.label || '';
+      };
+      u.onend = () => { if (myId === sessionId) next(); };
+      u.onerror = () => { if (myId === sessionId) next(); };
+      try { synth.speak(u); } catch (e) { next(); }
+    }
+    next();
+  }
+
+  function buildFrontItems(c) {
+    const items = [];
+    const qNum = c.qid ? `문제 ${Number(c.qid) || c.qid}번. ` : '';
+    const stemEl = document.querySelector('#cFront .mcq-stem') || $('cFront');
+    const stemRaw = c.stemText || (stemEl ? stemEl.textContent : '');
+    const stemChunks = splitSentences(qNum + stemRaw, 160);
+    stemChunks.forEach((chunk, i) => {
+      items.push({ text: chunk, el: stemEl, label: i === 0 ? '질문 읽는 중' : '질문 계속' });
+    });
+
+    const stmtEls = document.querySelectorAll('#cFront .mcq-statement-item');
+    if (stmtEls.length) {
+      stmtEls.forEach((el, i) => {
+        const badge = el.querySelector('.mcq-stmt-badge')?.textContent?.trim() || '';
+        const txt = el.querySelector('.mcq-stmt-text')?.textContent?.trim() || el.textContent.trim();
+        const prefix = badge ? `${cleanText(badge + '. ', false)} ` : '';
+        items.push({ text: prefix + cleanText(txt, false), el, label: `보기 ${i + 1}/${stmtEls.length}` });
+      });
+    }
+
+    if (cfg.readChoices) {
+      const optEls = document.querySelectorAll('#cFront .mcq-option');
+      if (optEls.length) {
+        optEls.forEach((btn, i) => {
+          const num = btn.dataset.original || (i + 1);
+          const txt = btn.querySelector('.mcq-choice-text')?.textContent || btn.textContent;
+          const cleaned = cleanText(txt, true);
+          if (cleaned) items.push({ text: `${num}번. ${cleaned}`, el: btn, label: `선지 ${i + 1}/${optEls.length}` });
+        });
+      } else if (Array.isArray(c.choices)) {
+        c.choices.forEach((ch, i) => {
+          const cleaned = cleanText(ch, true);
+          if (cleaned) items.push({ text: `${i + 1}번. ${cleaned}`, el: $('cFront'), label: `선지 ${i + 1}/${c.choices.length}` });
+        });
+      }
+    }
+    return items;
+  }
+
+  function buildBackItems(c) {
+    const items = [];
+    const ansNum = c.correct;
+    let ansText = '';
+    if (ansNum && Array.isArray(c.choices) && c.choices[ansNum - 1]) {
+      ansText = cleanText(c.choices[ansNum - 1], true);
+    } else if (c.back) {
+      ansText = cleanText(c.back, false);
+    }
+    const ansEl = $('cBack') || $('cAnsIn');
+    if (ansNum) {
+      items.push({ text: `정답은 ${ansNum}번입니다. ${ansText}`, el: ansEl, label: `정답 ${ansNum}번` });
+    } else if (ansText) {
+      items.push({ text: `정답. ${ansText}`, el: ansEl, label: '정답' });
+    }
+    const expRaw = c.explanationText || c.note || '';
+    const expEl = ($('cNote') && $('cNote').classList.contains('on')) ? $('cNote') : $('cAnsIn');
+    const expChunks = splitSentences(expRaw, 160);
+    expChunks.forEach((chunk, i) => {
+      items.push({ text: (i === 0 ? '해설. ' : '') + chunk, el: expEl, label: `해설 ${i + 1}/${expChunks.length}` });
+    });
+    return items;
+  }
+
+  function playFront() {
+    const c = typeof cur === 'function' ? cur() : null;
+    if (!c) return;
+    const items = buildFrontItems(c);
+    speakQueue(items, (myId) => {
+      if (myId !== sessionId) return;
+      if (cfg.autoMode === 'loop' && !revealed) {
+        if ($('ttsStatus')) $('ttsStatus').textContent = '잠시 생각 중...';
+        loopTimer = setTimeout(() => {
+          if (myId !== sessionId) return;
+          if (!revealed && typeof reveal === 'function') reveal();
+        }, 2200);
+      } else {
+        playing = false; paused = false; syncUi();
+      }
+    });
+  }
+
+  function playBack() {
+    const c = typeof cur === 'function' ? cur() : null;
+    if (!c) return;
+    const items = buildBackItems(c);
+    if (!items.length) {
+      playing = false; paused = false; syncUi();
+      return;
+    }
+    speakQueue(items, (myId) => {
+      if (myId !== sessionId) return;
+      if (cfg.autoMode === 'loop') {
+        if ($('ttsStatus')) $('ttsStatus').textContent = '다음 카드로 이동...';
+        loopTimer = setTimeout(() => {
+          if (myId !== sessionId) return;
+          if (typeof queue !== 'undefined' && typeof qPos !== 'undefined') {
+            qPos++;
+            if (typeof updateUndo === 'function') updateUndo();
+            showCard();
+          }
+        }, 1800);
+      } else {
+        playing = false; paused = false; syncUi();
+      }
+    });
+  }
+
+  window.ttsToggle = function() {
+    if (playing) { ttsStop(); return; }
+    if (revealed) playBack();
+    else playFront();
+  };
+  window.ttsStop = ttsStop;
+
+  // UI 버튼 바인딩
+  if ($('btnTtsFront')) $('btnTtsFront').onclick = (e) => { e.stopPropagation(); window.ttsToggle(); };
+  if ($('ttsStopBtn')) $('ttsStopBtn').onclick = ttsStop;
+  if ($('ttsPauseBtn')) $('ttsPauseBtn').onclick = () => {
+    if (!synth || !playing) return;
+    if (paused) { synth.resume(); paused = false; }
+    else { synth.pause(); paused = true; }
+    syncUi();
+  };
+  if ($('ttsRateBtn')) $('ttsRateBtn').onclick = () => {
+    const idx = RATES.findIndex(r => Math.abs(r - cfg.rate) < 0.05);
+    cfg.rate = RATES[(idx + 1) % RATES.length];
+    saveCfg(); syncUi(); syncSettingsUi();
+  };
+  if ($('ttsLoopBtn')) $('ttsLoopBtn').onclick = () => {
+    cfg.autoMode = cfg.autoMode === 'loop' ? 'off' : 'loop';
+    saveCfg(); syncUi(); syncSettingsUi();
+  };
+
+  // 설정 시트 바인딩
+  document.querySelectorAll('#ttsAutoSeg button').forEach(b => {
+    b.onclick = () => { cfg.autoMode = b.dataset.ta; saveCfg(); syncSettingsUi(); syncUi(); };
+  });
+  if ($('ttsRateRange')) $('ttsRateRange').oninput = (e) => {
+    cfg.rate = parseFloat(e.target.value) || 1.1;
+    saveCfg(); syncSettingsUi(); syncUi();
+  };
+  if ($('ttsVoiceSel')) $('ttsVoiceSel').onchange = (e) => {
+    cfg.voiceURI = e.target.value; saveCfg();
+  };
+  if ($('tglTtsChoices')) $('tglTtsChoices').onclick = () => {
+    cfg.readChoices = !cfg.readChoices; saveCfg(); syncSettingsUi();
+  };
+  if ($('tglTtsSkipEn')) $('tglTtsSkipEn').onclick = () => {
+    cfg.skipParenEn = !cfg.skipParenEn; saveCfg(); syncSettingsUi();
+  };
+  syncSettingsUi();
+
+  // 카드 생명주기 연동
+  const _showCard = showCard;
+  showCard = function() {
+    ttsStop();
+    const r = _showCard.apply(this, arguments);
+    if (cfg.autoMode !== 'off' && $('scrSolve').classList.contains('on') && $('summary').style.display === 'none') {
+      setTimeout(() => { if (!revealed && cur()) playFront(); }, 150);
+    }
+    return r;
+  };
+  const _reveal = reveal;
+  reveal = function() {
+    const wasPlaying = playing;
+    const r = _reveal.apply(this, arguments);
+    if (cfg.autoMode === 'loop' || wasPlaying) {
+      setTimeout(() => { if (revealed && cur()) playBack(); }, 150);
+    }
+    return r;
+  };
+  const _go = go;
+  go = function(id) {
+    if (id !== 'scrSolve') ttsStop();
+    return _go.apply(this, arguments);
+  };
+  const _pauseSession = pauseSession;
+  pauseSession = function() {
+    ttsStop();
+    return _pauseSession.apply(this, arguments);
+  };
+  window.addEventListener('pagehide', ttsStop);
+})();
 </script>
 <div id="mgmtLightbox" onclick="this.classList.remove('show')"><img id="mgmtLbImg" src="" alt="확대"></div>
 
