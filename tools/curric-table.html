@@ -336,7 +336,7 @@ body.cloze-on .cloze.revealed {
     <div class="ctrl-row">
       <div class="chips" id="chipBar"></div>
       <div class="search-box">
-        <input id="qSearch" type="search" placeholder="키워드 · 학자 · 문제번호(예: 0215) 검색">
+        <input id="qSearch" type="search" name="curric_q_filter" autocomplete="off" autocapitalize="off" spellcheck="false" readonly onfocus="this.removeAttribute('readonly')" placeholder="키워드 · 학자 · 문제번호(예: 0215) 검색">
       </div>
     </div>
   </div>
@@ -356,7 +356,7 @@ body.cloze-on .cloze.revealed {
     </p>
     <div>
       <label for="aiKeyIn">Gemini API Key</label>
-      <input id="aiKeyIn" type="password" placeholder="AIza...">
+      <input id="aiKeyIn" type="text" name="gemini_api_key_byok" autocomplete="off" spellcheck="false" style="-webkit-text-security:disc" placeholder="AIza...">
     </div>
     <div>
       <label for="aiModelIn">모델</label>
@@ -520,6 +520,8 @@ async function loadAll() {
       liveLogs = entries;
     } catch(e) {}
   }
+  $('qSearch').value = '';
+  query = '';
   render();
 }
 
@@ -858,6 +860,8 @@ function switchTab(t) {
   curTab = t; curFilter = 'all';
   $('tabAll').classList.toggle('on', t === 'all');
   $('tabAgain').classList.toggle('on', t === 'again');
+  $('qSearch').value = '';
+  query = '';
   render();
 }
 $('tabAll').onclick = () => switchTab('all');
