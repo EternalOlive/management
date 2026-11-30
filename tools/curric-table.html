@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>전수환 경영학 — 내용 체계표 &amp; 개념학습</title>
+<script>
+try{
+  var _t=localStorage.getItem('cards_theme_v1');
+  _t=_t==='b'?'dark':_t==='c'?'paper':_t;
+  if(_t&&_t!=='auto') document.documentElement.dataset.theme=_t;
+  var _l=localStorage.getItem('cards_light_v1');
+  if(_l) document.documentElement.dataset.light=_l;
+}catch(e){}
+</script>
+<style>
+:root {
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --t-large: 30px;  --t-large-lh: 38px;
+  --t-title2: 22px; --t-title2-lh: 28px;
+  --t-title3: 19px; --t-title3-lh: 25px;
+  --t-body: 16px;   --t-body-lh: 24px;
+  --t-sub: 14px;    --t-sub-lh: 20px;
+  --t-foot: 13px;   --t-foot-lh: 18px;
+  --t-cap: 12px;    --t-cap-lh: 16px;
+
+  --r-card: 26px;
+  --r-panel: 22px;
+  --r-group: 20px;
+  --r-tile: 16px;
+  --r-cell: 12px;
+  --r-pill: 999px;
+
+  --sp-m: 20px;
+  --read-max: 980px;
+}
+@media (max-width: 600px) {
+  :root { --sp-m: 14px; --t-large: 24px; --t-large-lh: 32px; --t-body: 15px; --t-body-lh: 22px; }
+}
+
+:root, :root[data-theme="white"] {
+  color-scheme: light;
+  --c-bg: #F2F2F7; --c-card: #FFFFFF; --c-fill: #EFEFF4; --c-tile: #FFFFFF;
+  --c-label: #1D1D1F; --c-sec: #6E6E73; --c-ter: #8E8E93; --c-sep: #E3E3E8;
+  --c-glass: rgba(255,255,255,.82); --c-glass-ring: rgba(0,0,0,.06);
+  --sh-card: 0 1px 3px rgba(0,0,0,.04);
+  --c-acc: #007AFF; --c-acc-tint: rgba(0,122,255,.10);
+  --c-again: #D1453B; --c-again-bg: rgba(209,69,59,.11);
+  --c-good: #2A8A52; --c-good-bg: rgba(42,138,82,.13);
+  --c-hard: #C7731A; --c-hard-bg: rgba(199,115,26,.13);
+}
+:root[data-theme="paper"], :root:not([data-theme])[data-light="paper"], :root:not([data-theme]):not([data-light]) {
+  --c-bg: #F2EEE6; --c-card: #FBF9F4; --c-fill: #ECE7DD; --c-tile: #FBF9F4;
+  --c-label: #2B2824; --c-sec: #6E6860; --c-ter: #8E877C; --c-sep: #E2DCD0;
+  --c-glass: rgba(251,249,244,.86); --c-glass-ring: rgba(60,40,10,.07);
+  --sh-card: 0 1px 3px rgba(60,40,10,.05);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]):not([data-theme]):not([data-theme]) {
+    color-scheme: dark;
+    --c-bg: #000000; --c-card: #1C1C1E; --c-fill: #2C2C2E; --c-tile: #2C2C2E;
+    --c-label: #F5F5F7; --c-sec: #98989F; --c-ter: #8D8D93; --c-sep: #38383A;
+    --c-glass: rgba(28,28,30,.84); --c-glass-ring: rgba(255,255,255,.10);
+    --sh-card: 0 0 0 0.5px rgba(255,255,255,.07);
+    --c-acc: #0A84FF; --c-acc-tint: rgba(10,132,255,.20);
+    --c-again: #FF7F74; --c-again-bg: rgba(255,127,116,.20);
+    --c-good: #62CC88; --c-good-bg: rgba(98,204,136,.18);
+    --c-hard: #F4AA55; --c-hard-bg: rgba(244,170,85,.20);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --c-bg: #000000; --c-card: #1C1C1E; --c-fill: #2C2C2E; --c-tile: #2C2C2E;
+  --c-label: #F5F5F7; --c-sec: #98989F; --c-ter: #8D8D93; --c-sep: #38383A;
+  --c-glass: rgba(28,28,30,.84); --c-glass-ring: rgba(255,255,255,.10);
+  --sh-card: 0 0 0 0.5px rgba(255,255,255,.07);
+  --c-acc: #0A84FF; --c-acc-tint: rgba(10,132,255,.20);
+  --c-again: #FF7F74; --c-again-bg: rgba(255,127,116,.20);
+  --c-good: #62CC88; --c-good-bg: rgba(98,204,136,.18);
+  --c-hard: #F4AA55; --c-hard-bg: rgba(244,170,85,.20);
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--c-bg); color: var(--c-label);
+  font-family: var(--font); font-size: var(--t-body); line-height: var(--t-body-lh);
+  -webkit-font-smoothing: antialiased;
+}
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+.wrap { max-width: var(--read-max); margin: 0 auto; padding: 16px var(--sp-m) 72px; }
+
+/* Sticky Glass Toolbar */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--c-glass);
+  backdrop-filter: saturate(180%) blur(18px);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  border-bottom: 1px solid var(--c-glass-ring);
+}
+.topbar-in {
+  max-width: var(--read-max); margin: 0 auto;
+  padding: 12px var(--sp-m);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.title-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.title-row h1 { margin: 0; font-size: var(--t-title2); line-height: var(--t-title2-lh); font-weight: 700; letter-spacing: -0.02em; }
+.in-iframe .title-row h1 { font-size: var(--t-title3); }
+.actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+.pill-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 7px 13px; border-radius: var(--r-pill);
+  background: var(--c-fill); color: var(--c-label);
+  font-size: var(--t-foot); font-weight: 600;
+  transition: transform .12s, background .15s;
+}
+.pill-btn:active { transform: scale(.97); }
+.pill-btn.on { background: var(--c-acc); color: #fff; }
+.pill-btn.again-on { background: var(--c-again); color: #fff; }
+
+/* Segmented Tabs */
+.seg {
+  display: inline-flex; padding: 3px; border-radius: var(--r-pill);
+  background: var(--c-fill); width: 100%; max-width: 460px;
+}
+.seg button {
+  flex: 1; padding: 7px 12px; border-radius: var(--r-pill);
+  font-size: var(--t-sub); font-weight: 600; color: var(--c-sec);
+  transition: background .15s, color .15s, box-shadow .15s;
+}
+.seg button.on {
+  background: var(--c-card); color: var(--c-label);
+  box-shadow: 0 1px 3px rgba(0,0,0,.08);
+}
+
+/* Filter + Search Row */
+.ctrl-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip {
+  padding: 6px 12px; border-radius: var(--r-pill);
+  background: var(--c-fill); color: var(--c-sec);
+  font-size: var(--t-foot); font-weight: 600;
+}
+.chip.on { background: var(--c-acc-tint); color: var(--c-acc); }
+
+.search-box {
+  flex: 1; min-width: 200px; max-width: 320px; position: relative;
+}
+.search-box input {
+  width: 100%; padding: 8px 14px; border-radius: var(--r-pill);
+  border: 1px solid var(--c-sep); background: var(--c-card); color: var(--c-label);
+  font-size: var(--t-sub); outline: none; font-family: inherit;
+}
+.search-box input:focus { border-color: var(--c-acc); }
+
+/* Stats Banner */
+.banner {
+  margin-top: 14px; padding: 14px 18px; border-radius: var(--r-group);
+  background: var(--c-card); box-shadow: var(--sh-card);
+  border: 1px solid var(--c-sep);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.banner-txt { font-size: var(--t-sub); color: var(--c-sec); }
+.banner-txt b { color: var(--c-label); }
+.badge-again {
+  display: inline-block; padding: 2px 9px; border-radius: var(--r-pill);
+  background: var(--c-again-bg); color: var(--c-again);
+  font-size: var(--t-cap); font-weight: 700;
+}
+.badge-pdf {
+  display: inline-block; padding: 2px 9px; border-radius: var(--r-pill);
+  background: var(--c-acc-tint); color: var(--c-acc);
+  font-size: var(--t-cap); font-weight: 700;
+}
+.badge-good {
+  display: inline-block; padding: 2px 9px; border-radius: var(--r-pill);
+  background: var(--c-good-bg); color: var(--c-good);
+  font-size: var(--t-cap); font-weight: 700;
+}
+
+/* Part & Chapter Cards */
+.part-hdr {
+  margin: 26px 4px 10px;
+  font-size: var(--t-title2); font-weight: 700; letter-spacing: -0.02em;
+  display: flex; align-items: center; gap: 8px;
+}
+.chap-card {
+  background: var(--c-card); border-radius: var(--r-group);
+  box-shadow: var(--sh-card); border: 1px solid var(--c-sep);
+  margin-bottom: 14px; overflow: hidden;
+}
+.chap-head {
+  padding: 14px 18px; display: flex; align-items: center; justify-content: space-between;
+  background: var(--c-card); border-bottom: 1px solid var(--c-sep);
+  font-size: var(--t-title3); font-weight: 700; width: 100%; text-align: left;
+}
+.chap-head .cnt { font-size: var(--t-cap); color: var(--c-ter); font-weight: 600; }
+.chap-body { padding: 8px 14px 14px; display: flex; flex-direction: column; gap: 10px; }
+.chap-card.collapsed .chap-body { display: none; }
+.chap-card.collapsed .chap-head { border-bottom: none; }
+
+.topic-tile {
+  background: var(--c-fill); border-radius: var(--r-tile);
+  padding: 14px 16px;
+}
+.topic-top {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.topic-title { font-size: var(--t-body); font-weight: 700; color: var(--c-label); }
+.topic-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 5px; }
+.topic-list li { font-size: var(--t-sub); line-height: 1.55; color: var(--c-label); }
+
+/* Tables inside Topics */
+.tbl-wrap { overflow-x: auto; margin: 10px 0 6px; border-radius: var(--r-cell); border: 1px solid var(--c-sep); }
+table.ctbl { width: 100%; border-collapse: collapse; background: var(--c-card); font-size: var(--t-foot); }
+table.ctbl th, table.ctbl td {
+  padding: 8px 10px; border-bottom: 1px solid var(--c-sep); border-right: 1px solid var(--c-sep);
+  text-align: left; vertical-align: top;
+}
+table.ctbl th { background: var(--c-fill); font-weight: 700; color: var(--c-sec); }
+table.ctbl tr:last-child td { border-bottom: none; }
+table.ctbl th:last-child, table.ctbl td:last-child { border-right: none; }
+
+/* Cloze (가리고 쓰기) */
+.cloze {
+  display: inline-block; padding: 0 6px; margin: 0 1px;
+  border-radius: 6px; font-weight: 700;
+  background: var(--c-acc-tint); color: var(--c-acc);
+  cursor: pointer; transition: filter .15s, background .15s, color .15s;
+}
+body.cloze-on .cloze:not(.revealed) {
+  background: var(--c-sec); color: transparent;
+  user-select: none;
+  box-shadow: inset 0 0 0 1px rgba(128,128,128,.2);
+}
+body.cloze-on .cloze:not(.revealed):hover { opacity: .85; }
+body.cloze-on .cloze.revealed {
+  background: var(--c-good-bg); color: var(--c-good);
+}
+
+/* Today 40 Again Cards View */
+.cluster-card {
+  background: var(--c-card); border-radius: var(--r-group);
+  box-shadow: var(--sh-card); border: 1px solid var(--c-sep);
+  margin-bottom: 16px; padding: 16px 18px;
+}
+.cluster-hdr {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.cluster-title { font-size: var(--t-title3); font-weight: 700; margin: 0; }
+.cluster-sub { font-size: var(--t-sub); color: var(--c-sec); margin: 0 0 10px; }
+.cluster-box {
+  background: var(--c-fill); border-radius: var(--r-tile);
+  padding: 12px 14px; margin-bottom: 12px;
+}
+.q-list { display: flex; flex-direction: column; gap: 8px; }
+.q-item {
+  border: 1px solid var(--c-sep); border-radius: var(--r-cell);
+  background: var(--c-card); overflow: hidden;
+}
+.q-summary {
+  width: 100%; text-align: left; padding: 10px 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  font-size: var(--t-sub); font-weight: 600;
+}
+.q-summary:hover { background: var(--c-fill); }
+.q-qid { color: var(--c-again); font-weight: 700; flex-shrink: 0; }
+.q-stem-preview { flex: 1; color: var(--c-label); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.q-detail {
+  padding: 12px 14px; border-top: 1px solid var(--c-sep);
+  font-size: var(--t-sub); line-height: 1.55;
+  display: none; flex-direction: column; gap: 8px;
+}
+.q-item.open .q-detail { display: flex; }
+.q-choices { margin: 0; padding-left: 18px; color: var(--c-sec); font-size: var(--t-foot); }
+.q-exp {
+  padding: 10px 12px; border-radius: var(--r-cell);
+  background: var(--c-fill); color: var(--c-label); font-size: var(--t-foot);
+}
+.empty { text-align: center; padding: 48px 16px; color: var(--c-ter); font-size: var(--t-sub); }
+</style>
+</head>
+<body>
+<script>if(window.parent!==window) document.body.classList.add('in-iframe');</script>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="title-row">
+      <h1>경영학 내용 체계표</h1>
+      <div class="actions">
+        <button class="pill-btn" id="btnCloze" type="button" title="핵심 키워드를 가리고 떠올려 보세요">가리고 쓰기 OFF</button>
+        <button class="pill-btn" id="btnRevealAll" type="button" style="display:none">모두 펼치기</button>
+        <button class="pill-btn" id="btnExpandChaps" type="button">단원 모두 펼치기</button>
+        <button class="pill-btn" id="btnTheme" type="button" title="화이트 / 페이퍼 / 다크">테마</button>
+      </div>
+    </div>
+    <div class="seg" role="tablist">
+      <button id="tabAll" class="on" type="button">전체 체계표 (PDF 154p)</button>
+      <button id="tabAgain" type="button">오늘 다시한 40문제 집중</button>
+    </div>
+    <div class="ctrl-row">
+      <div class="chips" id="chipBar"></div>
+      <div class="search-box">
+        <input id="qSearch" type="search" placeholder="키워드 · 학자 · 문제번호(예: 0215) 검색">
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="banner" id="banner"></div>
+  <div id="content"></div>
+</main>
+
+<script>
+const CURRICULUM = [{"part": "1. 인사조직", "partId": "p1", "chapters": [{"chap": "1.1 경영일반", "topics": [{"title": "목표관리(MBO) & 로크의 목표설정이론", "page": "p.1~4", "items": ["피터 드러커(1954 '경영의 실제'): 상하급자 상호 협의로 공동 목표 설정 → 결과 기준 평가·보상 (맥그리거 {{Y이론}} 전제)", "MBO 4대 특징: {{목표의 구체성}}, {{참여적 의사결정}}, {{명시적 기한}}(6개월~1년), {{성과 피드백}}", "SMART 원칙: Specific(구체), Measurable(측정), Achievable(달성가능), Relevant(관련), Time-bound(기한)", "로크(Locke) 심리 요건: {{난이도(Stretch Goal)}} + {{수용성(Goal Acceptance)}} — 지시적 목표도 충분히 설명해 수용되면 참여적 목표와 유사한 성과", "목표 설정 주체 3유형: 지시적(Top-down) · 자기설정(Bottom-up) · 참여적(절충, 단점: 시간·비용, {{사이비 참여}} 위험)", "MBO 한계: 단기성과 편중({{목표의 전치}}), {{보수적 목표 설정(Sandbagging)}}, 환경 비신축성, 부서 할거주의(Silo), 질적 목표 경시"]}, {"title": "페이욜(H. Fayol)의 경영관리 5대 기능", "page": "p.2~3", "items": ["순환 과정: {{계획(Planning) → 조직(Organizing) → 지휘(Directing) → 조정(Coordinating) → 통제(Controlling)}} → 피드백 반복"]}, {"title": "테일러(Taylor) 과학적 관리법 vs 포드(Ford) 시스템", "page": "p.4~5", "table": {"headers": ["구분", "테일러 시스템", "포드 시스템"], "rows": [["통칭", "{{과업 관리}}", "{{동시 관리}}"], ["중점", "개별 생산", "계속 생산 (컨베이어)"], ["원칙", "{{고임금·저노무비}}", "{{고임금·저가격}} (봉사주의)"], ["방법", "직능식 직장제, 차별적 성과급제", "이동조립법, 3S(표준화·단순화·전문화), 일급제"], ["표준", "작업의 표준화", "제품의 표준화 (모델 T)"]]}, "items": ["테일러 핵심: 시간·동작 연구(One Best Way), 기획과 실행의 분리, {{정신적 혁명}}(파이 키우기)", "포드 한계: 단순 반복과 기계 속도에 얽매인 {{노동 소외(비인간화)}} 심화"]}, {"title": "주식회사 지배구조(주총 vs 이사회) & 사외이사", "page": "p.5~6", "items": ["주주총회(최고 의사결정): {{1주 1의결권}}(자본 다수결), 대리행사 가능, 자기주식·무의결권 우선주 의결권 없음, 주주 유한책임", "이사회(업무집행 결정): {{1인 1의결권}}(인적 결의), {{대리 행사 불가}}(화상회의는 직접 출석 인정)", "사외이사: 핵심 요건 = {{독립성}}·전문성·권한 평등성 / 한계 = {{정보의 비대칭성}}, {{거수기(Rubber Stamp)}} 전락"]}, {"title": "M&A 형태 · SPAC · 적대적 M&A 원인 & 방어전략", "page": "p.6~9", "items": ["흡수합병(A+B=A, 피합병 증후군·우발채무 승계) vs 신설합병(A+B=C, 세금·절차 부담) / 주식취득 vs 자산취득(우발채무 배제)", "SPAC: 비상장 우량기업의 {{우회 상장(Reverse Merger)}} 수단, 공모자금 90% 이상 에스크로 예치, {{존속기한(통상 3년)}} 미달 시 청산·원금 반환, 한계 = 묻지마 합병·지분 희석", "적대적 M&A 원인: 시너지 효과, {{휴브리스 가설}}(R. Roll, 경영자 자만심), 무능 경영진 교체({{기업지배권 시장}}), 진입장벽 우회", "사전적 방어: {{포이즌 필}}(신주인수선택권), {{황금낙하산}}, {{초다수결의제}}, {{시차임기제}}(Staggered Board)", "사후적 방어: {{백기사}}(White Knight), {{팩맨 전략}}(역매집), {{왕관의 보석}}(핵심자산 매각)"]}, {"title": "CSR (캐롤 vs 드러커) & ESG 경영", "page": "p.9~11", "table": {"headers": ["구분", "캐롤 (Carroll)", "드러커 (Drucker)"], "rows": [["관점", "사회 기대치 구조화 (거시·규범)", "기업 생존을 위한 경영자 임무 (미시·실천)"], ["구조", "{{경제→법→윤리→자선}} 4단계 피라미드", "유기적 동시 조율 다면적 임무"], ["이윤", "최우선 기본 책임 그 자체", "불확실성 대비 필수적 {{생존 비용}}"]]}, "items": ["CSR(정성적 스토리텔링 · 일반 대중 대상 · 자발적) vs ESG(정량적 계량 지표 GRI/SASB · {{기관투자자 SRI}} · 공급망 연쇄 파급 · 강력한 강제성)"]}, {"title": "경영환경 · 호손연구 · 카츠 · 대리인비용 · 상황이론 · 시스템이론 · 카르텔", "page": "p.11~16", "items": ["환경: 내부(RBV·SWOT의 S/W) / 외부 미시(과업환경, 5 Forces) / 외부 거시(일반환경, PEST)", "카츠(Katz) 3대 자질: {{기술적 자질}}(하위 최고) · {{인간적 자질}}(모든 계층 공통 필수) · {{개념적 자질}}(최고경영자 절대적)", "대리인 비용(Jensen & Meckling): {{감시비용}}(주주 부담) + {{확증비용}}(경영자 부담) + {{잔여손실}}(주주 부 순감소분)", "상황이론: 독립변수(상황: 번즈&스토커 환경, 우드워드 기술, 챈들러 전략) → 종속변수(조직특성)의 {{적합성(Fit)}} → 유효성", "시스템 2접근: 구조적(베르탈란피: 전체성·시너지) vs 운영적(카츠&칸 개방시스템: {{부의 엔트로피}}, 동적 균형, {{등종국성}})", "카르텔: 소수 기업·동질 제품·유사 비용·높은 진입장벽·비탄력 수요 시 성립 / {{죄수의 딜레마}}로 불안정 / 신디케이트(공동 판매회사) / {{리니언시}}(자진신고 감면)"]}]}, {"chap": "1.2 개인적 차원의 조직행동", "topics": [{"title": "강화계획 (Schedules of Reinforcement)", "page": "p.16~17", "items": ["연속적 강화(초기 습득 빠름, 중단 시 즉각 소멸) vs 단속적 강화(장기 지속성 우수)", "FI(고정간격: 월급, {{물결무늬 효과}}) · VI(변동간격: 불시 감사, 꾸준함) · FR(고정비율: 100개당 성과급) · VR(변동비율: 슬롯머신, {{최고 빈도 & 최고 소거저항}})"]}, {"title": "휴리스틱 · 지각오류 · 인상형성 · 귀인이론", "page": "p.17~19", "items": ["휴리스틱: 가용성(기억 생생함) · 대표성(전형성·고정관념) · 기준점과 조정(초기 수치 의존)", "지각 단축기제: 후광효과 · 상동적 태도(스테레오타입) · 투사(내 특성 타인에 전가)", "인상형성(Asch): 중심특질(따뜻/차갑) 지배, {{초두효과}}, 부정성 편향, 현혹효과 / 정보통합(Anderson): 가산 · 평균 · {{가중평균 모형}}", "켈리 귀인이론 3기준: {{특이성}}(다른 일에도?), {{합의성}}(남들도?), {{일관성}}(예전에도?) → {{내부 귀인(특↓ 합↓ 일↑)}} / {{외부 귀인(특↑ 합↑ 일↓)}}"]}, {"title": "태도변화(레빈 · 하이더) & 동기부여(맥클리랜드 · 공정성 · 직무특성 · OB Mod · 인지평가)", "page": "p.19~26", "items": ["레빈(Lewin): 장 이론 B=f(P,E), 역장분석(추진력 vs 억제력), 3단계 {{해빙 → 변화 → 재동결}} (억제력 약화가 핵심)", "하이더 균형이론(P-O-X): 세 부호 곱이 {{(+)면 균형}}(+++, +--), {{(-)면 불균형}}(++-, ---) → 유명인 보증광고 근거", "맥클리랜드 학습욕구: 성취욕구(nAch: 50% 적정 위험, 즉각 피드백) · 권력욕구(nPow: CEO 높음) · 친교욕구(nAff: 갈등 회피로 평가자 부적합)", "조직공정성: {{분배적}}(아담스, 과소·과대보상) · {{절차적}}(레벤탈 6원칙, 발언권 Voice, 완충효과) · {{상호작용적}}(대인관계+정보적)", "스키마 4유형: 인물 · 역할 · 사건(스크립트) · 자기 스키마 / 지각 대상 게슈탈트(근접성·유사성·완결성·전경과 배경)", "해크먼&올덤 JCM: MPS = {{(기술다양성 + 과업정체성 + 과업중요성) / 3 × 자율성 × 피드백}} (조절변수: {{성장욕구강도}})", "OB Mod 5단계: {{식별 → 기저선 측정 → A-B-C 원인분석 → 개입 → 효과평가}}", "데시 인지평가이론: 외재적 보상이 통제적으로 지각되면(PLOC 외부 이동) 내재적 동기 붕괴 = {{과잉정당화 효과}}"]}]}, {"chap": "1.3 집단·조직 차원의 조직행동", "topics": [{"title": "성공적인 팀 · 집단응집성 · 집단사고 · 의사결정 모형", "page": "p.26~30", "items": ["바칼(Bacal) 성공 팀 7조건: 공유 비전, 재능/기술, 역할 명확화, 절차/규범, 대인관계, 보상/축하, 더 큰 조직과의 관계", "고든법(Gordon Method): 리더만 {{진짜 문제를 숨기고}} 추상적 주제로 유추 발상 유도 → 기능적 고착 방지 (시네틱스로 발전)", "쓰레기통 모형(Cohen-March-Olsen): 조직화된 무정부(불분명 선호·불확실 기술·유동적 참여)에서 {{문제·해결책·참여자·선택기회}} 4흐름 우연 결합", "의사결정 모형: 합리(최적화) · 만족(사이먼 {{제한된 합리성}}) · 점증(린드블롬) · 혼합주사(에치오니) · 최적(드로어 초합리) · 관료정치(앨리슨 3모형)", "집단응집성과 성과: {{응집성↑ + 성과규범↑ = 최고}} / {{응집성↑ + 성과규범↓ = 최악(집단 태업)}} / 역기능 = 제니스 {{집단사고(Groupthink)}}"]}, {"title": "갈등 · 권력 · 리더십 · 설득 · 집단의사결정 기법", "page": "p.30~36", "items": ["갈등과 성과: {{역U자형(∩) 가설}} / 폰디 5단계: 잠재 → 지각 → 감지 → 표출 → 여파 / 조하리의 창(공개·맹점·숨겨진·미지)", "토마스-킬만 5전략: 경쟁(긴급) · 회피(지엽) · 순응(양보) · 타협 · 협력(통합) / {{지명반론자(Devil's Advocate)}}로 집단사고 방지", "프렌치&레이븐 권력 5원천: 공식적(강압·보상·합법) vs 개인적({{전문적·준거적}} → 몰입·내면화에 효과적) + 정보적 권력", "허시&블랜차드 상황적 리더십: M1 지시형(고과업·저관계) → M2 {{설득형}}(고과업·고관계, 리더 주도 결정) → M3 {{참여형}}(저과업·고관계, 공동/부하 주도) → M4 위임형", "진성 리더십 4요소: 자아인식 · 관계적 투명성 · 균형 잡힌 정보처리 · 내재화된 도덕적 관점", "설득 3요소: {{에토스}}(신뢰·60%+) · {{로고스}}(논리·데이터) · {{파토스}}(감성·공감)", "집단의사결정: 명목집단법(NGT, 침묵·비밀투표) · 델파이법(익명·반복·통계) · {{변증법적 토의}}(2대안 격돌) vs {{악마의 옹호자}}(단일 대안 비판) · 캔미팅 · 프리모텀(실패 가정 역추적)"]}]}, {"chap": "1.4 조직이론", "topics": [{"title": "조직화 · 민츠버그 5구조 · 상황변수 · 페로우/톰슨 기술 · 현대적 조직", "page": "p.36~46", "items": ["민츠버그 5구조: 단순구조(최고경영층·직접감독) · 기계적 관료제(기술구조·작업표준화) · 전문적 관료제(작업핵심층·기술표준화) · 사업부제(중간관리층·산출물표준화) · 애드호크라시(지원스태프·상호조절)", "4대 상황변수: 전략(챈들러) · 규모(블라우: 규모↑→복잡·공식화↑, 집권화↓) · 기술 · 환경(풍부성·동태성·복잡성)", "페로우 기술(과업다양성×분석가능성): 일상적(저×고) · 공학적(고×고) · 장인적(저×저) · 비일상적(고×저)", "톰슨 기술(상호의존성): 중개형({{집합적}}·표준화) → 연속형({{순차적}}·계획/일정) → 집약형({{교호적}}·상호조절)", "현대 조직: 수평 분화 선행 → 수직 분화 후행 / 무경계(수직·수평·외부·지리 4경계 철폐) · 맨트립(관리자 고정·인력 풀 이동) · 양손잡이(활용+탐색) · 학습조직(피터 셍게 5규율) → 지식경영(IT 데이터화)"]}]}, {"chap": "1.5 인적자원관리", "topics": [{"title": "직무평가 · 수요예측 · 모집(RJP) · 신뢰성/타당성 · 인사평가", "page": "p.46~54", "items": ["직무평가 6요건: 직무관련성 · 독립성(이중계산 금지) · {{변별성(공통성+차이성)}} · 측정가능성 · 수용성 · 포괄/실용성", "신뢰성(일관성: 검사-재검사, 동형, 반분, 크론바흐 알파) vs 타당성(정확성: 기준관련[예측/동시], 내용, 구성[수렴/차별]) — 신뢰성은 타당성의 {{필요조건}}", "절대평가: 평정척도법 · 체크리스트 · 중요사건기록법(최근효과 방지) · {{BARS}}(행위기준·질적 수준) · {{BOS}}(행위관찰·양적 빈도) · 프로브스트법(가중치 비공개)", "상대평가: 서열법(단순/교대) · 쌍대비교법 · 강제할당법 / 오류 완화: 360도, Calibration, FOR 교육"]}, {"title": "임금체계 · 성과급 · 승진 · 경력개발 · 노사관계", "page": "p.54~68", "items": ["기본급 3유형: 연공급(호봉제: 정액·체증·체감·S자) · 직무급(단일·등급·범위) · 직능급(기술급·역량급·병존형)", "순응임률제(Sliding Scale): 생계비·판매가격·이익 연동 (한계: {{임금-물가 악순환}}, 스태그플레이션 시 도산 위험)", "개인 성과급: 테일러·메릭(기본급 미보장) vs 간트·할시·로완(체감 할증률)·비도(60B, 75:25) — {{기본 시간급 보장}}", "집단 성과배분: {{스캔론 플랜}}(매출액 SVOP 기준, 75:25) vs {{럭커 플랜}}(부가가치 기준) vs 커스터마이즈드 플랜(맞춤 다중 KPI)", "승진: 직책 · 자격 · 대우 · 발탁 / {{복수경로(Dual Career Path)}} (피터의 법칙 극복)", "홀(Hall): {{프로티언 경력}}(개인 주도·심리적 성공) / 경력 4단계: 탐색기 → 확립기 → 유지기(경력정체·멘토) → 쇠퇴기", "캠피온&세이어 직무설계: 기계적 · 동기부여적(상충관계) · 생물학적 · 지각/운동적 / 브로드밴딩(임금등급 축소·유연성)", "노사협의회(근참법 30인↑ 의무, 노사 동수, {{쟁의권 없음}}) vs 노조 단체교섭(노동3권) / 교섭(기업·통일·대각선·집단·공동) / 쟁의(파업·태업·사보타주[불법]·불매·피케팅·준법투쟁)"]}]}, {"chap": "1.6 전략경영과 국제경영", "topics": [{"title": "마일즈&스노우 · 다각화 할인 · 포터(본원적 전략/5 Forces) · GE · RBV/VRIO · 국제경영", "page": "p.69~80", "items": ["마일즈&스노우: 방어형(기계적) · 탐색형(유기적) · 분석형(매트릭스) · 반응형(임기응변)", "다각화 할인: 교차보조·제국건설(대리인비용)·정보비대칭·자원배분 경직성 → 토빈Q/PER 측정, 비핵심 매각·분할 대응", "포터 본원적 전략: 원가우위 · 차별화 · 집중화 (어중간한 상태 경계) / 생산성 프론티어(운영효율성 OE ≠ 전략) / 통합전략(찰스 힐: FMS·TQM)", "포터 5 Forces (SCP 패러다임): 기존경쟁·진입자·대체재·구매자·공급자 / 진입↓+퇴출↑ = 최악의 산업 / 한계: 정태적·제로섬·보완재 누락·내부역량 경시", "GE 매트릭스(3×3 복합지표): Y축 {{산업매력도}}(경험곡선 포함!) × X축 사업단위 경쟁력 / 원 크기=시장규모, 파이=절대점유율", "RBV & VRIO: 이질성+비이동성 → 가치(V)만=등위 / V+희소(R)=일시우위 / V+R+모방불가(I)+조직(O)={{지속적 경쟁우위}}", "더닝 OLI 절충이론: O만={{라이선싱}} / O+I={{수출}} / O+I+L={{해외직접투자(FDI)}}", "CKD(완전분해수출: 관세·물류비 절감, 현지 저임금) vs SKD vs CBU / UNCTAD(세계투자보고서 WIR, 일반특혜관세 GSP)"]}]}]}, {"part": "2. 마케팅", "partId": "p2", "chapters": [{"chap": "2.1~2.3 개요 · 조사 · 전략", "topics": [{"title": "마케팅 철학 5단계 · 4P vs 4C · 조직구매 · CRM", "page": "p.80~83", "items": ["5대 철학: 생산 → 제품({{마케팅 근시안}} 위험) → 판매(Inside-Out) → 마케팅(Outside-In) → 사회적 마케팅", "4P → 4C(로터본): Product→{{Consumer}}, Price→{{Cost}}, Place→{{Convenience}}, Promotion→{{Communication}}", "조직구매: {{파생적 수요}}·비탄력·변동성(채찍효과) / 구매센터 5역할(사용자·영향력행사자·구매자·의사결정자·문지기) / 단순·수정·신규 구매", "CRM: 고객 유지(Retention) · {{LTV}} 극대화 · 20:80 차별 관리 · 교차/상승판매"]}, {"title": "마케팅 조사 · 척도 · 통계분석 · MECE · FGI · 카이제곱", "page": "p.83~90", "table": {"headers": ["구분", "탐색조사", "기술조사", "인과조사"], "rows": [["목적", "아이디어·가설 도출", "시장 상황 묘사 (육하원칙)", "인과관계 증명 (Why)"], ["형태", "유연·비구조화", "엄격·구조화", "고도로 통제"], ["기법", "문헌, 심층면접, FGI, 사례연구", "서베이, 패널, 동선관찰", "실험법, 시험마케팅"]]}, "items": ["어의차이척도(Osgood): 양극 형용사 5/7점 평정 (평가·능력·활동 3차원), 스네이크 플롯 활용", "횡단조사(스냅샷, 비용↓) vs 종단조사(동영상, 추세/코호트/패널, 표본탈락·학습효과 위험)", "ANOVA(범주형 독립→연속형 종속, 1종오류 통제, 정규성·등분산성·독립성) vs 판별분석(연속형 독립→범주형 종속) vs 교차분석(모두 범주형) vs 요인분석(상호의존·축소) vs 군집분석(사전정보 없음)", "MECE(중복 없이 Mutually Exclusive, 누락 없이 Collectively Exhaustive) / FGI(6~12명 정성, 일반화 불가)", "카이제곱(χ²): 비모수, 범주형 빈도, {{기대빈도 최소 5 이상}}, {{우측 단측 검정}} (적합도·독립성·동질성)"]}, {"title": "표적시장 4유형 · 특수마케팅 · 시장세분화 · 역세분화", "page": "p.90~96", "items": ["표적시장: 비차별(동질·도입기·원가우위) · 차별적(자원풍부·이질적·성숙기) · 집중(자원제한·틈새) · 미시적(CRM·FMS·초개인화)", "특수마케팅: 아스트로터핑(가짜 여론) · 앰부시(무임승차) · 도그휘슬(특정타겟 암호) · 헝거(희소성 조작) · 스텔스(은닉) · 로스리더(미끼) · 버즈 · 베이퍼웨어(미출시 제품 사전홍보 수요동결) · 리텐션", "세분화 변수: 고객특성(지리·인구·심리[AIO]) vs 고객행동(추구편익·사용상황·사용률[파레토]·충성도·준비단계)", "역세분화(Counter-segmentation): 과도한 세분화 비용 절감을 위해 시장 재통합 (예: 존슨앤존슨 베이비샴푸)"]}]}, {"chap": "2.4~2.8 제품 · 가격 · 유통 · 촉진 · 소비자행동", "topics": [{"title": "제품 3차원 · 소비재 · 경쟁상황 · 슈메너 · 서비스표준 · 신제품 테스트 · SERVQUAL/SERVPERF", "page": "p.96~104", "items": ["제품 3차원(코틀러): 핵심제품(본원 편익) → 유형제품(품질·특성·디자인·브랜드·포장) → {{확장제품}}(배달·보증·A/S)", "소비재 4유형: 편의품(개방적) · 선매품(선택적) · 전문품(전속적) · 미탐색품(공격적 푸시)", "슈메너 서비스-공정 매트릭스 (노동집약도 × 상호작용/고객화): 서비스공장(저×저) · 서비스샵(저×고) · 대량서비스(고×저) · 전문서비스(고×고)", "고객정의 서비스표준: 경성(정량) · 연성(정성) · 일회성 해결책 / 5기준: 중요도·개선시급성·통제가능성·측정가능성·도전적이되 현실적", "신제품 테스트: 콘셉트(시제품 전) → 제품(알파[내부]·베타[외부]) → 시장(표준·통제·모의 시험시장)", "SERVQUAL(성과-기대, RATER 5차원 44문항) vs {{SERVPERF}}(성과만 22문항, 예측타당성·편의성 우위)", "접점직원: 경계연결자 · 서비스 현현 · MOT 통제자 · 감정노동(표면/내면) · 서비스 수익 사슬(내부마케팅 근거)"]}, {"title": "가격전략: 프로스펙트 · JND · 다차원/구조화/비선형 · 가격차별", "page": "p.104~107", "items": ["프로스펙트 이론: 준거의존성(준거가격) · 민감도체감성(이득 오목, 손실 볼록)", "JND(최소식각차이): 가격 인상·슈링크플레이션은 {{JND 미만}} / 가격 인하·판촉은 {{JND 초과}}", "가격차별: 1급(완전·유보가격) · 2급({{간접적}}: 메뉴 제시 자기선택 — 수량할인·버전화·시간차별·쿠폰/리베이트) · 3급({{직접적}}: 외형적 집단 식별 — 학생/경로/국적/상업용)"]}, {"title": "유통(VMS/HMS) · 촉진(IMC · 광고vs홍보 · GRP · 퍼블리시티) · 소비자행동", "page": "p.107~117", "items": ["VMS 통제력 순: {{기업형(소유) > 계약형(가맹·협동) > 관리형(경로대장 주도력)}} / HMS: 동일 단계 수평 제휴", "IMC(One Voice, Outside-in) / 광고모델(켈만): 신뢰성(전문+진실)→{{내면화}}, 매력→동일시, 권력→순응", "매체: {{GRP = 도달률(Reach) × 평균 빈도(Frequency)}} / Push(중간상) vs Pull(최종소비자) / 퍼블리시티(무상·고신뢰·통제권 없음)", "문제해결: 포괄적 → 제한적 → 일상적 → 회상적(장기기억) / 신제품 수용 5단계: 인지→관심→평가→시용→수용", "동화효과(허용범위 내 기대 일치 왜곡) vs 대조효과 / 피시바인 다속성(보상적): A_o = Σ b_i·e_i / TRA: BI = w1(A_act) + w2(SN)", "비보상적 대안평가: 결합모형(모든 속성 최소기준) · 분리모형(소수 속성 고기준) · 사전편집(1순위 우선) · 속성제거(중요도순 커트라인 탈락)", "스놉(백로) 효과: 대중화 시 수요 감소(부의 네트워크 외부성) / 정보처리: 노출→주의→이해→기억 / 귀인(내적 vs 외적)"]}]}]}, {"part": "3. 경영과학·운영관리", "partId": "p3", "chapters": [{"chap": "3.1~3.4 경영과학 · 생산시스템 · 품질 · 생산능력", "topics": [{"title": "경영통제 · 대기행렬 · 마르코프 · 노동생산성 · PERT/CPM · 불확실성 의사결정", "page": "p.117~121", "items": ["경영통제 3시점: {{사전통제}}(투입 전 예방) · {{동시통제}}(변환 중 MBWA) · {{사후통제}}(결과 피드백, 손실 회복 불가)", "대기행렬 6요소: 대상인원(설비보전은 유한모집단) · 도착률(λ, 포아송) · 대기열 · 규칙(FCFS/우선순위) · 서비스율(μ, 지수분포) · 대기용량", "마르코프 체인: {{무기억성}}(현재 상태만 미래 결정), 전이확률행렬(마케팅 점유율·HR 인력예측·대손·설비보전)", "부가가치 노동생산성 = {{실질 GDP / (노동인구수 × 평균 노동시간)}}", "PERT/CPM: 주경로(Critical Path) = {{소요시간 가장 긴 경로}}, 여유시간(Slack) = {{0}} / PERT(공기단축·3점·확률적) vs CPM(원가절감·1점·확정적)", "불확실성 5기준: 맥시민(비관·왈드) · 맥시맥스(낙관) · 라플라스(등확률) · 후르비츠(낙관계수 α) · {{새비지}}(최소최대 후회/기회손실)"]}, {"title": "CIM · 라인/유연흐름 · JIT vs MRP · 리틀의 법칙 · 잡숍/배치 · 서블릭 · 학습곡선", "page": "p.121~127", "items": ["CIM 하부: CAD(설계) · CAPP(공정계획 가교) · CAM(제조) · FMS(CNC+AGV+AS/RS) · ERP", "라인흐름(저원가·표준화·전용설비) vs 유연흐름(고객화·수량유연성·범용설비·공정별배치)", "JIT(재고=부채, Pull, 소수 장기협력, 낭비제거) vs MRP(재고=자산, Push, 변경 잦은 MPS 대응, 안전재고 필수)", "리틀의 법칙: {{L = λ × W}} / {{I = R × T}} — 안정상태(Steady State)에서 확률분포·규칙과 무관하게 성립", "잡숍(맞춤형·높은 셋업·WIP) vs 배치(묶음 생산으로 셋업시간 분산) / 크라예프스키 4요인: 공정구조·고객참여·자원유연성·자본집약도", "길브레스 서블릭 18요소: 1류(유효) · 2류(지연 보조: 찾기/발견/맞추기/검사) · 3류(무효 낭비: 잡고있기/지연/휴식/계획)", "학습곡선: 누적생산량 2배마다 단위시간 일정 비율 감소 ({{Y_n = a · n^b}}), 한계: 기계집약 공정 부적합·고원현상·망각효과"]}, {"title": "품질요소 · 무결점(ZD) · 카노모형 · TQM 팀 · 속성관리도 · ISO · SIPOC · 특성요인도", "page": "p.127~135", "items": ["크로스비 무결점(ZD): 품질=요구사항 일치, 시스템=예방, 기준=무결점(AQL 거부), 측정=부적합의 대가(PONC)", "카노 모형 5요소: 당연적 · 일원적 · 매력적 · 무관심 · {{역 품질}}(기능 추가 시 오히려 불만 → 제거로 원가절감+만족↑)", "TQM 3팀: 문제해결팀(QCC, 제안만) · 특수목적팀(다기능 TF) · 자율적 관리팀(권한위임 극대화)", "속성관리도: p(불량률, n가변, 이항) · np(불량개수, n고정, 이항) · c(결점수, 단위고정, 포아송) · u(단위당 결점수, 단위가변, 포아송)", "ISO: 9000(품질·고객만족) · 14000(환경) · {{26000(사회적 책임: 제3자 인증 목적 아님!)}} · 45001(안전보건) · 27001(정보보안)", "6시그마: {{SIPOC}}(정의 Define 단계) · {{특성요인도/어골도}}(4M, 분석 Analyze 단계)", "프레이 고객유발 변동성 5유형(도착·요청·능력·노력·주관적선호) → 수용 vs 축소 전략 / 최소작업장 수: {{N_min = ⌈Σt / C⌉}}"]}]}, {"chap": "3.5~3.9 공급사슬 · 재고 · 운영계획 · 린 · 정보화경영", "topics": [{"title": "SCM 방해요인 · 물류 3영역 · 7R · 크로스도킹 · 4PL · 유닛로드", "page": "p.135~139", "items": ["SCM 통합 방해 4요인: 사일로 심리 · 정보 가시성 부족({{채찍효과}}) · 신뢰 부족 · 지식 부족", "물류 3영역: 조달물류(Inbound) · 생산물류(Internal) · 판매물류(Outbound) / 7R 원칙", "크로스도킹: 보관(Storage) → 분류·환적(24h 미만 체류), POS/EDI 필수, 외부 지연에 취약", "3PL(유형자산 보유·실행) vs {{4PL}}(비자산형·IT/컨설팅·총괄 지휘자·단일연락창구·벤더중립성) / 유닛로드(파렛트화·컨테이너화)"]}, {"title": "소매 4품목군 · 재고 5기능 · EOQ · Q모형 vs P모형 · 특수재고", "page": "p.140~145", "items": ["소매 품목군: 보완품목군 · 제시품목군(후광효과) · 촉진품목군(재발주 X) · 기간품목군(진부화 위험)", "재고 기능: 주기 · 안전 · 예상 · 운송(파이프라인) · {{분리(디커플링)}} · 투기재고", "EOQ 한계: 수요 확정·균일, 조달기간 확정, {{수량할인 배제}}, 품절 배제, 전량 동시입고", "Q모형(고정주문량·연속조사·주문점 ROP·안전재고↓·A등급) vs P모형(고정주문기간·정기실사·안전재고↑·범용품 묶음주문)", "특수재고: 투빈(C등급) · 원빈 · (s, S) 조건부 보충 · {{단일기간(뉴스벤더)}} 모형"]}, {"title": "수요예측 · 시계열/인과 · 편향지표(RSFE/TS) · 린/FMS · MIS/DSS/ERP", "page": "p.145~154", "items": ["정성적(델파이·경영자판단·판매원의견·소비자조사·역사적유추) vs 정량적(시계열·인과형) vs 시스템적(시스템다이내믹스·ANN/ML·정보예측시장)", "시계열: 단순이동평균(후행성) · 가중이동평균 · {{지수평활법}}(직전 예측치+실제치+α) · 추세분석 / 인과형: 회귀분석(다중공선성 주의)·계량경제", "예측오차 E_t = A_t - F_t: (+)과소예측(품절비용) / (-)과대예측(유지·진부화비용) / {{TS = RSFE / MAD}} (±3~±8 벗어나면 수정)", "린(JIT): 낭비(Muda) 제거, 칸반, 평준화(Heijunka), 자동화(Jidoka), 포카요케, U자형 배치, 안돈 / FMS: CNC+AGV+AS/RS", "MIS 계층: TPS → IRS(효율성) → {{DSS}}(비정형·What-if/Goal-seeking·DBMS+MBMS+UI·유효성) → EIS / ERP: 통합DB+Best Practice+매개변수+{{BPR 선행/병행}}"]}]}]}];
+const CLUSTERS = [{"id": "c_km", "subj": "1.01 경영학일반", "title": "지식경영 · 노나카 SECI 모형", "pdfRef": "PDF p.44 · 4. 조직이론 > 지식경영", "qids": ["0215", "0216", "0217", "0218"], "summary": "폴라니(Polanyi)의 암묵지·형식지 구분과 노나카(Nonaka)의 SECI 지식변환과정, 그리고 IT 인프라와 신뢰 문화의 결합.", "points": ["암묵지(Tacit): 경험으로 몸에 밴 주관적 지식 → 말·글로 표현 및 전수 {{어려움}}", "형식지(Explicit): 언어·기호·매뉴얼로 공식화된 객관적 지식 → 전수 {{용이}}", "SECI 4단계: {{사회화}}(암→암) → {{외재화/표출화}}(암→형) → {{종합화/연결화}}(형→형) → {{내면화}}(형→암)", "지식경영 성공 요건: IT 인프라는 도구일 뿐, {{공유 의지 · 신뢰 문화 · 평가/보상 시스템}}이 필수"]}, {"id": "c_mbo", "subj": "1.01 경영학일반", "title": "목표관리(MBO) & 로크 목표설정이론", "pdfRef": "PDF p.1~4 · 1. 경영일반 > MBO / 로크", "qids": ["0227", "0233", "0234", "0238", "0240", "0241", "0242", "0245"], "summary": "피터 드러커(1954)의 MBO 4대 특징, SMART·로크의 목표설정이론(난이도·구체성·수용성), 그리고 MBO의 장점과 한계.", "points": ["인간관 전제: 맥그리거의 {{Y이론}}(자율·책임·자아실현)", "MBO 4대 핵심 특징: {{목표의 구체성}}, {{참여적 의사결정}}(상의하달 X), {{명시적 기한}}, {{성과 피드백}}", "목표의 속성: 결과 지향성(과정/수단보다 산출물 중시), 도전적이되 {{달성 가능한 범위}} 내 설정", "로크(Locke) 목표설정이론: {{구체성}} + {{난이도(도전성)}} + {{수용성(내면화)}} — 단순 참여 형식보다 수용 여부가 핵심", "MBO 한계: 단기성과 편중(목표의 전치), {{보수적 목표 설정(Sandbagging)}}, 환경 변화 비신축성, 부서 이기주의(Silo), 질적 목표 경시"]}, {"id": "c_innov", "subj": "1.01 경영학일반", "title": "경영혁신 기법 (아웃소싱 · 벤치마킹 · 리스트럭처링 · BPR)", "pdfRef": "기출 해설 핵심 정리", "qids": ["0224", "0226", "0229", "0230"], "summary": "핵심역량 외 외부 위탁(아웃소싱), 조직 소형화(다운사이징), 모범사례 학습(벤치마킹), 사업/재무/조직 재편(리스트럭처링)과 프로세스 재설계(BPR) 구분.", "points": ["{{아웃소싱(Outsourcing)}}: 비핵심 업무를 외부 전문기업에 위탁 → 계약 하에 수행하여 리스크 분산·비용 절감", "{{다운사이징(Downsizing)}}: 독립 가능한 사업부·조직 단위를 쪼개어 소형화·슬림화", "{{벤치마킹(Benchmarking)}}: 최고수준(Best Practice) 기업과 비교 분석하여 창조적 모방을 통해 개선", "{{리스트럭처링(Restructuring)}}: 사업 포트폴리오·자본구조·조직구조 개편 (vs {{BPR}}: 업무 프로세스·절차·공정의 근본적 재설계)"]}, {"id": "c_hawthorne", "subj": "1.01 경영학일반", "title": "호손 연구 (Hawthorne Studies)", "pdfRef": "PDF p.12 · 1. 경영일반 > 호손 연구", "qids": ["0266"], "summary": "물리적 작업조건이 아니라 심리적 요인·인간관계·비공식 조직이 생산성을 좌우함을 밝힌 행동과학/인간관계론의 출발점.", "points": ["1차 조명 실험: 조명을 밝게 하든 어둡게 하든 생산성 증가 → {{물리적 환경}}이 유일한 결정 요인이 아님", "2차 계전기 실험: 특권 의식과 우호적 사회적 관계가 사기 진작", "4차 배전기 권선 실험: 성과급보다 집단 내 따돌림을 피하려는 {{비공식 조직(Informal Organization)}}의 암묵적 규범이 생산량 통제"]}, {"id": "c_operant", "subj": "1.02 조직행동: 개인", "title": "스키너의 작동적 조건화 & 강화이론", "pdfRef": "PDF p.16 · 2. 개인적 차원의 조직행동 > 강화계획", "qids": ["0281"], "summary": "행동과 결과(강화/처벌)의 직접적 연결을 다루는 스키너의 작동적 조건화와 반두라의 사회학습이론(대리적 강화) 구분.", "points": ["작동적 조건화 4전략: {{정적 강화}}, {{부적 강화}}(혐오자극 제거), {{처벌}}, {{소거}}(무시)", "{{대리적 강화(Vicarious Reinforcement)}} / 대리학습: 타인의 보상·처벌을 관찰해 학습 → 스키너가 아닌 {{반두라(Bandura) 사회학습이론}} 개념", "단속적 강화 4유형: 고정간격(FI · {{물결무늬 효과}}), 변동간격(VI), 고정비율(FR), 변동비율(VR · {{가장 높은 소거 저항}})"]}, {"id": "c_emo_pers", "subj": "1.02 조직행동: 개인", "title": "감정노동 · 성격 · MBTI", "pdfRef": "PDF p.103~104(감정노동) & 기출 해설", "qids": ["0301", "0305", "0310"], "summary": "서비스 접점의 감정노동(표면행위 vs 내면행위), 성격의 특성, MBTI 4가지 선호 지표의 정확한 이해.", "points": ["감정노동: {{표면행위(Surface Acting)}}(겉으로만 표정 연기 → 소진 높음) vs {{내면행위(Deep Acting)}}(실제 감정을 느끼려 노력)", "MBTI 4가지 차원: 에너지 방향({{E/I}}), 인식 기능({{S/N}}), 판단 기능({{T/F}}), 생활 양식({{J/P}})"]}, {"id": "c_culture", "subj": "1.02 조직행동: 개인", "title": "국가문화: 홉스테드(Hofstede) & 에드워드 홀(E. T. Hall)", "pdfRef": "기출 해설 핵심 정리", "qids": ["0318", "0321", "0324"], "summary": "홉스테드의 문화차원 모형과 에드워드 홀의 고배경(High-context)·저배경(Low-context) 문화 구분.", "points": ["홉스테드 문화 차원: {{권력거리}}, {{불확실성 회피}}, {{개인주의 vs 집단주의}}, {{남성성 vs 여성성}}, {{장기 vs 단기지향성}}, (후기 추가: 쾌락 vs 절제)", "고배경 문화(High-context, 한국·일본·중국): 말 자체보다 {{상황·맥락·비언어적 단서·관계}} 중시, 암묵적·간접적 소통", "저배경 문화(Low-context, 미국·독일·스칸디나비아): {{명시적 언어·문서·계약}} 중시, 직접적·논리적 소통"]}, {"id": "c_perc_eval", "subj": "1.02 조직행동: 개인", "title": "지각 오류 & 인사평가 오류", "pdfRef": "PDF p.17~18, p.48~54 · 지각/인상형성/인사고과", "qids": ["0334", "0342", "0346", "0347"], "summary": "스테레오타입(상동적 태도), 후광효과, 투사, 분포 오류(관대화·중심화·가혹화), 최근효과(Recency)와 초두효과(Primacy) 구분.", "points": ["{{스테레오타입(상동적 태도)}}: 개인이 속한 집단(성별·연령·학력 등)의 고정관념으로 대상을 획일 평가", "{{분포 오류}}: 관대화(후하게), 가혹화(짜게), {{중심화 경향}}(중간 점수에 몰림) — 강제할당법으로 통제", "{{초두효과(Primacy)}}: 처음 제시된 정보가 인상을 지배 vs {{최근효과(Recency)}}: 나중에 제시된 최근 행동만 기억 (중요사건기록법으로 방지)"]}, {"id": "c_decision", "subj": "1.02 조직행동: 개인", "title": "의사결정 오류(매몰비용) & 로우(Rowe) 의사결정 스타일", "pdfRef": "PDF p.17, p.29~30(의사결정) & 기출 해설", "qids": ["0358", "0361"], "summary": "회수 불가능한 과거 비용에 집착하는 매몰비용 오류와 모호성 인내도·사고방식(합리적 vs 직관적)에 따른 4가지 의사결정 스타일.", "points": ["{{매몰비용 오류(Sunk Cost Fallacy)}}: 이미 지출해 회수할 수 없는 과거 비용이 아까워 손실이 예상되는데도 계속 투자하는 오류", "의사결정 스타일 4유형 (모호성 관용 × 사고방식):", "· 모호성 낮음 + 합리적(이성적) → {{지시적(Directive)}} 스타일", "· 모호성 높음 + 합리적(이성적) → {{분석적(Analytical)}} 스타일", "· 모호성 높음 + 직관적 → {{개념적(Conceptual)}} 스타일", "· 모호성 낮음 + 직관적 → {{행동적(Behavioral)}} 스타일"]}, {"id": "c_motiv_hr", "subj": "1.02 조직행동: 개인", "title": "동기부여 이론(매슬로우·맥그리거·허즈버그·ERG) & 직무기술서", "pdfRef": "PDF p.41(X-Y이론), p.56(직무기술서/명세서) & 기출 해설", "qids": ["0372", "0375", "0378", "0379", "0381", "0392", "0393", "0396", "0398", "0864"], "summary": "내용이론 4대장(매슬로우, 맥그리거 X-Y, 허즈버그 2요인, 알더퍼 ERG의 좌절-퇴행)과 인적자원관리의 직무기술서(TDR) vs 직무명세서(KSA).", "points": ["매슬로우 5단계: {{생리적 → 안전 → 사회적(소속) → 존경 → 자아실현}}", "알더퍼 ERG: 존재(E)·관계(R)·성장(G) — 상위 욕구 불충족 시 하위 욕구로 내려가는 {{좌절-퇴행(Frustration-Regression)}} 가설 (예: 실연 후 폭식)", "허즈버그 2요인 이론: {{위생요인}}(임금·작업조건·정책·대인관계 → 불만족 예방) vs {{동기요인}}(성취·인정·책임·성장 → 만족 유발), 만족과 불만족은 별개 차원", "직무기술서 vs 직무명세서: 직무기술서 = 직무 중심 {{TDR(과업·의무·책임)}} / 직무명세서 = 사람 중심 {{KSA(지식·기술·능력)}}"]}];
+const AGAIN_MAP = {"0215": {"id": "mgmt_0215", "qid": "0215", "subj": "1.01 경영학일반", "typ": "객관식", "correct": 1, "stemText": "노나카(N에aka)는 지식을 존재하고 있는 형태에 따라서 암묵지와 형식지로 구분하였다 다음 증 암욱지와 행식지에 대한 설명 중 옳지 않은 것은?", "choices": ["1번: 암묵지는 경험율 봉해 몸에 밴 지식이므로 전수하기가 쉽다,", "2번: 형식지는 언어나 기호로 표현될 수 있는 객관적이고 이 성적인 지식율 말한다.", "3번: 암묵지에서 형식지로의 전환을 표출화(articulation)라고 한다.", "4번: 형식지에서 암묵지로의 전환을 내면화(internalization)라 고한다."], "explanationText": "암욱지(tacit knowledge)는 말이나 글로는 표현하기 어렵고 옴에 지식으로 전수하기 어렵다.", "note": "정답: 1번\n[지문] 노나카(N에aka)는 지식을 존재하고 있는 형태에 따라서 암묵지와 형식지로 구분하였다 다음 증 암욱지와 행식지에 대한 설명 중 옮지 않은 것은?"}, "0216": {"id": "mgmt_0216", "qid": "0216", "subj": "1.01 경영학일반", "typ": "객관식", "correct": 3, "stemText": "경영에 대한 설명으로 옳은 것은?", "choices": ["1번: 언어로 표현하기 힘든 주관적 지식을 형식지라고 한다.", "2번: 암묵지에서 형식지로 지식이 전환되는 과정을 내면화라 고한다.", "3번: 수집된 데이터를 문제해결과 의사결정에 도움이 될 수 있도록 일정한 패턴으로 정리한 것을 정보라고 한다.", "4번: 지식경영은 형식지를 기업 구성원들에게 체화시킬 수 있는 암묵지로 전환하여 공유하는 경영방식이다."], "explanationText": "① 언어로 표현하기 힘든 주관적 지식을 암국지(taat knowledge)라고 한다. ① 암국지에서 형식지로 지식이 전환되는 과정을 분절화 (arttculatjon)라고 한다. 내면화(tnternahzation)는 형식 지가 암묵지가 되는 것을 말한다. ①) 수집된 데이터를 문제해결과 의사결정에 도움이 될 수있도록 일정한 패턴으로 정리한 것을 정보라고 한다. 즉 가 공이 안된 데이터를 의사결정에 도움이 되는 방식으로 표나 그래프 등으로 가공한 것이 정보이다 ② 지식경영은 형식지를 기업 구성원들에게 제화시길 수 있는 암묵지로 전환하는 것에 국한되는 것이 아니다. 형식 지가 형식지, 암묵지가 암묵지, 그리고 암묵지가 형식지 화될 수도 있다. 즉 조직 내의 모든 지식을 공유하여 조직의 구성원들이 지식을 더 발전시기는 것을 지식경영이 라고 한다.", "note": "정답: 3번\n[지문] 지식경영에 대한 설명으로 옳은 것은?"}, "0217": {"id": "mgmt_0217", "qid": "0217", "subj": "1.01 경영학일반", "typ": "객관식", "correct": 3, "stemText": "지식경영(Knowledge Management)에 관한 설명으로 가장 적절하지 않은 것은?", "choices": ["1번: 암묵지(tacit knowledge)는 문서화되기 어렵고 개인의 경험과 숙련에 축적되어 있는 지식이다.", "2번: 형식지(explicit knowledge)는 매뉴얼, 보고서, 데이터베이스 등으로 표준화될 수 있는 지식이다.", "3번: 정보기술(IT) 인프라만 구축되면 조직 내 지식 공유와 창출이 저절로 달성된다.", "4번: 지식의 획득, 저장, 공유, 활용의 선순환 체계를 구축하는 것이 중요하다.", "5번: 조직문화와 보상체계가 지식 공유를 촉진하는 핵심 요인이다."], "explanationText": "③ 정보기술(IT) 인프라는 지식경영의 도구일 뿐이며, 구성원들의 공유 의지, 신뢰 문화, 평가/보상 시스템이 결합되지 않으면 지식경영은 성공할 수 없다.", "note": "정답: 3번"}, "0218": {"id": "mgmt_0218", "qid": "0218", "subj": "1.01 경영학일반", "typ": "객관식", "correct": 3, "stemText": "노나카(Ikujiro Nonaka)가 제시한 암묵지(tacit knowledge)와 형식지(explicit knowledge) 간의 상호작용을 통한 4개의 지식변환과정(knowledge conversion process)인 ㉠ - ㉡ - ㉢ - ㉣을 가장 적절하게 표시하고 있는 것은?", "choices": ["1번: 종합화(combination) - 사회화(socialization) - 외재화(externalization) - 내재화(internalization)", "2번: 종합화(combination) - 외재화(externalization) - 사회화(socialization) - 내재화(internalization)", "3번: 사회화(socialization) - 외재화(externalization) - 종합화(combination) - 내재화(internalization)", "4번: 사회화(socialization) - 외재화(externalization) - 내재화(internalization) - 종합화(combination)"], "explanationText": "지식변환과정(knowledge conversion process)은 ㉠ 사회화(socialization) → ㉡ 외재화(externalization, articulation) → ㉢ 종합화(combination) → ㉣ 내재화(internalization)의 순서(SECI 모형)로 이루어진다.", "note": "정답: 3번"}, "0224": {"id": "mgmt_0224", "qid": "0224", "subj": "1.01 경영학일반", "typ": "객관식", "correct": 4, "stemText": "아웃소상(에ts에rcing)에 관한 설명으로 옳지 않은 것은?", "choices": ["1번: 기업이 생•유봉•포상•용역 눙 업무의 일부분율 기업 외부에 위탁하는 것이다.", "2번: 기업옵 혁신하고 경쟁력을 높일 수 있는 방법 중, 단기간 에 많은 효과블 얻올 수 있는 방법이다.", "3번: 성장과 경쟁력 및 핵심역량 강화를 위한 대안으로 활용 되고 있다.", "4번: 독립 가능한 사업부와 조직 단위를 개개의 조직 단위로 나누어 소형화하는 것이다.", "5번: 기업은 고유업무에 집중함으로써 생산성 향상을 도모할 수 있다."], "explanationText": "독립 가능한 사업부와 조직 단위를 개개의 조직 단위로 나누어 소형화하는 것은 다운사이징(doⅧsizjng)이다.", "note": "정답: 4번\n[지문] 아웃소상(에~cing)에 관한 설명으로 옮지 않은 것은?"}, "0226": {"id": "mgmt_0226", "qid": "0226", "subj": "1.01 경영학일반", "typ": "객관식", "correct": 2, "stemText": "높은 성과를 올리고 있는 회사와 비교분석하여 창조적 모방을 통해 개선하고자 하는 경영혁신 기법은?", "choices": ["1번: ① 동료그룹(peer group) 평가", "2번: ② 벤치마킹(benchmarking)", "3번: ③ 구조조정(restructuring)", "4번: ④ 6시그마(six sigma)", "5번: ⑤ 종합적 품질경영(TQM: total quality management)"], "explanationText": "① 동료그S(peer 옑oup)평가는 360도 피드백 가운데 하 나로 상사가 부하직원을 평가하는 것이 아니라, 동료들이 서로를 평가하는 방법을 의미한다. 벤치마킹(benchmarkjng)은 조직의 업적향상을 위해 최 고수준(best practjce)에 있는 다른 조직의 제품. 서비스, 업무방식 등을 서로 비교하여 새로운 아이디어를 얻고 경 생력을 확보해 나가는 체계적이고 지속적인 개선활동과 정을 의미한다 구조조정(restructunng)은 시스템이나 조직을 새로운 방 향으로 조정하는 것을 말하며, 실제 기업에서 사업포트 폴리오의 개편, 부채비중감소와 같은 자본구조의 변화, 조직구조의 혁신, 보상과 인센티브 제도의 개혁, 기업문화의 혁신과 같은 기업경영의 제반 시스템의 변화를의 미한다. ② 6시그마(5Ⅸ srgma)는 프로세스에서 불량과 변동성을 최 소화하면서 기업의 성공을 달성•유지•최대화하려는 증 합적이고 유연한 시스템을 의미한다. ① 종합적 품질경영(TQM: total quality management)은 기업의 모든 구성원들이 품질향상과 내 •외부 고객만족을 달성하기 위해 지속적으로 노력하는 품질혁신 철학을의 미한다.", "note": "정답: 2번\n[지문] 높은 성과를 올리고 있는 회사와 비교븐석하여 창조적 모방을 통해 개선하고자 하는 경영혁신 기법은?"}, "0227": {"id": "mgmt_0227", "qid": "0227", "subj": "1.01 경영학일반", "typ": "객관식", "correct": 1, "stemText": "목표관리(MBO: Management by Objectives)의 기본 구성요소에 해당하지 않는 것은?", "choices": ["1번: 일방적인 상의하달식 목표 설정", "2번: 상사와 부하의 참여적 목표 설정", "3번: 측정 가능한 구체적 목표", "4번: 명확한 달성 기간 설정", "5번: 정기적인 피드백과 성과 평가"], "explanationText": "① MBO는 상사와 부하가 '상호 협의와 참여'를 통해 목표를 공동으로 설정하며, 일방적인 상의하달(Top-down)식 목표 설정은 MBO의 본질과 정반대이다.", "note": "정답: 1번"}, "0229": {"id": "mgmt_0229", "qid": "0229", "subj": "1.01 경영학일반", "typ": "객관식", "correct": 3, "stemText": "아웃소싱에 대한 설명으로 옳지 않은 것은?", "choices": ["1번: 핵심 부문만 내부화하고, 기타 비핵심부문은 외부에서 조달하는 전략이다.", "2번: 기업의 비용 절감과 유연성 확보가 가능하다.", "3번: 아웃소싱 이후에도 동일한 사업을 수행하므로 리스끄는 감소하지 않는다.", "4번: 장기적으로 실행하면 핵심기술이 상실되고 공급업체에 종속될 위험이 있다."], "explanationText": "① 아웃소상을 실행하게 되는 경우에 일정한 계약 하에 아웃 소상 기업에서 업무를 수행하게 되므로 그에 따른 리스크를 감소시길 수 있다.", "note": "정답: 3번\n[지문] 아웃소싱에 대한 설명으로 옳지 않은 것은?"}, "0230": {"id": "mgmt_0230", "qid": "0230", "subj": "1.01 경영학일반", "typ": "객관식", "correct": 2, "stemText": "리스트럭처렁!(restructunng)에 관한 특징으로 옳지 않은 것은?", "choices": ["1번: 무눙한 경영자의 뢰출", "2번: 업무 프로세스, 절차, 공정의 재설계", "3번: 미래지향적 비전의 구체화", "4번: 비관런사업의 매각", "5번: 전사적 차원으로 진행"], "explanationText": "업무 프로세스, 절차, 공정의 재설계는 BPR(busjness process reengneenng)에 관한 내용이다.", "note": "정답: 2번\n[지문] 리스트럭처렁!(restructuring)에 관한 특징으로 옮지 않은 것은?"}, "0233": {"id": "mgmt_0233", "qid": "0233", "subj": "1.01 경영학일반", "typ": "객관식", "correct": 4, "stemText": "MBO(management by obJective)O 통한 목표 설정 시 출국시 켜야 할 조건에 해당하지 않는 것은?", "choices": ["1번: 사실에 근거하여 누구나 이해할 수 있는 구체적인 육義 이어야 한다.", "2번: 목표는 그 달성 정도를 측정할 수 있도록 설정되어야판", "3번: 조직 전체, 소속부서 및 개인의 사명과 비전에 연계어 야한다.", "4번: 피평가자가 통제하기 힘들 정도로 도전적이고 높은 수 준으로 설정되어야 한다•", "5번: 환경과 상황의 변화가 반영되어야 한다."], "explanationText": "지나치게 어려운 목표는 종업원을 동기부여하지 못하므로 목표는 달성이 가능한 범위내에서 도전적인 것으로 설정되어야 한다.", "note": "정답: 4번\n[지문] MBO(management by obJective)O 통한 목표 설정 시 출국시 켜야 할 조건에 해당하지 않는 것은?"}, "0234": {"id": "mgmt_0234", "qid": "0234", "subj": "1.01 경영학일반", "typ": "객관식", "correct": 3, "stemText": "관리에 관한 설명으로 옳지 않은 것은?", "choices": ["1번: 목표달성 정도를 정기적으로 확인", "2번: 목표설정 과정에 구성원 참여", "3번: 톱다운(top-down)방식의 목표설정", "4번: 목표달성 방법의 자율적 결정", "5번: 동기부여의 효과"], "explanationText": "목표관리(MBO)는 참여적 목표설정을 핵심으로 한다. 이는 목표를 설정하는데 있어 상부로부터 일방적인 롭다운 방식이 아니라 관리자와 함께 하부계층의 구성원들이 참여하여 목표를 설정하는 것을 의미한다.", "note": "정답: 3번\n[지문] 목표관리에 관한 설명으로 옳지 않는 것은?"}, "0238": {"id": "mgmt_0238", "qid": "0238", "subj": "1.01 경영학일반", "typ": "객관식", "correct": 5, "stemText": "목표관리(MBO: management by objectives)의 주요 특성이 아닌 것은?", "choices": ["1번: ① 관리자와 구성원 간의 공동목표 설정", "2번: ② 상위목표와 하위목표의 일치", "3번: ③ 목표관리의 중간시점에서 경과와 진행상황을 피드백하고 향후 방향을 조정하는 중간평가", "4번: ④ 상황변화에 따른 목표의 수정과 우선순위 조정", "5번: ⑤ 호봉제를 통한 안정적 보상시스템 마련"], "explanationText": "목표관리(MBO)는 종업원 개개인에게 목표를 부여하고, 이의 달성정도에 따라 평가하고 이를 기반으로 종업원들을 차 등 보상하는 제도이므로 호봉제를 통한 안정적 보상시스템보다는 성과에 따라 차등 보상하는 성과중심의 보상시스템이 마련되어야 한다.", "note": "정답: 5번\n[지문] 목표관리(MBO: management by objective)의 주요 특성이 아 니 거으7"}, "0240": {"id": "mgmt_0240", "qid": "0240", "subj": "1.01 경영학일반", "typ": "객관식", "correct": 5, "stemText": "관리(MBO)의 일반적 요소가 아닌 것은?", "choices": ["1번: 목표의 구체성(goal specificity)", "2번: 명확한 기간(explicit time period)", "3번: 성과 피드백(performance feedback)", "4번: 참여 적 의사결정(participative decision making)", "5번: 조직구조(organizational structure)"], "explanationText": "목표의 구체성(9예 specificjty), 명확한 기간(e뙤ICit time penod), 성과 피드백(performance feedback), 참여적 의사결정(participative decision making)은 MBO의 일반적 요소이지만, 조직구조'는 MBO의 요소가 아니다.", "note": "정답: 5번\n[지문] 목표관리(MBO)의 일반적 요소가 아닌 것은?"}, "0241": {"id": "mgmt_0241", "qid": "0241", "subj": "1.01 경영학일반", "typ": "객관식", "correct": 2, "stemText": "목표설정이론(Goal Setting Theory)에 관한 설명으로 가장 옳지 않은 것은?", "choices": ["1번: 구체적인(specific) 목표가 모호한 목표보다 더 높은 성과를 이끈다.", "2번: 달성하기 매우 쉬운 목표가 도전적인 목표보다 더 높은 동기부여를 유발한다.", "3번: 개인이 수용 가능한 범위 내에서 난이도가 높은(difficult) 목표가 성과를 높인다.", "4번: 성과에 대한 적시의 피드백이 제공될 때 목표 달성 효과가 커진다.", "5번: 목표에 대한 몰입(goal commitment)이 높을수록 성과가 증대된다."], "explanationText": "② 로크(Locke)의 목표설정이론에 따르면, 너무 쉬운 목표보다는 개인이 달성 가능하다고 수용하는 범위 내에서 '도전적이고 어려운 목표'가 더 높은 동기를 부여한다.", "note": "정답: 2번"}, "0242": {"id": "mgmt_0242", "qid": "0242", "subj": "1.01 경영학일반", "typ": "객관식", "correct": 3, "stemText": "목표관리(MBO)의 한계점 또는 단점으로 옳지 않은 것은?", "choices": ["1번: 단기적 성과에 치중하여 장기적 목표를 소홀히 할 수 있다.", "2번: 목표를 계량화하고 측정하는 데 지나치게 시간과 노력이 소모된다.", "3번: 상사와 부하 간의 의사소통 기회를 단절시킨다.", "4번: 부서 간 지나친 경쟁으로 인해 전사적 협조가 저해될 수 있다.", "5번: 달성하기 쉬운 목표만을 설정하려는 경향이 발생할 수 있다."], "explanationText": "③ MBO는 목표 설정 및 중간 평가 과정에서 상사와 부하 간의 지속적인 면담과 피드백을 유도하므로 의사소통을 단절시키는 것이 아니라 증진시킨다.", "note": "정답: 3번"}, "0245": {"id": "mgmt_0245", "qid": "0245", "subj": "1.01 경영학일반", "typ": "객관식", "correct": 5, "stemText": "목표관리(MBO)의 일반적 요소에 해당하지 않는 것은?", "choices": ["1번: 명확한 기한(time limit)", "2번: 성과 피드백(performance feedback)", "3번: 과정 지향성(process orientation)", "4번: 참여적 의사결정(participative decision making)", "5번: 목표의 명확성(goal specificity)"], "explanationText": "③ MBO는 수단이나 과정보다는 구체적으로 도출되는 산출물과 결과를 중시하는 '결과 지향성(result orientation)'을 특징으로 한다.", "note": "정답: 5번\n목표관리(MBO)의 일반적 요소에 해당하지 않는 것은?"}, "0266": {"id": "mgmt_0266", "qid": "0266", "subj": "1.01 경영학일반", "typ": "객관식", "correct": 3, "stemText": "인간관계론의 호손실험에 관한 설명으로 옳지 않은 것은?", "choices": ["1번: 종업원의 작업능률에 영향을 미치는 요인을 연구하2 다.", "2번: 조명실험은 실험집단과통제집단을 나누어 진행하였다.", "3번: 작업능률향상은 작업장에서 물리적 작업조건 변화가 장 중요하다는 것을 확인하였다.", "4번: 면접조사를 통해 종업원의 감정이 작업에 어떻게 작용 하는가를 파악하였다.", "5번: 작업능률은 비공식조직과 밀접한 관련이 있다는 것을 발견하였다."], "explanationText": "① 호손실험을 통해 작업장에서의 능를향상은 물리적 작업 조건(조명, 작업시간 조정, 휴식시간의 도입, 직무재설계 등)의 변화보다는 인간의 정서적 심리적 요인이 더 중요하다는 것을 확인하였다. 호손실험을 통해 정립된 인간관 계론은 전통적 관리에서 경시되어 온 비공식 조직의 느 거요 상사, 동료와의 관계, 집단 나와 생산성을 좌우하- ^, 의 분위기, 비공식 집단 등 인간관계라는 사실을 밝췰2 로써 경영학의 발전에 큰 공헌을 하였다•", "note": "정답: 3번\n[지문] 2016 산업안전지도사 인간관계론의 호손실험에 관한 설명으로 옳지 않은 것은?"}, "0281": {"id": "mgmt_0281", "qid": "0281", "subj": "1.02 조직행동: 개인", "typ": "객관식", "correct": 3, "stemText": "스키너(B. sklnner)의 작동적 조건화 이É(operant conditi theory)에 포함되지 않는 것은?", "choices": ["1번: 소거(extinction)", "2번: 처벌(punishment)", "3번: 대리적 강화(vicarious reinforcement)", "4번: 긍정적 강화(positive reinforcement)", "5번: 부정적 강화(negative reinforcement)"], "explanationText": "대리적 강화(vicanous reinforcement) 흑은 대리학습은 조작적(작동적) 조건화 이론에 포함되는 것이 아니라 반 두라의 사회적 학습이론에 포함되는 것이다. 행위 뒤에 오는 결과를 조작하여 학습을 유발하는 스키너의 작동적 조건화 이론에 포함되는 것은 아래 그림과 같다. 유해한사건 불유개한 사건 첨가 금정적 강화 posgtive (행동이 증가함) (행통이 중단印 제거 (행동이 중단한 부정적 강화 (행동이 출가합)", "note": "정답: 3번\n"}, "0301": {"id": "mgmt_0301", "qid": "0301", "subj": "1.02 조직행동: 개인", "typ": "객관식", "correct": 1, "stemText": "감정노동(emotional labor)에 대한 설명으로 옳지 않은 것은?", "choices": ["1번: 감정노동이란 업무 현장에서 근로자가 느끼는 감정에 맞추어 조직의 노동문화를 바꿔야 하는 노동을 의미한다.", "2번: 감정부조화(emotional dissonance)는 근로자들이 조직에서 느끼는 감정과 조직에서 요구하는 감정이 다를 때 나타나는 내적 갈등 현상이다.", "3번: 감정부조화 발생 시, 근로자들은 표면 연기(surface acting)와 심층 연기(deep acting) 두 가지 전략으로 대응할 수 있다.", "4번: 표면 연기는 실제 느끼는 감정과 상관없이 조직에서 요구하는 적합한 감정을 겉으로 표현하는 것이다."], "explanationText": "감정노동(emotional 1ab00은 고객을 대할 때, 자신의 감 정이 좋거나 슬프거나 화나는 상황이 있더라도 회사에서 요구하는 감정과 표현만을 고객에게 보여주는 고객 응대 업무 즉, 자신의 감정이 주체적 통제가 아닌 외부로부터 강요되는 일종의 감정규칙에 의해 통제되어지는 것을 의 미한다.", "note": "정답: 1번\n"}, "0305": {"id": "mgmt_0305", "qid": "0305", "subj": "1.02 조직행동: 개인", "typ": "객관식", "correct": 3, "stemText": "성격에 관한 설명으로 옳지 않은 것은?", "choices": ["1번: 자신에게 일어나는 일을 통제할 수 있다고 믿으면 내재 론자(internal locus of control)라고 한다.", "2번: 자기효능감(self-efficacy)은 특정 과업을 얼마나 잘 수행 할 수 있는가에 대한 믿음이다.", "3번: 나르시시즘(narcissism)은 위험을 감수하는 싱향이다.", "4번: 자기관찰(self-monitoring)은 환경의 신호를 읽고 해석하 여 자신의 행위를 환경요구에 맞춰 조절해가는 성향이 다.", "5번: 마키아벨리즘(machiavellism)은 자신의 목적을 위해 다 른 사람을 이용하고 통제하려는 성향이다."], "explanationText": "위험을 감수하는 성향은 말 그대로 위험감수성향 (nsk-takjng 한0한n밃ty)이라고 하며, 나르시시즘(narassjsm)은 자기 자신의 중요성을 과도하게 포장하고, 큰 인정을 요구하며, 주어진 권리를 누리려 하는, 오 만한 성격 유형을 이르는 말이다", "note": "정답: 3번\n"}, "0310": {"id": "mgmt_0310", "qid": "0310", "subj": "1.02 조직행동: 개인", "typ": "객관식", "correct": 2, "stemText": "다음 중 MBTI(Myers-Briggs Type Indicator)에 관한 설명 중 옳지 않은 것은?", "choices": ["1번: 스위스의 심리분석학자 칼 융(Carl Jung)의 연구를 근거로 한다.", "2번: 다섯 가지 차원으로 이루어져 있다.", "3번: 총 16가지의 성격 유형이 제시된다.", "4번: 각각의 차원은 상반된 두 유형으로 분류된다.", "5번: 신뢰성과 타당성이 부족하다는 비판이 있다."], "explanationText": "MBTI는 칼 융(Carl Jung)의 인식과 판단에 대한 심리적 기능이론과 태도이론을 바탕으로 개념화되었다. MBTI는 4가지 차원(에너지 차원, 정보수집, 의사결정, 생활양식)으로 이루어져 있다. 네 가지 차원이 각각 상반된 방향으로 나타날 수 있으며 이에 따라 총 16가지 성격 유형이 제시된다.(2x2x2x기 @에너지차원은외향성(Extroversion)과내향성(lntrovers•on)으로, 정보수집은 감각형(Sensing)과 직관형(iNtution) oe, 의사결정 유형은 사고형(Thinking)과 감정형(Feeling)으로, 생활양식은 판단형(Judging)과 인식형(Perceiving)으로 각각 상반된 두 유형으로 나뉜다. ㉭ 검사 결과가 일정하지 못하다는 점에서 신뢰성의 문제가 있다는 비판이 있고, 외향성 이외에 성격 유형에 대한 근 거가 전형적인 미국식 귀납추리에 근거한 까닭에 타당성 측면에서도 부족하다는 비판이 있다.", "note": "정답: 2번\n"}, "0318": {"id": "mgmt_0318", "qid": "0318", "subj": "1.02 조직행동: 개인", "typ": "객관식", "correct": 3, "stemText": "다음 중 호프스테드대ofstede)가 제시한 국가 간 문화분류 차원 에 해당되지 않은 것은?", "choices": ["1번: 불확실성 기피 성향(uncertainty avoidance)", "2번: 개인주의(individualism) 대 집단주의(collectivism)", "3번: 편협성(parochialism) 대 진취성(progressiveness)", "4번: 남성성(masculinity) 대 여성성(femininity)"], "explanationText": "홀스테드(Geert Hofstede)가 제시한 문화분류 차원은 다 음과 같다 1. 개인주의와 집단주의(lndWiduaIjsm vs collectjvism) 2. 남성문화와 여성문화(mascultmty vs feminimty) 3. 장기 성향과 단기 성향(long vs short-term onentation) 4 권력 격차(po뾰er dßtance) 5 불확실성 회피성향(uncertatnty avoidance)", "note": "정답: 3번\n"}, "0321": {"id": "mgmt_0321", "qid": "0321", "subj": "1.02 조직행동: 개인", "typ": "객관식", "correct": 3, "stemText": "E. T. Hall의 배경 문화이É(context culture theory)에 대흐 명으로 옳지 않은 것은?", "choices": ["1번: 고배 경 문화(high context culture)란 상황중시 문화라 도 불리며 타인과 의사소통하는 경우 타인의 배경을 시하는 문화를 의 미한다.", "2번: 저배경 문화(low context culture)란 공통의 경험이 결 되어 객관적 의사소통이 필요하다.", "3번: 고배경 문화에서 비언어적 의사소통에 비해 언어적 사소통이 많이 나타난다.", "4번: 저배경 문화에서는 기록과 같은 &#x27; 직접적’ 의사소통이 호된다.", "5번: 배경 문화이론은 배경 문화가 서로 다른 국가 사이어 사소통이 있을 때 이를 알고 대처할 수 있도록 해 준다 시사점이 있다."], "explanationText": "고배경 문화란 상황중시 문화라고도 불리며 타인과 의사 소통하는 경우 타인의 배경을 중시하는 문화를 의미한다. 예를 들어 한국에서는 타인과의 관계에서 명함교환이의 미가 있는 것을 고배경 문화현상의 일종으로 볼 수 있다. 0.@ 서배경 문화는 주로 미국, 유럽. 독일, 스위스등과 같은 다인종 국가에서 공통의 경험이 결핍되어 있는 경 우 나타나는 문화이다. 공통의 경험이 결핍되어 있어 직접적이고 객관적인 언어, 문자, 문서 위주의 의사소 통이 주로 나타난다 고배경 문화에서는 인간관계에서 배경, 신분, 직책에 영 향을 많이 받기 때문에 간접적 의사소통과 같은 비언어적 의사소통이 많이 나타난다. 배경 문화이론은 배경 문화가 서로 다른 국가 사이에 의사소통이 있을 때 이를 알고 대처할 수 있도록 해 준다. 예를 들어 고배경 문화인 우리나라 사람이 미국과 같은 저배경 문화의 국가 사람들과 의사소통을 하는 경우, 우 리나라에서 의사소통할 때와 다르게 문서, 언어에 신경을 써서 의사소통하는 것을 들 수 있다.", "note": "정답: 3번\n"}, "0324": {"id": "mgmt_0324", "qid": "0324", "subj": "1.02 조직행동: 개인", "typ": "객관식", "correct": 4, "stemText": "미국 인류학자인 에드워드 홀(Edward Hall)은 배경을 기준으로 문화를 분류했다. 배경이란 커뮤니케이션 상황 또는 명시적으로 표현되지 않은 의도를 말하며, 맥락이라고도 불린다. 문화는 배경의 영향력에 따라 고배경 문화와 저배경 문화로 구분된다. 다음 중 고배경 문화에 대한 설명으로 가장 적절하지 않은 것은?", "choices": ["1번: 우리나라 문화는 미국이나 독일 등 서구 국가에 비해 고배경 문화 성격이 높다.", "2번: 고배경 문화에서는 저배경 문화에 비해 시간 개념이 분명하지 않다.", "3번: 고배경 문화에서는 협상을 오래 끈다. 이러한 목적은 서로 상대를 알기 위함이다.", "4번: 고배경 문화에서는 계약서와 같은 문서화된 합의를 인간관계나 신뢰보다 더 중시한다."], "explanationText": "十 @ @저배경 문화(상황경시문화: low<ontext culture)는 미 국과 유럽의 독일. 스칸디나비아국가, 스위스 등의 국가들이 포함되는데, 이들 국가는 다인종인 관계로 공통의 경험이 결핍되어 있어 상세하고 객관적인 정보를 제공해 야 하기 때문에 언어 위주의 직접적인 의사소통을 한다.", "note": "정답: 4번\n"}, "0334": {"id": "mgmt_0334", "qid": "0334", "subj": "1.02 조직행동: 개인", "typ": "객관식", "correct": 1, "stemText": "자신이 속한 집단의 지각에 기초하여 타인을 평가하는 지각적 오류는?", "choices": ["1번: 스테레오타입", "2번: 후광효과", "3번: 대조효과", "4번: 최근효과", "5번: 자존적 편견"], "explanationText": "十 0 0 스테레오타입(ste℃otype): 피평가자가 속한 사회적 집단의 속성을 기초로 피평가자를 평가하려는 경향이다. 즉 평가자 자신이 피평가자 속한 집단의 속성 지각을 기준으로 평가하는 것이다. 한마디로 고정관념을 가지고 평가하는 것을 말한다", "note": "정답: 1번\n"}, "0342": {"id": "mgmt_0342", "qid": "0342", "subj": "1.02 조직행동: 개인", "typ": "박스선택형", "correct": 4, "stemText": "공정한 평가를 저해하는 요소에 대한 다음 설명 중 옳은 것을 모두 고른 것은?", "choices": ["1번: ㄱ, ㄴ", "2번: ㄱ, ㄷ", "3번: ㄴ, ㄹ", "4번: ㄱ, ㄴ, ㄷ, ㄹ"], "explanationText": "十2 외부적 상황이 모호할수록 자신의 경험, 욕구, 동기를 근거로 눈에 먼저 들어오는 정보에 의존하고 다른 정보는 무시하 려는 경향은 선택적 지각(selective perception)이며, 논리 적 오류(|ogical error)란 평가자가 평소 논리적인 사고에 얽 매여 논리적으로 관계가 없는 것을 임의적으로 평가해 버리", "note": "정답: 4번\n"}, "0346": {"id": "mgmt_0346", "qid": "0346", "subj": "1.02 조직행동: 개인", "typ": "객관식", "correct": 4, "stemText": "인사평가의 오류 중 평가자가 평가측정을 하여 다수의 피평가자 에게 점수를 부여할 때 점수의 분포가 특정방향으로 쏠리는 현상 으로 인해 발생하는 분배적 오류(Distributional Error) 혹은 항상 오류(constant Error)에 해당하는 것으로만 옳게 짝지은 것은?", "choices": ["1번: 유사성 오류, 대비 오류, 관대화 오류", "2번: 유사성 오류，관대화 오류, 중심화 오류", "3번: 대비 오류, 관대화오류, 중심화오류", "4번: 관대화 오류, 중심화 오류, 가혹화 오류 코레일 수송직렬 복원 2020 앞의 내용들 보다는 나중에 제시된 내용을 보다 많이 기억하는"], "explanationText": "는 것은 관대화 오류(leniency error), 중심화 오류(central error), 가혹화 오류(stnctness e四r)이다 항상오류(constant error) 특정 평가자가 다른 평가자들에 비해 피평가자들에게 언제나 높은 점수 혹은 언제나 낮은 점수를 주는 오류를 말한다. 높은 점수를 주거나 낮은 점수를 주는 것이 언제나 일관적 이라는 점에서 항상오류는 일관적 오류 혹은 규칙적 오류 (systematic error)라고 불리기도 한다. 고과평가 상황에서 항상오류가 발생하면 피평가자는 어떤 평가자를 만나는지에 따라서 높은 점수를 받기도 하고 낮은 점수를 받기도 하기 때문에 객관적 평가가 이루어지기 어렵게 된다.", "note": "정답: 4번\n"}, "0347": {"id": "mgmt_0347", "qid": "0347", "subj": "1.02 조직행동: 개인", "typ": "객관식", "correct": 5, "stemText": "앞의 내용들 보다는 나중에 제시된 내용을 보다 많이 기억하는 경향을 무엇이라고 하는가?", "choices": ["1번: 스테레오타이핑", "2번: 대비효과", "3번: 주관의 객관화", "4번: 후광효과", "5번: 최근 효과"], "explanationText": "十0 ㉭최근효과는 제공된 정보의 시간이 차이가 있을 때 어떤 정보에 비중을 두는가의 문제로써 가장 최근의 것이 기 억에 남게 되는데, 이 때문에 과거 행위보다 최근의 행위에 비중을 두어 대상을 인식하게 되는 효과를 의미한다.", "note": "정답: 5번\n"}, "0358": {"id": "mgmt_0358", "qid": "0358", "subj": "1.02 조직행동: 개인", "typ": "객관식", "correct": 4, "stemText": "경영자들이 내리는 의사결정에는 다양한 오류들이 존재한다. 다 음 중 매몰비용 오류에 해당하는 것은?", "choices": ["1번: 선별적으로 정보를 구성하고 선택하는 오류", "2번: 과거의 선택과 부합되는 정보만을 선택하는 오류", "3번: 실패 원인을 내부가 아닌 외부에서만 찾는 오류", "4번: 과거의 선택에 매달리고 집착하는 오류"], "explanationText": "선별적으로 정보를 구성하고 선택하는 오류를 선택적 지 각 오류라고 한다. 과거의 선택과 부합하는 정보만을 선택하는 것은 확증 오류(confirmaüon bias)이다. 확증오류는 선택적 지각의 특수한 경우로 과거의 선택을 뒷받침하는 정보는 수 집하고 과거의 판단이 틀렸다고 하는 정보는 무시하는 것이다. 자신의 실패 원인은 내부가 아니라 외부에서 찾고, 성공의 원인은 외부가 아니라 내부에서 찾는 오류는 자존적 편d(self-serving bias)이다. @매몰비용(sunk cost)은 이미 어떠한 일을 진행하면서 지 출되어 회수할 수 없는 비용을 의미한다. 매몰비용으로 인해 이미 실패하거나 또는 실패가 예상되는 일에 시간, 노력, 예산 등을 지속적으로 투자하는 것을 '매몰비용의 오류라고 한다.", "note": "정답: 4번\n"}, "0361": {"id": "mgmt_0361", "qid": "0361", "subj": "1.02 조직행동: 개인", "typ": "객관식", "correct": 1, "stemText": "의사결정에 크게 영향을 미치는 중요한 요소는 의사결정 스타일 이다. 의사결정 스타일을 모호성을 용인하는 정도와 합리성(이 성적 또는 직관적)을 기준으로 4가지로 구분할 수 있다. 다음 중 모호성을 용인하지 못하며 이성적으로 따져 결정하는 스타일을 지칭하는 용어로서 가장 적절한 것은?", "choices": ["1번: 지시적 의사결정 스타일", "2번: 분석적 의사결정 스타일", "3번: 개념적 의사결정 스타일", "4번: 행동적 의사결정 스타일"], "explanationText": "의사결정 스타일을 모호성을 용인하는 정도와 합리성(이성 적 또는 직관적)을 기준으로 4가지로 구분하면 아래와 같다. 높다 모호성에 대한 관용 분석력 지시적 이성적 개념적 행동적 직관적 가치지향", "note": "정답: 1번\n"}, "0372": {"id": "mgmt_0372", "qid": "0372", "subj": "1.02 조직행동: 개인", "typ": "박스선택형", "correct": 1, "stemText": "매슬로우(Maslow)의 욕구단계를 순서대로 나열한 것은?", "choices": ["1번: ㄱ - ㄴ - ㄷ - ㄹ - ㅁ", "2번: ㄱ - ㄷ - ㄴ - ㄹ - ㅁ", "3번: ㄴ - ㄱ - ㄷ - ㄹ - ㅁ", "4번: ㄴ - ㄱ - ㄷ - ㅁ - ㄹ", "5번: ㄷ - ㄱ - ㄴ - ㄹ - ㅁ"], "explanationText": "매슬로(Maslow)의 욕구 5단계는 '생리적 욕구 -+ 안전 -+ 사회적 욕구(소속욕구) -+ 존경욕구 - 자아실현 욕구•으로 점점 높아진다.", "note": "정답: 1번\n"}, "0375": {"id": "mgmt_0375", "qid": "0375", "subj": "1.02 조직행동: 개인", "typ": "객관식", "correct": 2, "stemText": "맥그리거(D. McGregor)의 x-Y이론은 인간에 대한 기본 가정에 따라 동기부여방식이 달라진다는 것이다. Y이론에 해당하는 가 정 또는 동기부여방식이 아닌 것은?", "choices": ["1번: 문제해결을 위한 창조적 능력 보유", "2번: 직무수행에 대한분명한 지시", "3번: 조직목표 달성을 위한 자기 통제", "4번: 성취감과 자아실현 추구", "5번: 노동에 대한 자연스러운 수용"], "explanationText": "다5 직무수행에 대한 분명한 지시는 x이론적 관점이고, 직무 수행에 대한 자율성 부여는 Y이론적 관점이다.", "note": "정답: 2번\n"}, "0378": {"id": "mgmt_0378", "qid": "0378", "subj": "1.02 조직행동: 개인", "typ": "박스선택형", "correct": 4, "stemText": "맥그리거(D. McGregor)의 XY이론 중 Y이론에 관한 설명으로 옳은 것을 모두 고른 것은?", "choices": ["1번: ㄱ, ㄴ", "2번: ㄱ, ㄷ", "3번: ㄱ, ㄹ", "4번: ㄴ, ㄹ", "5번: ㄷ, ㄹ"], "explanationText": "그 x이론적 가정에 해당하는 내용이다. c x이론적 가정에 해당하는 내용이다.", "note": "정답: 4번\n"}, "0379": {"id": "mgmt_0379", "qid": "0379", "subj": "1.02 조직행동: 개인", "typ": "객관식", "correct": 2, "stemText": "인간의 욕구는 계층을 형성하며, 고차원의 욕구는 저차원의 욕구가 충족될 때 동기부여 요인으로 작용한다는 욕구단계이론을 제시한 사람은?", "choices": ["1번: 맥그리거(D. McGregor)", "2번: 매슬로우(A. Maslow)", "3번: 페이욜(H. Fayol)", "4번: 버나드(C. Barnard)", "5번: 사이몬(H. Simon)"], "explanationText": "m @ 0 맥그리거(D. McGregor): ><•Y이론 매슬로우(A Maslow): 욕구단계이론(needs hierarchy theory) 0페욜대. Fayol): 일반관리É(general administrative theory), 14가지 일반관리 원칙, 경영관리의 5요소(계획, 조직, 지휘, 조정, 통제) @버나드(c. Barnard). 조직이란 두명 이상의 사람의 의식적 협력 활동 또는 힘으로 구성된 협동시스템 (cooperative system)01 라고 주장 ㉭사이몬대. Simon): 의사결정의 제한된 합리성 모형 (bounded raüonality model)", "note": "정답: 2번\n"}, "0381": {"id": "mgmt_0381", "qid": "0381", "subj": "1.02 조직행동: 개인", "typ": "객관식", "correct": 1, "stemText": "맥그리거(D. McGregor)의 X이론에서 인간에 대한 가정에 해당하는 것은?", "choices": ["1번: 대다수 사람들은 조직문제를 해결할 만한 능력이나 창의성이 없다.", "2번: 일은 고통의 원천이 되기도 하지만 조건여하에 따라 만족의 근원이 된다.", "3번: 인간은 외적 강제나 처벌의 위협이 없더라도 조직목표를 위하여 자기관리와 자기통제를 행한다.", "4번: 현대조직에 있어 인간의 지적 능력은 그 일부분밖에 활용되지 못하고 있다.", "5번: 일정 조건하에서 인간은 스스로 책임질 뿐만 아니라 오히려 그것을 추구한다."], "explanationText": "x 이론은 대다수 사람들은 조직문제를 해결할 만한 능력이나 창의성이 없다고 가정한다. 즉 사람을 부정적으로 보기 때문에 감시와 감독이 필요하다그 본다.", "note": "정답: 1번\n"}, "0392": {"id": "mgmt_0392", "qid": "0392", "subj": "1.02 조직행동: 개인", "typ": "객관식", "correct": 4, "stemText": "허즈버그(F. Herzberg)의 동기 - 위생이É(two-factor theory•2 요인 이론)에 대한 설명으로 옳지 않은 것은?", "choices": ["1번: 동기요인은 직무만족 요인이며, 위생요인은 직무불만족 요인이다.", "2번: 작업조건, 고용안정，회사정책은 위생요인이다.", "3번: 직무의 불만족요인을 제거하고, 만족요인으로 동기를 유발해야 성과를 높일 수 있다.", "4번: 만족요인인 종업원의 임금 인상으로 성과를 높일 수 있 다."], "explanationText": "임금은 대표적인 위생요인이다.", "note": "정답: 4번\n"}, "0393": {"id": "mgmt_0393", "qid": "0393", "subj": "1.02 조직행동: 개인", "typ": "객관식", "correct": 1, "stemText": "사랑에 실패한 사람들 중에는 갑자기 식욕이 느는 경우가 있다고 한다. 이 현상을 설명할 수 있는 이론으로 가장 적절한 것은?", "choices": ["1번: 타와3（존재관계성장） 이론", "2번: 요인 이론", "3번: 욕구단계이론", "4번: &quot; 이론"], "explanationText": "실패한 사람이 갑자기 식욕이 느는 것은 욕구가 좌절된 사람이 그보다 낮은 단계의 욕구를 더 회구하게 된다는 ERG 이론으로 설명이 가능하다.", "note": "정답: 1번\n"}, "0396": {"id": "mgmt_0396", "qid": "0396", "subj": "1.02 조직행동: 개인", "typ": "객관식", "correct": 1, "stemText": "고차원적 욕구가 만족되지 않아 저차원의 욕구로 가게 되는 좌 절-퇴행 형태를 취하는 이론은 무엇인가?", "choices": ["1번: 앨더퍼 ERG 이론", "2번: 매슬로우 욕구단계이론", "3번: 허즈버그 2요인 이론", "4번: 맥클리랜드 성취동기이론", "5번: 아지리스의 미성숙• 성숙 이론"], "explanationText": "일더퍼 ERG 이론은 욕구의 관족-진행을 인정하지만 상 위 욕구에 대해 불충족한 시에는 하위 욕구를 더 강하게 요구하게 된다는 '좌절-퇴행' 가설도 포함하고 있다.", "note": "정답: 1번\n"}, "0398": {"id": "mgmt_0398", "qid": "0398", "subj": "1.02 조직행동: 개인", "typ": "객관식", "correct": 1, "stemText": "허츠버그(F. Herzberg)의 꼬인 이É(two-factor theory)에 대 한 설명으로 가장 적절한 것은?", "choices": ["1번: 임금, 작업조건, 회사정책은 위생요인에 해당한다.", "2번: 위생요인을 개선하면 만족이 증가한다.", "3번: 직장에서 타인으로부터 인정받지 못한 직원은 불만족하 게 된다.", "4번: 불만족을 해소시키면 만족이 증가한다."], "explanationText": "(0 맞는 보기. 위생요인은 불만족을 줄여주는 요인으로 이에는 급여(임금), 기술적 감독, 회사의 정책과 행정, 감독자 (상세와의 인간관계, 하급자와의 인간관계, 동료와의 인 간관계, 작업조건, 개인생활 요소들, 직위, 직장의 안정 성 등이 있다. 위생요인을 개선하면 불만족이 줄어든다. '인장은 동기요인에 해당하며 인정받지 못한 직원은 만족이 줄어든다. @ 허쯔버그는 만족과 불만족을 상이한 차원으로 보았으므로 불만족이 만족에 영향을 미치는 것은 아니다.", "note": "정답: 1번\n"}, "0864": {"id": "mgmt_0864", "qid": "0864", "subj": "1.05 인적자원관리", "typ": "객관식", "correct": 1, "stemText": "직무기술서에 포함되는 내용으로 옳지 않은 것은?", "choices": ["1번: 직무 수행에 필요한 지식과 기술", "2번: 직무의 구체적인 내용", "3번: 직무 수행 절차와 방법", "4번: 직무 수행에 필요한 자원 및 설비", "5번: 직무 수행 환경"], "explanationText": "직무기술서(job description)에는 TDR(task, duty, responsibility)이 포함되며, 직무명세서(job specification)에는 KSA(knowledge, skill, ability)가 포함된다. 따라서 직무 수행에 필요한 지식과 기술은 직무명세서에 포함된다.", "note": "정답: 1번\n직무기술서에 포함되는 내용으로 옳지 않은 것은?"}};
+
+let curTab = 'all'; // 'all' | 'again'
+let curFilter = 'all';
+let query = '';
+let clozeOn = false;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+function formatCloze(text) {
+  return esc(text).replace(/\{\{([^}]+)\}\}/g, (_, inner) =>
+    `<span class="cloze" tabindex="0" role="button" aria-label="가려진 개념">${inner}</span>`
+  );
+}
+
+// Theme cycling (standalone convenience + cards.html sync)
+const THEMES = ['paper', 'white', 'dark'];
+function syncThemeBtn() {
+  const cur = document.documentElement.dataset.theme || 'paper';
+  const labels = { paper: '페이퍼', white: '화이트', dark: '다크' };
+  $('btnTheme').textContent = '테마: ' + (labels[cur] || '자동');
+}
+$('btnTheme').onclick = () => {
+  const cur = document.documentElement.dataset.theme || 'paper';
+  const next = THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length];
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem('cards_theme_v1', next); } catch(e) {}
+  syncThemeBtn();
+};
+syncThemeBtn();
+
+// Cloze toggle
+$('btnCloze').onclick = () => {
+  clozeOn = !clozeOn;
+  document.body.classList.toggle('cloze-on', clozeOn);
+  $('btnCloze').classList.toggle('on', clozeOn);
+  $('btnCloze').textContent = clozeOn ? '가리고 쓰기 ON' : '가리고 쓰기 OFF';
+  $('btnRevealAll').style.display = clozeOn ? '' : 'none';
+  if (!clozeOn) document.querySelectorAll('.cloze.revealed').forEach(el => el.classList.remove('revealed'));
+};
+$('btnRevealAll').onclick = () => {
+  const unrevealed = document.querySelectorAll('.cloze:not(.revealed)');
+  if (unrevealed.length) {
+    unrevealed.forEach(el => el.classList.add('revealed'));
+    $('btnRevealAll').textContent = '다시 모두 가리기';
+  } else {
+    document.querySelectorAll('.cloze.revealed').forEach(el => el.classList.remove('revealed'));
+    $('btnRevealAll').textContent = '모두 펼치기';
+  }
+};
+document.addEventListener('click', e => {
+  const cl = e.target.closest('.cloze');
+  if (cl && clozeOn) { cl.classList.toggle('revealed'); return; }
+  const ch = e.target.closest('.chap-head');
+  if (ch) { ch.closest('.chap-card').classList.toggle('collapsed'); return; }
+  const qs = e.target.closest('.q-summary');
+  if (qs) { qs.closest('.q-item').classList.toggle('open'); return; }
+});
+document.addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('cloze') && clozeOn) {
+    e.preventDefault(); e.target.classList.toggle('revealed');
+  }
+});
+
+let allExpanded = true;
+$('btnExpandChaps').onclick = () => {
+  allExpanded = !allExpanded;
+  document.querySelectorAll('.chap-card').forEach(c => c.classList.toggle('collapsed', !allExpanded));
+  $('btnExpandChaps').textContent = allExpanded ? '단원 모두 접기' : '단원 모두 펼치기';
+};
+$('btnExpandChaps').textContent = '단원 모두 접기';
+
+function renderChips() {
+  const chips = curTab === 'all'
+    ? [['all', '전체'], ['p1', '1. 인사조직'], ['p2', '2. 마케팅'], ['p3', '3. 경영과학·운영관리']]
+    : [['all', '전체 (40)'], ['1.01 경영학일반', '1.01 경영학일반 (17)'], ['1.02 조직행동: 개인', '1.02 조직행동: 개인 (22)'], ['1.05 인적자원관리', '1.05 인적자원관리 (1)']];
+  $('chipBar').innerHTML = chips.map(([id, lbl]) =>
+    `<button class="chip${curFilter===id?' on':''}" data-f="${esc(id)}" type="button">${esc(lbl)}</button>`
+  ).join('');
+  $('chipBar').querySelectorAll('.chip').forEach(b => b.onclick = () => {
+    curFilter = b.dataset.f; render();
+  });
+}
+
+function renderBanner() {
+  if (curTab === 'all') {
+    $('banner').innerHTML = `
+      <div class="banner-txt">
+        <span class="badge-pdf">PDF 154p 전 범위</span>
+        <b>인사조직 · 마케팅 · 경영과학·운영관리</b> 핵심 체계표입니다. <b>가리고 쓰기</b>를 켜고 파란 키워드를 눌러 인출 연습을 해보세요.
+      </div>
+      <button class="pill-btn again-on" type="button" onclick="switchTab('again')">오늘 다시한 40문제 보기 →</button>
+    `;
+  } else {
+    $('banner').innerHTML = `
+      <div class="banner-txt">
+        <span class="badge-again">2026-11-30 다시(0) 40문항</span>
+        오늘 다시한 40문제를 <b>10개 핵심 개념</b>으로 묶었습니다. 각 문항을 눌러 지문·정답·해설을 바로 확인하세요.
+      </div>
+      <button class="pill-btn" type="button" onclick="switchTab('all')">전체 체계표 보기</button>
+    `;
+  }
+}
+
+function switchTab(t) {
+  curTab = t; curFilter = 'all';
+  $('tabAll').classList.toggle('on', t === 'all');
+  $('tabAgain').classList.toggle('on', t === 'again');
+  $('btnExpandChaps').style.display = t === 'all' ? '' : 'none';
+  render();
+}
+$('tabAll').onclick = () => switchTab('all');
+$('tabAgain').onclick = () => switchTab('again');
+$('qSearch').oninput = e => { query = e.target.value.trim().toLowerCase(); renderContent(); };
+
+function matchQuery(str) {
+  if (!query) return true;
+  return str.toLowerCase().includes(query);
+}
+
+function renderAll() {
+  let html = '';
+  for (const part of CURRICULUM) {
+    if (curFilter !== 'all' && part.partId !== curFilter) continue;
+    let partHtml = '';
+    for (const ch of part.chapters) {
+      let topicsHtml = '';
+      let matchedCount = 0;
+      for (const tp of ch.topics) {
+        const blob = tp.title + ' ' + tp.items.join(' ') + (tp.table ? JSON.stringify(tp.table) : '');
+        if (!matchQuery(blob)) continue;
+        matchedCount++;
+        let tblHtml = '';
+        if (tp.table) {
+          tblHtml = `<div class="tbl-wrap"><table class="ctbl"><thead><tr>${tp.table.headers.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${tp.table.rows.map(r=>`<tr>${r.map(c=>`<td>${formatCloze(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+        }
+        topicsHtml += `
+          <div class="topic-tile">
+            <div class="topic-top">
+              <span class="topic-title">${esc(tp.title)}</span>
+              <span class="badge-pdf">${esc(tp.page)}</span>
+            </div>
+            ${tblHtml}
+            <ul class="topic-list">
+              ${tp.items.map(it => `<li>${formatCloze(it)}</li>`).join('')}
+            </ul>
+          </div>`;
+      }
+      if (!matchedCount) continue;
+      partHtml += `
+        <section class="chap-card">
+          <button class="chap-head" type="button">
+            <span>${esc(ch.chap)}</span>
+            <span class="cnt">${matchedCount}개 주제</span>
+          </button>
+          <div class="chap-body">${topicsHtml}</div>
+        </section>`;
+    }
+    if (partHtml) {
+      html += `<h2 class="part-hdr">${esc(part.part)}</h2>${partHtml}`;
+    }
+  }
+  $('content').innerHTML = html || '<div class="empty">검색 결과가 없습니다.</div>';
+}
+
+function renderAgain() {
+  let html = '';
+  for (const cl of CLUSTERS) {
+    if (curFilter !== 'all' && cl.subj !== curFilter) continue;
+    const qs = cl.qids.map(qid => AGAIN_MAP[qid]).filter(Boolean);
+    const clusterBlob = cl.title + ' ' + cl.summary + ' ' + cl.points.join(' ') + ' ' +
+      qs.map(q => q.qid + ' ' + q.stemText + ' ' + q.explanationText).join(' ');
+    if (!matchQuery(clusterBlob)) continue;
+
+    const qHtml = qs.map(q => `
+      <div class="q-item">
+        <button class="q-summary" type="button">
+          <span class="q-qid">문 ${esc(q.qid)}</span>
+          <span class="q-stem-preview">${esc(q.stemText)}</span>
+          <span class="badge-good">정답 ${esc(q.correct)}</span>
+        </button>
+        <div class="q-detail">
+          <div><b>지문:</b> ${esc(q.stemText)}</div>
+          ${q.choices && q.choices.length ? `<ol class="q-choices">${q.choices.map(ch=>`<li>${esc(ch.replace(/^\d+번:\s*/,''))}</li>`).join('')}</ol>` : ''}
+          <div class="q-exp"><b>해설:</b> ${esc(q.explanationText || '해설 없음')}</div>
+        </div>
+      </div>
+    `).join('');
+
+    html += `
+      <article class="cluster-card">
+        <div class="cluster-hdr">
+          <h3 class="cluster-title">${esc(cl.title)}</h3>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <span class="badge-again">${qs.length}문항</span>
+            <span class="badge-pdf">${esc(cl.pdfRef)}</span>
+          </div>
+        </div>
+        <p class="cluster-sub">${esc(cl.summary)}</p>
+        <div class="cluster-box">
+          <ul class="topic-list">
+            ${cl.points.map(p => `<li>${formatCloze(p)}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="q-list">${qHtml}</div>
+      </article>
+    `;
+  }
+  $('content').innerHTML = html || '<div class="empty">검색 결과가 없습니다.</div>';
+}
+
+function renderContent() {
+  if (curTab === 'all') renderAll(); else renderAgain();
+}
+function render() {
+  renderChips();
+  renderBanner();
+  renderContent();
+}
+render();
+</script>
+</body>
+</html>
