@@ -19112,6 +19112,7 @@ $('ovlImg').onclick=closeImg;
   let paused = false;
   let loopTimer = null;
   let activeEl = null;
+  let currentUtterance = null; // 모바일 Safari/Chrome GC 방지용 참조 유지
 
   function clearHighlight() {
     if (activeEl) { activeEl.classList.remove('tts-speaking'); activeEl = null; }
@@ -19182,7 +19183,10 @@ $('ovlImg').onclick=closeImg;
     }
     const ko = voices.filter(v => /^ko/i.test(v.lang));
     if (!ko.length) return null;
-    return ko.find(v => /SunHi|Google|Yuna|Sora|Natural/i.test(v.name)) || ko[0];
+    // 모바일에서는 localService 음성을 우선하고, 없으면 OS 기본 ko-KR에 맡긴다
+    return ko.find(v => v.localService && /SunHi|Google|Yuna|Sora|Natural/i.test(v.name))
+      || ko.find(v => v.localService)
+      || null;
   }
 
   function cleanText(raw, isChoice) {
@@ -19222,9 +19226,13 @@ $('ovlImg').onclick=closeImg;
     if (loopTimer) { clearTimeout(loopTimer); loopTimer = null; }
     playing = false;
     paused = false;
+    currentUtterance = null;
     clearHighlight();
     if ($('ttsStatus')) $('ttsStatus').textContent = '';
-    if (synth) { try { synth.cancel(); } catch (e) {} }
+    // 아무것도 재생 중이 아닐 때 cancel()을 부르면 iOS/Android에서 직후 speak()가 씹히는 버그 방지
+    if (synth && (synth.speaking || synth.pending)) {
+      try { synth.cancel(); } catch (e) {}
+    }
     syncUi();
   }
 
@@ -19233,6 +19241,7 @@ $('ovlImg').onclick=closeImg;
       if (typeof toast === 'function') toast('이 브라우저는 음성 읽기를 지원하지 않아요');
       return;
     }
+    const needDelay = !!(synth.speaking || synth.pending);
     ttsStop();
     if (!items.length) return;
     const myId = ++sessionId;
@@ -19242,10 +19251,12 @@ $('ovlImg').onclick=closeImg;
 
     const voice = pickVoice();
     let idx = 0;
+    let errCount = 0;
 
     function next() {
       if (myId !== sessionId) return;
       if (idx >= items.length) {
+        currentUtterance = null;
         clearHighlight();
         if (onDone) { onDone(myId); }
         else { playing = false; paused = false; syncUi(); }
@@ -19254,6 +19265,7 @@ $('ovlImg').onclick=closeImg;
       const item = items[idx++];
       if (!item.text) { next(); return; }
       const u = new SpeechSynthesisUtterance(item.text);
+      currentUtterance = u;
       u.lang = (voice && voice.lang) || 'ko-KR';
       if (voice) u.voice = voice;
       u.rate = Number(cfg.rate) || 1.1;
@@ -19263,10 +19275,30 @@ $('ovlImg').onclick=closeImg;
         if ($('ttsStatus')) $('ttsStatus').textContent = item.label || '';
       };
       u.onend = () => { if (myId === sessionId) next(); };
-      u.onerror = () => { if (myId === sessionId) next(); };
-      try { synth.speak(u); } catch (e) { next(); }
+      u.onerror = (ev) => {
+        if (myId !== sessionId) return;
+        errCount++;
+        const errType = ev && ev.error;
+        if (errType === 'not-allowed') {
+          ttsStop();
+          if (typeof toast === 'function') toast('모바일에서는 화면의 재생 버튼을 한 번 눌러 시작해 주세요');
+          return;
+        }
+        if (errCount >= items.length) {
+          ttsStop();
+          if (typeof toast === 'function') toast('음성 재생에 실패했어요 (기기 무음/TTS 설정 확인)');
+          return;
+        }
+        next();
+      };
+      try {
+        if (synth.paused) synth.resume();
+        synth.speak(u);
+      } catch (e) { next(); }
     }
-    next();
+    // 기존 음성을 cancel()한 경우에만 짧게 대기, 아니면 사용자 탭 제스처 안에서 동기 호출(iOS 필수)
+    if (needDelay) loopTimer = setTimeout(next, 60);
+    else next();
   }
 
   function buildFrontItems(c) {
@@ -19436,7 +19468,7 @@ $('ovlImg').onclick=closeImg;
     const wasPlaying = playing;
     const r = _reveal.apply(this, arguments);
     if (cfg.autoMode === 'loop' || wasPlaying) {
-      setTimeout(() => { if (revealed && cur()) playBack(); }, 150);
+      if (revealed && cur()) playBack();
     }
     return r;
   };
