@@ -627,6 +627,7 @@ details.rd-sec[open]>summary::before{transform:rotate(90deg);}
 #ovlHd{position:fixed;inset:0;z-index:80;background:var(--bg);display:none;flex-direction:column;
   padding:calc(env(safe-area-inset-top) + var(--sat-extra)) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);}
 #ovlHd.show{display:flex;}
+#ovlCard.show{z-index:90;}
 #ovlHd .hd-bar{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:4px 12px 2px;min-height:46px;
   border-bottom:1px solid var(--line);background:var(--surface);}
 #ovlHd .hd-ttl{flex:1;min-width:0;font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
@@ -16049,7 +16050,14 @@ function applyTheme(){ const de=document.documentElement;
   de.dataset.light=lightPref; lsSet(K_THEME,theme); lsSet(K_LIGHT,lightPref);
   const col=getComputedStyle(de).getPropertyValue('--c-bg').trim()||'#F2EEE6';
   const mc=document.querySelector('meta[name=theme-color]');
-  if(mc)mc.content=col; else{const m=document.createElement('meta');m.name='theme-color';m.content=col;document.head.appendChild(m);} }
+  if(mc)mc.content=col; else{const m=document.createElement('meta');m.name='theme-color';m.content=col;document.head.appendChild(m);}
+  try{ const fd=$('hdFrame')?.contentDocument?.documentElement; if(fd){ if(theme==='auto') delete fd.dataset.theme; else fd.dataset.theme=theme; fd.dataset.light=lightPref; } }catch(e){} }
+window.__curricBridge=()=>({
+  cards: typeof DATA!=='undefined'?DATA:[],
+  logWeeks: typeof logWeeks!=='undefined'?logWeeks:{},
+  todayKey: typeof todayKey==='function'?todayKey():'',
+  openCardSheet: typeof openCardSheet==='function'?openCardSheet:null
+});
 function syncThemeSeg(){
   document.querySelectorAll('#themeSeg [data-th]').forEach(b=>b.classList.toggle('on',b.dataset.th===theme));
   document.querySelectorAll('#lightSeg [data-lt]').forEach(b=>b.classList.toggle('on',b.dataset.lt===lightPref));
