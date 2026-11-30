@@ -779,8 +779,16 @@ details.ss-score[open]>summary{border-bottom:1px solid var(--line);margin-bottom
 .sheet.wide{max-width:520px;}
 .cs-scope{font-size:12px;font-weight:700;color:var(--faint);letter-spacing:.02em;margin-bottom:6px;-webkit-user-select:text;user-select:text;}
 .cs-front{font-size:17px;font-weight:700;line-height:1.55;letter-spacing:-.2px;-webkit-user-select:text;user-select:text;}
+.cs-front:has(.mcq-card){font-weight:400;font-size:15px;}
 .cs-back{font-size:15px;line-height:1.65;color:var(--ink2);margin-top:10px;
   padding-top:10px;border-top:1px solid var(--line);white-space:pre-wrap;-webkit-user-select:text;user-select:text;}
+.cs-back:has(.mcq-result){white-space:normal;}
+#csSheet .mcq-card,#csSheet .mcq-result{padding:0;margin:0;box-shadow:none;background:transparent;border:none;max-width:none;width:100%;}
+#csSheet .mcq-card.split-layout{display:block;}
+#csSheet .mcq-options{margin-top:10px;gap:6px;}
+#csSheet .mcq-option{pointer-events:none;font-size:14px;padding:9px 12px;}
+#csSheet .mcq-option.cs-correct{background:var(--c-good-bg,rgba(42,138,82,.13));border-color:var(--c-good,#2A8A52);color:var(--c-good,#2A8A52);font-weight:700;}
+#csSheet .mcq-help,#csSheet .mcq-ox-btn,#csSheet .mcq-elim-btn{display:none;}
 .cs-items{margin-top:8px;display:flex;flex-direction:column;gap:4px;-webkit-user-select:text;user-select:text;}
 .cs-items div{font-size:14px;color:var(--ink2);line-height:1.5;padding-left:14px;text-indent:-14px;-webkit-user-select:text;user-select:text;}
 .cs-note{margin-top:10px;font-size:12.5px;line-height:1.6;color:var(--mute);
@@ -16454,12 +16462,14 @@ function renderCardSheet(){
   const tags=[...(c.tags||[]).map(t=>`<span class="tg">${esc(t)}</span>`),
     ...userTags(c.id).map(t=>`<button class="utag" data-untag="${esc(t)}">#${esc(t)} ✕</button>`),
     ...((s.ann||[]).map(t=>`<button class="utag ann" data-unann="${esc(t)}">@${esc(t)} ✕</button>`))];
+  const rawFront = m ? m[2] : c.front;
+  const isMcqHtml = s => typeof s === 'string' && /^\s*<div\s+class="mcq-/.test(s);
   $('csSheet').innerHTML=`
     <div class="cs-scope">${esc(scopeOf(c))}</div>
     ${csImgs(c,'f')}
-    <div class="cs-front">${esc(m?m[2]:c.front)}</div>
+    <div class="cs-front">${isMcqHtml(rawFront) ? rawFront : esc(rawFront)}</div>
     ${hasItems?`<div class="cs-items">${c.items.map(i=>`<div>· ${esc(i)}</div>`).join('')}</div>`
-              :`<div class="cs-back">${esc(c.back)}</div>`}
+              :`<div class="cs-back">${isMcqHtml(c.back) ? c.back : esc(c.back)}</div>`}
     ${csImgs(c,'b')}
     ${(()=>{ /* 도식 카드는 답면이 「(도식 — 회독본 그림과 대조해…)」 한 줄뿐이라, 여기서도
                 회독본으로 갈 길이 있어야 한다. 풀이 화면 뒷면(showDiag)에는 이미 있었는데
@@ -16509,6 +16519,7 @@ function renderCardSheet(){
       <button class="cs-act danger" id="csForget">처음부터 다시</button>
       <button class="cs-act" id="csClose">닫기</button>
     </div>`;
+  if(c.correct) $('csSheet').querySelectorAll('.mcq-option[data-original="'+c.correct+'"]').forEach(b=>b.classList.add('cs-correct'));
   $('csSheet').scrollTop=keepScroll;
   const rr=()=>renderCardSheet();
   $('csSheet').querySelectorAll('[data-untag]').forEach(b=>b.onclick=()=>{
