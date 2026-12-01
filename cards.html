@@ -7989,6 +7989,7 @@ function mergeSessInto(remote){
 }
 async function pushAll(force){        // 바뀐 파일만 올린다 (로그 우선 — 스케줄은 파생 스냅샷)
   const gen=k=>dirtyGen[k]||0;   // 비행 전 세대 — 끝난 뒤 같을 때만 지운다(F0-1)
+  const needProg = force || dirtyLogs.size>0 || dirtyFiles.has('marks') || dirtyFiles.has('fb');
   for(const wk of [...dirtyLogs]){
     const g=gen('log:'+wk);
     await ghPut(logPath(wk), ()=>({v:2, week:wk, log:logWeeks[wk]||[]}), (rm)=>mergeLogInto(rm, wk));
@@ -8013,7 +8014,7 @@ async function pushAll(force){        // 바뀐 파일만 올린다 (로그 우�
     await ghPut(SESS_PATH, sessFile, mergeSessInto);
     if(gen('sess')===g) dirtyFiles.delete('sess');
   }
-  await pushProgressToGitHub();
+  if(needProg) await pushProgressToGitHub();
 }
 function hasPending(){ return dirty || dirtyFiles.size>0 || dirtyLogs.size>0; }
 /* ═══════════════ 앱 현황 스냅숏 (09-28 메타 발주 = 동하 「앱 쪽 현황을 세션이 읽어 들일 쪽으로 · 연문 등도」) ═══════════════
@@ -8135,7 +8136,8 @@ async function push(force){ // 배치 push — 옵티미스틱: 실패해도 로
     return;
   }
   if(pushing){ return; }
-  if(!force && !hasPending()){ return; }
+  if(!force && !hasPending()){ pushFromHidden=false; return; }
+  if(!force && Date.now()-lastPushAt<=PUSH_EVERY_MS){ pushFromHidden=false; return; }
   cacheFlush();
   pushing=true;
   /* 🔴 기준선은 **push를 시작한 시각**이다(09-01 감사 🟡8). 끝난 시각으로 찍으면, 올린 본문은
@@ -8162,7 +8164,7 @@ async function push(force){ // 배치 push — 옵티미스틱: 실패해도 로
        1.5초마다 push가 끝없이 돌았다(리뷰 09-25 L0-4 · 15초 10회). refreshRemote가 세션을 받으면 다음 push가 올린다. */
     const left = [...dirtyFiles].some(f=>f!=='sess'||sessLoadOK) || dirtyLogs.size>0;
     setDirty(left); ratedSincePush=0; lastPushAt=Date.now(); hideBanner('save');   // 저장 띠만(L0-3)
-    if(left) setTimeout(()=>push(), 1500);
+    if(left) setTimeout(()=>push(true), 1500);
     /* 여기까지 왔으면 로컬 피드백은 전부 원격에 있다. 이 시각이 「소진 판정」의 기준선이다 —
        이보다 오래된 u를 가진 키가 나중에 원격에서 사라지면 그건 루틴이 소비한 것이다. */
     lsSet(K_FBSYNC, pushStartedAt); lsDel(K_FBSENT);
@@ -8350,7 +8352,7 @@ async function checkNewVersion(){
   if(b.classList.contains('show') && b.dataset.newver) return;
   b.innerHTML='새 버전이 올라왔어요 — 다시 열면 적용돼요<button id="bnReload">다시 열기</button>';
   b.dataset.newver='1'; b.dataset.kind='newver'; b.classList.add('show','good'); syncBannerH();
-  document.getElementById('bnReload').onclick=async()=>{ try{ syncSessQueue(); saveSessionsFlush(); cacheFlush(); if(dirty) await push(); }catch(e){} location.reload(); };
+  document.getElementById('bnReload').onclick=async()=>{ try{ syncSessQueue(); saveSessionsFlush(); cacheFlush(); if(dirty) await push(true); }catch(e){} location.reload(); };
 }
 
 /* ═══════════════ 설정 ═══════════════ */
