@@ -2593,33 +2593,36 @@ details.gr-fold[open]>summary .s2-chev{transform:rotate(90deg);}
 /* 해설 상자 */
 .mcq-explanation {
   margin-top: 12px;
-  padding: 16px 18px;
+  padding: 16px 20px;
   background: var(--c-fill);
   border: 0.5px solid var(--c-sep);
   border-radius: var(--r-cell, 12px);
   line-height: 1.75;
   font-size: 15.5px;
+  font-weight: 400;
   color: var(--c-label);
 }
 .mcq-exp-title {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 8px;
   font-size: 13px;
   font-weight: 700;
   color: var(--c-sec);
-  margin-bottom: 8px;
-  padding-bottom: 6px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
   border-bottom: 0.5px solid var(--c-sep);
   letter-spacing: 0.5px;
 }
 .mcq-hl-actions {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 6px;
 }
-.mcq-hl-toggle {
+.mcq-hl-toggle, .exp-mode-btn {
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -2627,7 +2630,7 @@ details.gr-fold[open]>summary .s2-chev{transform:rotate(90deg);}
   padding: 0 9px;
   border-radius: var(--r-pill, 999px);
   font-size: 11.5px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--c-sec);
   background: var(--c-fill);
   border: 0.5px solid var(--c-sep);
@@ -2635,10 +2638,13 @@ details.gr-fold[open]>summary .s2-chev{transform:rotate(90deg);}
   user-select: none;
   transition: all 0.15s ease;
 }
+.mcq-hl-toggle:hover, .exp-mode-btn:hover {
+  background: rgba(120, 120, 128, 0.16);
+  color: var(--c-label);
+}
 .mcq-hl-toggle:hover {
   background: rgba(255, 214, 10, 0.22);
   border-color: #eab308;
-  color: var(--c-label);
 }
 .mcq-hl-toggle.on {
   background: #fde047;
@@ -2646,13 +2652,177 @@ details.gr-fold[open]>summary .s2-chev{transform:rotate(90deg);}
   border-color: #eab308;
   box-shadow: 0 1px 4px rgba(234, 179, 8, 0.3);
 }
+.exp-mode-btn.on {
+  background: var(--c-acc-tint, rgba(0, 122, 255, 0.14));
+  color: var(--c-acc, #007AFF);
+  border-color: var(--c-acc, #007AFF);
+}
+
+/* 핵심 요약 (TL;DR) 배너 */
+.exp-tldr {
+  margin-bottom: 12px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: rgba(120, 120, 128, 0.08);
+  border-left: 3px solid var(--c-acc, #007AFF);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+:root[data-theme="dark"] .exp-tldr {
+  background: rgba(255, 255, 255, 0.045);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .exp-tldr {
+    background: rgba(255, 255, 255, 0.045);
+  }
+}
+.exp-tldr-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.exp-tldr-badge {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--c-acc, #007AFF);
+  background: var(--c-acc-tint, rgba(0, 122, 255, 0.12));
+  padding: 2px 7px;
+  border-radius: 999px;
+  letter-spacing: 0.2px;
+  flex-shrink: 0;
+}
+.exp-chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.exp-chip {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--c-label);
+  background: var(--c-card);
+  border: 0.5px solid var(--c-sep);
+  padding: 1px 8px;
+  border-radius: 999px;
+  line-height: 1.5;
+}
+.exp-tldr-line {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--c-label);
+  word-break: keep-all;
+}
+
 .mcq-exp-text {
+  max-width: 64ch;
   white-space: normal;
   word-break: keep-all;
   overflow-wrap: break-word;
-  font-size: 15px;
-  line-height: 1.7;
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.75;
+  letter-spacing: -0.008em;
+  color: var(--c-label);
   position: relative;
+}
+:root[data-theme="dark"] .mcq-exp-text {
+  color: rgba(245, 245, 247, 0.84);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .mcq-exp-text {
+    color: rgba(245, 245, 247, 0.84);
+  }
+}
+.mcq-exp-text .exp-para + .exp-para {
+  margin-top: 10px;
+}
+.mcq-exp-text .exp-kw {
+  font-weight: 600;
+  color: var(--c-label);
+}
+.mcq-exp-text .exp-eng {
+  font-size: 0.85em;
+  color: var(--c-sec);
+  font-weight: 400;
+}
+.mcq-exp-text.eng-hidden .exp-eng {
+  display: none;
+}
+
+/* 선지별 해설 카드화 */
+.mcq-exp-text .exp-choice-item {
+  margin-top: 7px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  background: rgba(120, 120, 128, 0.08);
+  border-left: 3px solid transparent;
+}
+.mcq-exp-text .exp-choice-item:first-child {
+  margin-top: 2px;
+}
+.mcq-exp-text .exp-choice-item.is-answer {
+  border-left-color: var(--c-green, #34C759);
+  background: rgba(52, 199, 89, 0.09);
+}
+.mcq-exp-text .exp-choice-item.is-user-wrong {
+  border-left-color: var(--c-red, #FF453A);
+  background: rgba(255, 69, 58, 0.10);
+}
+.exp-c-badge {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  margin-right: 6px;
+  vertical-align: 1px;
+}
+.exp-c-badge.ans {
+  background: rgba(52, 199, 89, 0.18);
+  color: var(--c-green, #34C759);
+}
+.exp-c-badge.wrong {
+  background: rgba(255, 69, 58, 0.18);
+  color: var(--c-red, #FF453A);
+}
+
+/* 요약만 (Lite) 모드 */
+.mcq-explanation.lite-mode .mcq-exp-text .exp-para:not(.is-key-para) {
+  display: none;
+}
+.mcq-explanation.lite-mode .mcq-exp-text .exp-choice-item:not(.is-answer):not(.is-user-wrong) {
+  display: none;
+}
+.mcq-explanation.lite-mode .exp-lite-hint {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--c-sec);
+  cursor: pointer;
+}
+.exp-lite-hint {
+  display: none;
+}
+.mcq-exp-text table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.mcq-exp-text th, .mcq-exp-text td {
+  border: 0.5px solid var(--c-sep);
+  padding: 6px 9px;
+  text-align: left;
+  vertical-align: top;
+}
+.mcq-exp-text th {
+  font-weight: 600;
+  background: rgba(120, 120, 128, 0.1);
+  color: var(--c-label);
 }
 .hl-word {
   border-radius: 3px;
@@ -10956,6 +11126,277 @@ function saveCardHighlights(cardId, expEl) {
   }
 }
 
+let _expLiteMode = false;
+let _expEngHide = false;
+try {
+  _expLiteMode = (localStorage.getItem('mgmt_exp_lite') === 'on');
+  _expEngHide = (localStorage.getItem('mgmt_exp_eng_hide') === 'on');
+} catch (_) {}
+
+function getCleanExplanationText(c) {
+  if (!c) return '';
+  if (typeof c.back === 'string' && c.back.includes('mcq-exp-text')) {
+    try {
+      const tmp = document.createElement('div');
+      tmp.innerHTML = c.back;
+      const expNode = tmp.querySelector('.mcq-exp-text');
+      if (expNode) {
+        expNode.innerHTML = expNode.innerHTML.replace(/<br\s*\/?>/gi, '\n');
+        const txt = (expNode.textContent || '').replace(/\n{3,}/g, '\n\n').trim();
+        if (txt) return txt;
+      }
+    } catch (_) {}
+  }
+  return (c.explanationText || c.note || '').replace(/<br\s*\/?>/gi, '\n').trim();
+}
+
+function _styleExpInlinePlain(text) {
+  if (!text) return '';
+  const engRe = /\(([A-Za-z][A-Za-z0-9\s,'\-./:;]{2,})\)/g;
+  let out = '';
+  let lastIdx = 0;
+  let m;
+  const styleKoreanSegment = (seg) => {
+    let sOut = '';
+    let sLast = 0;
+    const kwRe = /(?:^|(?<=[.!?]\s+|:\s+|\n))([가-힣A-Za-z0-9/·\s]{2,18}?)(?=(?:이란|란)\s)/g;
+    let km;
+    while ((km = kwRe.exec(seg)) !== null) {
+      const rawKw = km[1];
+      const trimmed = rawKw.trim();
+      const stopWords = /^(이것|그것|저것|여기|거기|이러한|이런|해당|경우|다음|따라서|또한|즉|한편|반면|다만|그러나|하지만|특히|결국|모두|각|위|아래)$/;
+      if (!trimmed || trimmed.length < 2 || stopWords.test(trimmed)) continue;
+      const leadSpaces = rawKw.match(/^\s*/)[0];
+      const kwStart = km.index + leadSpaces.length;
+      const kwEnd = km.index + rawKw.length;
+      sOut += esc(seg.slice(sLast, kwStart));
+      sOut += `<span class="exp-kw">${esc(seg.slice(kwStart, kwEnd))}</span>`;
+      sLast = kwEnd;
+    }
+    sOut += esc(seg.slice(sLast));
+    return sOut;
+  };
+  while ((m = engRe.exec(text)) !== null) {
+    const before = text.slice(lastIdx, m.index);
+    const termMatch = before.match(/([가-힣A-Za-z0-9/·]{2,16})$/);
+    if (termMatch) {
+      const prefixBeforeTerm = before.slice(0, before.length - termMatch[1].length);
+      out += styleKoreanSegment(prefixBeforeTerm);
+      out += `<span class="exp-kw">${esc(termMatch[1])}</span>`;
+    } else {
+      out += styleKoreanSegment(before);
+    }
+    out += `<span class="exp-eng">(${esc(m[1])})</span>`;
+    lastIdx = m.index + m[0].length;
+  }
+  out += styleKoreanSegment(text.slice(lastIdx));
+  return out;
+}
+
+function _buildExpTldr(plainText, c, choiceMap) {
+  const cleanPlain = (plainText || '').replace(/\s+/g, ' ').trim();
+  if (!cleanPlain || (cleanPlain.length < 180 && Object.keys(choiceMap).length < 2)) return null;
+
+  // 핵심 키워드 칩 최대 5개 추출
+  const chips = [];
+  const chipSeen = new Set();
+  const stopWords = new Set(['이것', '그것', '저것', '여기', '이러한', '이런', '해당', '경우', '다음', '따라서', '또한', '한편', '반면', '모두', '문제', '정답', '해설', '설명', '조직', '기업', '경영', '것은', '것이', '것을', '이는', '이를', '대한', '관한']);
+  const addChip = (raw) => {
+    let t = (raw || '').replace(/^[①-⑤ㄱ-ㅁ•·\s]+/, '').trim();
+    t = t.replace(/^(?:것은|것이|것을|것으로|이는|이를|하는|되는|대한|관한|및|또는|즉)\s+/, '').trim();
+    if (t.length < 2 || t.length > 18 || stopWords.has(t) || chipSeen.has(t)) return;
+    if (/^[0-9\s.,]+$/.test(t)) return;
+    chipSeen.add(t);
+    if (chips.length < 5) chips.push(t);
+  };
+  let m;
+  const engTermRe = /([가-힣][가-힣A-Za-z0-9/·\s]{1,14}?)\s*\([A-Za-z][A-Za-z0-9\s,'\-./]{2,}\)/g;
+  while ((m = engTermRe.exec(cleanPlain)) !== null && chips.length < 5) {
+    const words = m[1].trim().split(/\s+/);
+    let cand = words.slice(-2).join(' ');
+    if (words.length >= 2 && /[은는이가을를의한된]$/.test(words[words.length - 2])) {
+      cand = words[words.length - 1];
+    }
+    addChip(cand);
+  }
+  const defTermRe = /(?:^|[.!?]\s+)([가-힣A-Za-z0-9/·\s]{2,16}?)(?:이란|란)\s/g;
+  while ((m = defTermRe.exec(cleanPlain)) !== null && chips.length < 5) {
+    addChip(m[1]);
+  }
+
+  // 1줄 핵심 문장 선택
+  const corrNum = Number(c && c.correct) || 0;
+  const symMap = { 1: '①', 2: '②', 3: '③', 4: '④', 5: '⑤' };
+  const rawChoice = (corrNum && c && Array.isArray(c.choices) && c.choices[corrNum - 1]) ? c.choices[corrNum - 1] : '';
+  const cleanChoiceText = rawChoice.replace(/^[1-5]번:\s*/, '').replace(/^[①-⑤]\s*/, '').trim();
+  const stemText = (c && c.stemText) ? c.stemText : '';
+  const isNegStem = /(않은\s*것은|않는\s*것은|틀린\s*것은|아닌\s*것은|해당하지\s*않|속하지\s*않|포함되지\s*않|거리가\s*먼|부적절한|잘못된)/.test(stemText);
+
+  let tldrLine = '';
+  if (corrNum && choiceMap[corrNum]) {
+    const firstSent = choiceMap[corrNum].replace(/^[①-⑤]\s*/, '').split(/(?<=[.!?])\s+/)[0] || '';
+    tldrLine = `${symMap[corrNum]} ${firstSent.slice(0, 110)}${firstSent.length > 110 ? '…' : ''}`;
+  } else {
+    const sents = cleanPlain.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(Boolean);
+    const ansCleanCore = cleanChoiceText.replace(/\([^)]*\)/g, '').trim();
+    if (isNegStem && ansCleanCore && ansCleanCore.length >= 2 && !cleanPlain.includes(ansCleanCore)) {
+      const frameSent = sents.find(s => /(구분|구성|종류|유형|해당|있다)/.test(s)) || sents[0] || '';
+      tldrLine = `정답 ${symMap[corrNum] || ''} (${cleanChoiceText}) ← ${frameSent.slice(0, 90)}${frameSent.length > 90 ? '…' : ''}`;
+    } else {
+      const matchSent = (ansCleanCore && ansCleanCore.length >= 2) ? sents.find(s => s.includes(ansCleanCore)) : null;
+      const picked = matchSent || sents.find(s => s.length >= 18 && s.length <= 115) || sents[0] || '';
+      tldrLine = `${picked.slice(0, 115)}${picked.length > 115 ? '…' : ''}`;
+    }
+  }
+
+  if (!chips.length && !tldrLine) return null;
+  const box = document.createElement('div');
+  box.className = 'exp-tldr';
+  box.setAttribute('data-no-hl', '1');
+  const head = document.createElement('div');
+  head.className = 'exp-tldr-head';
+  const badge = document.createElement('span');
+  badge.className = 'exp-tldr-badge';
+  badge.textContent = (corrNum && choiceMap[corrNum]) ? `정답 ${symMap[corrNum]} 핵심` : '한 줄 핵심';
+  head.appendChild(badge);
+  if (chips.length) {
+    const chipWrap = document.createElement('span');
+    chipWrap.className = 'exp-chips';
+    chips.forEach(ch => {
+      const sp = document.createElement('span');
+      sp.className = 'exp-chip';
+      sp.textContent = ch;
+      chipWrap.appendChild(sp);
+    });
+    head.appendChild(chipWrap);
+  }
+  box.appendChild(head);
+  if (tldrLine) {
+    const line = document.createElement('div');
+    line.className = 'exp-tldr-line';
+    line.textContent = tldrLine;
+    box.appendChild(line);
+  }
+  return box;
+}
+
+function _formatExpElement(expEl, container, c) {
+  if (!expEl || expEl.dataset.expFormatted) return;
+  expEl.dataset.expFormatted = '1';
+
+  const hasTable = !!expEl.querySelector('table');
+  const rawHtml = expEl.innerHTML;
+  const tmpFull = document.createElement('div');
+  tmpFull.innerHTML = rawHtml.replace(/<br\s*\/?>/gi, '\n');
+  const fullPlain = (tmpFull.textContent || '').trim();
+  const choiceMap = {};
+
+  if (!hasTable) {
+    // <b>, <strong>을 평문과 동일한 텍스트 흐름으로 유지하되 나중에 스타일링할 수 있게 단순화 (태그 경계에서도 비공백 문자수 불변)
+    const rawLineText = (tmpFull.textContent || '').replace(/\r/g, '');
+    const circleList = ['①', '②', '③', '④', '⑤'];
+    const markerRe = /(?:^|\n|[.!?]\s+)\s*([①②③④⑤])(?=\s+[^\s,·])/g;
+    const matches = [];
+    let mm;
+    while ((mm = markerRe.exec(rawLineText)) !== null) {
+      const cIdx = mm.index + mm[0].lastIndexOf(mm[1]);
+      matches.push({ idx: cIdx, sym: mm[1], num: circleList.indexOf(mm[1]) + 1 });
+    }
+    const distinctNums = new Set(matches.map(x => x.num));
+
+    let htmlOut = '';
+    if (matches.length >= 2 && distinctNums.size >= 2) {
+      const lead = rawLineText.slice(0, matches[0].idx).trim();
+      if (lead) {
+        htmlOut += `<div class="exp-para is-key-para">${_styleExpInlinePlain(lead).replace(/\n+/g, '<br>')}</div>`;
+      }
+      for (let i = 0; i < matches.length; i++) {
+        const start = matches[i].idx;
+        const end = (i + 1 < matches.length) ? matches[i + 1].idx : rawLineText.length;
+        const seg = rawLineText.slice(start, end).trim();
+        const num = matches[i].num;
+        if (seg) {
+          choiceMap[num] = seg;
+          htmlOut += `<div class="exp-choice-item" data-choice-num="${num}">${_styleExpInlinePlain(seg).replace(/\n+/g, '<br>')}</div>`;
+        }
+      }
+    } else {
+      // 문단 분할: 기존 줄바꿈 유지 + 130자 초과 장문은 2문장 단위로 단락 분리
+      const rawBlocks = rawLineText.split(/\n+/).map(s => s.trim()).filter(Boolean);
+      const paras = [];
+      rawBlocks.forEach(blk => {
+        if (blk.length > 130) {
+          const sents = blk.split(/(?<=(?:다|요|함|음)\.)\s+(?=[가-힣A-Za-z0-9(①-⑤•])/).map(s => s.trim()).filter(Boolean);
+          if (sents.length >= 3) {
+            for (let i = 0; i < sents.length; i += 2) {
+              paras.push(sents.slice(i, i + 2).join(' '));
+            }
+            return;
+          }
+        }
+        paras.push(blk);
+      });
+      if (!paras.length && rawLineText.trim()) paras.push(rawLineText.trim());
+      htmlOut = paras.map((p, idx) => {
+        const cls = (idx === 0) ? 'exp-para is-key-para' : 'exp-para';
+        return `<div class="${cls}">${_styleExpInlinePlain(p)}</div>`;
+      }).join('');
+    }
+    if (htmlOut) {
+      expEl.innerHTML = htmlOut;
+    }
+  }
+
+  // TL;DR 요약 카드 주입 (해설 박스의 .mcq-exp-text 바로 앞)
+  const expBox = expEl.closest('.mcq-explanation') || container;
+  if (expBox && !expBox.querySelector('.exp-tldr')) {
+    const tldrBox = _buildExpTldr(fullPlain, c, choiceMap);
+    if (tldrBox) {
+      expEl.parentNode.insertBefore(tldrBox, expEl);
+      if (!expBox.querySelector('.exp-lite-hint')) {
+        const hint = document.createElement('div');
+        hint.className = 'exp-lite-hint';
+        hint.setAttribute('data-no-hl', '1');
+        hint.textContent = '전체 해설 펼치기 ▾';
+        hint.onclick = (e) => {
+          e.stopPropagation();
+          _expLiteMode = false;
+          try { localStorage.setItem('mgmt_exp_lite', 'off'); } catch (_) {}
+          document.querySelectorAll('.mcq-explanation').forEach(b => b.classList.remove('lite-mode'));
+          document.querySelectorAll('.exp-lite-btn').forEach(b => b.classList.remove('on'));
+        };
+        expBox.appendChild(hint);
+      }
+    }
+  }
+}
+
+function applyExpChoiceBadges(container, c, selectedChoice) {
+  if (!container || !c) return;
+  const corr = Number(c.correct) || Number(container.querySelector('.mcq-result')?.dataset?.correct) || 0;
+  const sel = (selectedChoice != null) ? Number(selectedChoice) : null;
+  container.querySelectorAll('.exp-choice-item').forEach(item => {
+    const num = Number(item.dataset.choiceNum);
+    item.classList.remove('is-answer', 'is-user-wrong');
+    item.querySelectorAll('.exp-c-badge').forEach(b => b.remove());
+    if (corr && num === corr) {
+      item.classList.add('is-answer');
+      const b = document.createElement('span');
+      b.className = 'exp-c-badge ans';
+      b.setAttribute('data-no-hl', '1');
+      b.textContent = '정답';
+      item.insertBefore(b, item.firstChild);
+    } else if (sel && num === sel) {
+      item.classList.add('is-user-wrong');
+      const b = document.createElement('span');
+      b.className = 'exp-c-badge wrong';
+      b.setAttribute('data-no-hl', '1');
+      b.textContent = '내 선택';
+      item.insertBefore(b, item.firstChild);
+    }
+  });
+}
+
 function initExpHighlights(container, c, cardId) {
   _closeHlPopover();
   const expEl = container.querySelector('.mcq-exp-text');
@@ -10966,31 +11407,145 @@ function initExpHighlights(container, c, cardId) {
 
   if (!expEl.dataset.hlInit) {
     expEl.dataset.hlInit = '1';
-    const rawParas = expEl.innerHTML.split(/<br\s*\/?>\s*\n?/i);
-    const tmp = document.createElement('div');
-    const rebuiltParas = rawParas.map((pHtml, pIdx) => {
-      tmp.innerHTML = pHtml;
-      const plain = (tmp.textContent || '').replace(/^\n+|\n+$/g, '');
-      if (!plain) return '';
-      const parts = plain.split(/(\s+)/);
-      let wIdx = 0;
-      return parts.map(part => {
-        if (!part) return '';
-        if (/^\s+$/.test(part)) return part;
+
+    // 1. 포맷팅 전 원문 기준으로 기존 형광펜(expl:pIdx:wIdx:word)의 비공백 문자 오프셋 범위 기록
+    const hlNonWsRanges = [];
+    if (hlSet.size > 0) {
+      const rawParas = expEl.innerHTML.split(/<br\s*\/?>\s*\n?/i);
+      const tmp = document.createElement('div');
+      let rawNonWsCursor = 0;
+      rawParas.forEach((pHtml, pIdx) => {
+        tmp.innerHTML = pHtml;
+        const plain = (tmp.textContent || '').replace(/^\n+|\n+$/g, '');
+        if (!plain) return;
+        const parts = plain.split(/(\s+)/);
+        let wIdx = 0;
+        parts.forEach(part => {
+          if (!part || /^\s+$/.test(part)) return;
+          const key = `expl:${pIdx}:${wIdx}:${part}`;
+          wIdx++;
+          const start = rawNonWsCursor;
+          const end = rawNonWsCursor + part.length;
+          rawNonWsCursor = end;
+          if (hlSet.has(key) || hlSet.has(part)) {
+            hlNonWsRanges.push([start, end]);
+          }
+        });
+      });
+    }
+
+    // 2. 읽기 편한 구조(문단/선지/키워드/영문 톤다운/TL;DR)로 포맷팅
+    _formatExpElement(expEl, container, c);
+
+    // 3. DOM 구조를 유지한 채 텍스트 노드만 순회하며 .hl-word 감싸기
+    const textNodes = [];
+    const walker = document.createTreeWalker(expEl, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.nodeValue) return NodeFilter.FILTER_REJECT;
+        if (node.parentElement && node.parentElement.closest('[data-no-hl]')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    let tn;
+    while ((tn = walker.nextNode())) textNodes.push(tn);
+
+    let pIdx = 0;
+    let wIdx = 0;
+    let lastBlock = null;
+    let nonWsCursor = 0;
+
+    textNodes.forEach(node => {
+      const block = node.parentElement ? (node.parentElement.closest('.exp-para, .exp-choice-item, tr') || expEl) : expEl;
+      if (lastBlock && block !== lastBlock) {
+        pIdx++;
+        wIdx = 0;
+      }
+      lastBlock = block;
+
+      const parts = node.nodeValue.split(/(\s+)/);
+      if (parts.length === 1 && !parts[0]) return;
+      const frag = document.createDocumentFragment();
+      parts.forEach(part => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) {
+          frag.appendChild(document.createTextNode(part));
+          return;
+        }
         const key = `expl:${pIdx}:${wIdx}:${part}`;
         wIdx++;
-        const isHl = hlSet.has(key) || hlSet.has(part);
-        return `<span class="hl-word${isHl ? ' highlighted' : ''}" data-hl="${esc(key)}">${esc(part)}</span>`;
-      }).join('');
+        const start = nonWsCursor;
+        const end = nonWsCursor + part.length;
+        nonWsCursor = end;
+
+        const rangeHit = hlNonWsRanges.some(([rs, re]) => start < re && end > rs);
+        const isHl = hlSet.has(key) || hlSet.has(part) || rangeHit;
+
+        const sp = document.createElement('span');
+        sp.className = 'hl-word' + (isHl ? ' highlighted' : '');
+        sp.dataset.hl = key;
+        sp.textContent = part;
+        frag.appendChild(sp);
+      });
+      if (node.parentNode) node.parentNode.replaceChild(frag, node);
     });
-    expEl.innerHTML = rebuiltParas.join('<br>\n');
   }
 
-  // 해설 제목 우측에 형광펜 모드 토글 버튼 추가
+  // 정답 / 내 선택 선지 배지 업데이트
+  applyExpChoiceBadges(container, c, typeof userSelectedChoice !== 'undefined' ? userSelectedChoice : null);
+
+  // 요약만 / 영문숨김 상태 적용
+  const expBox = expEl.closest('.mcq-explanation');
+  if (expBox) {
+    const hasTldr = !!expBox.querySelector('.exp-tldr');
+    expBox.classList.toggle('lite-mode', _expLiteMode && hasTldr);
+  }
+  expEl.classList.toggle('eng-hidden', _expEngHide);
+
+  // 해설 제목 우측에 요약만 / 영문 / 형광펜 토글 버튼 추가
   const titleEl = container.querySelector('.mcq-exp-title');
   if (titleEl && !titleEl.querySelector('.mcq-hl-actions')) {
     const act = document.createElement('span');
     act.className = 'mcq-hl-actions';
+
+    if (expBox && expBox.querySelector('.exp-tldr')) {
+      const liteBtn = document.createElement('button');
+      liteBtn.type = 'button';
+      liteBtn.className = 'exp-mode-btn exp-lite-btn' + (_expLiteMode ? ' on' : '');
+      liteBtn.textContent = '⚡ 요약만';
+      liteBtn.title = '핵심 요약과 정답/오답 선지만 남기고 나머지 가리기';
+      liteBtn.onclick = (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        _expLiteMode = !_expLiteMode;
+        try { localStorage.setItem('mgmt_exp_lite', _expLiteMode ? 'on' : 'off'); } catch (_) {}
+        document.querySelectorAll('.mcq-explanation').forEach(b => {
+          if (b.querySelector('.exp-tldr')) b.classList.toggle('lite-mode', _expLiteMode);
+        });
+        document.querySelectorAll('.exp-lite-btn').forEach(b => b.classList.toggle('on', _expLiteMode));
+      };
+      act.appendChild(liteBtn);
+    }
+
+    if (expEl.querySelector('.exp-eng')) {
+      const engBtn = document.createElement('button');
+      engBtn.type = 'button';
+      engBtn.className = 'exp-mode-btn exp-eng-btn' + (_expEngHide ? ' on' : '');
+      engBtn.textContent = _expEngHide ? '영문 숨김' : '영문';
+      engBtn.title = '괄호 안 영문 원어 표시/숨기기';
+      engBtn.onclick = (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        _expEngHide = !_expEngHide;
+        try { localStorage.setItem('mgmt_exp_eng_hide', _expEngHide ? 'on' : 'off'); } catch (_) {}
+        document.querySelectorAll('.mcq-exp-text').forEach(el => el.classList.toggle('eng-hidden', _expEngHide));
+        document.querySelectorAll('.exp-eng-btn').forEach(b => {
+          b.classList.toggle('on', _expEngHide);
+          b.textContent = _expEngHide ? '영문 숨김' : '영문';
+        });
+      };
+      act.appendChild(engBtn);
+    }
+
     const hlBtn = document.createElement('button');
     hlBtn.type = 'button';
     hlBtn.className = 'mcq-hl-toggle' + (_hlMode ? ' on' : '');
@@ -11482,6 +12037,9 @@ function checkMcqAnswerAndHighlight(c) {
     });
   }
 
+  // 2-2. 해설 선지 카드 내 정답 / 내 선택 배지 갱신
+  applyExpChoiceBadges(document, c, userSelectedChoice);
+
   // 4. Anki 채점 버튼 시각적 가이드 (맞춤: Good 초록 링, 틀림: Again 빨강 링)
   const goodBtn = $('gGood');
   const againBtn = $('gAgain');
@@ -11876,7 +12434,7 @@ function openCardEditor() {
 
   const expEl = document.getElementById('editExplanation');
   if (expEl) {
-    let exp = c.explanationText || '';
+    let exp = (typeof getCleanExplanationText === 'function') ? getCleanExplanationText(c) : (c.explanationText || '');
     expEl.value = exp.replace(/<br\s*\/?>/gi, '\n');
   }
 
@@ -16579,6 +17137,10 @@ function renderCardSheet(){
       <button class="cs-act" id="csClose">닫기</button>
     </div>`;
   if(c.correct) $('csSheet').querySelectorAll('.mcq-option[data-original="'+c.correct+'"]').forEach(b=>b.classList.add('cs-correct'));
+  if(typeof initExpHighlights === 'function' && isMcqHtml(c.back)) {
+    initExpHighlights($('csSheet'), c, c.id);
+    applyExpChoiceBadges($('csSheet'), c, null);
+  }
   { const pages=getCardPdfPages(c);
     const pL=$('csSheet').querySelector('.cs-prob-pdf'), aL=$('csSheet').querySelector('.cs-ans-pdf');
     if(pL) pL.onclick=(ev)=>openPdf('prob', pages, ev);
@@ -19458,7 +20020,7 @@ $('ovlImg').onclick=closeImg;
     } else if (ansText) {
       items.push({ text: `정답. ${ansText}`, el: ansEl, label: '정답' });
     }
-    const expRaw = c.explanationText || c.note || '';
+    const expRaw = (typeof getCleanExplanationText === 'function') ? getCleanExplanationText(c) : (c.explanationText || c.note || '');
     const expEl = ($('cNote') && $('cNote').classList.contains('on')) ? $('cNote') : $('cAnsIn');
     const expChunks = splitSentences(expRaw, 160);
     expChunks.forEach((chunk, i) => {
