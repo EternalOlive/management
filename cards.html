@@ -6718,8 +6718,9 @@ function weekKeyOf(d){            // ISO 주 (월요일 시작) — 하루 경�
   return `${y}-W${String(wk).padStart(2,'0')}`;
 }
 function thisWeek(){ return weekKeyOf(new Date()); }
-function logTs(e){ return typeof e[1]==='number' ? e[1]*1000 : Date.parse(e[1]); }  // v2=초, v1=ISO 문자열
+function logTs(e){ return typeof e[1]==='number' ? (e[1]>1e11 ? e[1] : e[1]*1000) : Date.parse(e[1]); }  // v2=초(과거 off 로그 ms 호환), v1=ISO 문자열
 function logDate(e){ return new Date(logTs(e)); }
+function isOffLog(e){ return !!(e && e[3] && e[3].off); }
 function tomorrowKey(){ return dayKey(new Date(Date.now()+86400000)); }
 
 /* ═══════════════ 전역 상태 ═══════════════ */
@@ -7452,14 +7453,15 @@ async function pushProgressToGitHub() {
       }
       if (remoteStudyStats && remoteStudyStats.daily) {
         for (const [k, v] of Object.entries(remoteStudyStats.daily)) {
+          if (!/^20\d{2}-\d{2}-\d{2}$/.test(k)) continue;
           if (!dailyMap[k] || (v.total || 0) > (dailyMap[k].total || 0)) {
             dailyMap[k] = v;
           }
         }
       }
 
-      const activeDays = Object.keys(dailyMap).filter(k => (dailyMap[k].total || 0) > 0).sort();
-      const lastDate = activeDays.length ? activeDays[activeDays.length - 1] : ((remoteStudyStats && remoteStudyStats.last_study_date) || todayKey());
+      const activeDays = Object.keys(dailyMap).filter(k => /^20\d{2}-\d{2}-\d{2}$/.test(k) && (dailyMap[k].total || 0) > 0).sort();
+      const lastDate = activeDays.length ? activeDays[activeDays.length - 1] : ((remoteStudyStats && /^20\d{2}-\d{2}-\d{2}$/.test(remoteStudyStats.last_study_date || '') && remoteStudyStats.last_study_date) || todayKey());
       const totalRev = Object.values(dailyMap).reduce((acc, cur) => acc + (cur.total || 0), 0);
 
       let streak = 0;
@@ -7606,7 +7608,7 @@ function rebuildLog(){               // 주별 묶음 → 화면·통계가 쓰�
   for(const wk in logWeeks){
     if(Array.isArray(logWeeks[wk])){
       for(const e of logWeeks[wk]){
-        if(e && e[0] && RATING[e[2]]) all.push(e);
+        if(e && e[0] && (RATING[e[2]] || isOffLog(e))) all.push(e);
       }
     }
   }
@@ -12540,7 +12542,20 @@ function doUndo(){
       saveSessionsSoon();
     }
   }else{                           // 내일로·은퇴·끄기 — 로그에 없던 조작
+    if(sn.pg){ const t=sessions.find(x=>x.id===sn.pg); if(t) pgBump(t, -1); }
     if(sn.entry) dropLogEntry(sn.entry);   // 끄기 카운트 되돌리기
+    if(sn.counted){
+      if(sameRun){
+        phase=sn.phase; sessionDone=sn.sessionDone; newServed=sn.newServed;
+        if(doneCredited>sessionDone){ const back=doneCredited-sessionDone;
+          if(curSess) curSess.done=Math.max(0,(curSess.done||0)-back);
+          doneCredited=sessionDone; saveSessionsSoon(); }
+      }else{
+        const sx=sn.sid?sessions.find(x=>x.id===sn.sid):null;
+        if(sx&&sx.done) sx.done--;
+        saveSessionsSoon();
+      }
+    }
     markDirty('marks'); markDirty('fb');
   }
   const card = sn.card || BYID[sn.id];
@@ -12629,15 +12644,31 @@ $('rBury').onclick=()=>{
   buryCard(c); dropFromQueue(c.id); removeCurFromQueue(sn);
   toast('내일로 — 오늘 큐에서 빠져요 (되돌리기로 취소)');
 };
+function recordOffStudy(c, sn){
+  const ts=Math.round(Date.now()/1000), tk=dayKey(new Date(ts*1000));
+  const reN=(c._re && (c._day||tk)===tk) ? c._re : 0;
+  const s=st(c.id), firstToday=!reN && !settledToday(c) && s.d!==tk;
+  sn.sid=curSess?curSess.id:null; sn.phase=phase; sn.sessionDone=sessionDone; sn.newServed=newServed;
+  if(firstToday && curSess && !curSess.asRe){ pgBump(curSess, 1); sn.pg=curSess.id; }
+  const ex={off:1};
+  if(shownAt) ex.ms=Math.min(Math.max(0,Date.now()-shownAt-pausedMs), MS_CAP);
+  if(reN) ex.re=reN;
+  const entry=[c.id, ts, 0, ex];
+  pushLog(entry); sn.entry=entry;
+  if(!reN){ sessionDone++; if(phase==='new') newServed++; sn.counted=true; }
+  try{ scCheckAndCelebrateCards(); }catch(e){}
+  ratedSincePush++;
+}
 $('rOff').onclick=()=>{ // 끄기 = 이 카드 그만 (2026-08-22 — 은퇴·방향을 여기로 합쳤다)
   const c=cur(); if(!c)return;
   if(tooSoon()) return;                       // 카드 바뀐 직후 더블탭
   const act = { label: '끄기', btn: 'Off', color: 'var(--c-sec, #8e8e93)', num: null };
   const sn=dropSnap(c, act);
   lastAction = act;
-  const _offEntry=[c.id, Date.now(), 0, {off:1}]; pushLog(_offEntry); sn.entry=_offEntry; // 끄기도 오늘 학습 카운트
+  recordOffStudy(c, sn); // 끄기도 오늘 학습 카운트
   offCard(c,true); dropFromQueue(c.id);   // 큐 뒤에 남은 같은 카드도 함께 정리
   removeCurFromQueue(sn);
+  if(ratedSincePush>=PUSH_EVERY_N) push();
   toast('껐어요 — 오늘 밤 루틴이 spec에도 반영해요 (되돌리기 가능)');
 };
 if($('btnTopOff')) $('btnTopOff').onclick = () => $('rOff').click();
@@ -12670,10 +12701,11 @@ $('rOffAll').onclick=()=>{
   const c=cur(); if(!c)return; if(tooSoon()) return;
   const sib=blSiblings(c); if(!sib.length){ toast('형제 낱장이 없어요'); return; }
   const sn=dropSnap(c); sn.also=sib.map(x=>({id:x.id, prev:JSON.parse(JSON.stringify(state.cards[x.id]||null))}));
-  const _offEntry=[c.id, Date.now(), 0, {off:1}]; pushLog(_offEntry); sn.entry=_offEntry; // 형제 끄기도 오늘 학습 카운트
+  recordOffStudy(c, sn); // 형제 끄기도 오늘 학습 카운트
   offCard(c,true); dropFromQueue(c.id);
   for(const x of sib){ offCard(x,true); dropFromQueue(x.id); }
   removeCurFromQueue(sn);
+  if(ratedSincePush>=PUSH_EVERY_N) push();
   toast('형제 '+(sib.length+1)+'장을 껐어요 — 되돌리기 한 번에 전부 살아나요');
 };
 $('cfNo').onclick=()=>$('ovlConfirm').classList.remove('show');
@@ -16593,7 +16625,7 @@ function renderListHome(){       // 조건 없을 때 — 숫자 붙은 진입�
   for(const c of DATA){
     const ret=retired(c);
     for(const x of LIST_CONDS){
-      if(!!x.ret!==ret) continue;
+      if(!!x.ret!==ret && !x.today) continue;
       const ok = x.today ? !!(LR[c.id] && dayKey(new Date(LR[c.id][0]))===tk) : (x.f?x.f(c):true);
       if(ok) cnt[x.k]=(cnt[x.k]||0)+1;
     }
@@ -16619,7 +16651,7 @@ function renderListHome(){       // 조건 없을 때 — 숫자 붙은 진입�
   $('lhUnits').onclick=()=>go('scrUnits');
 }
 const picked=new Set();
-const RATE_NAME={1:'다시',2:'어려움',3:'알맞음',4:'쉬움'};   // 이력 한글화(UX §3 · 09-24)
+const RATE_NAME={0:'끄기',1:'다시',2:'어려움',3:'알맞음',4:'쉬움'};   // 이력 한글화(UX §3 · 09-24)
 let lastRevIdx=null, lastRevIdxLen=-1, lastRevLog=null;
 function lastRevMap(){ // 카드별 마지막 리뷰 [ts, rating] — 로그가 늘어난 만큼만 갱신
   if(lastRevIdx && lastRevLog===state.log && lastRevIdxLen===state.log.length) return lastRevIdx;
@@ -16729,7 +16761,7 @@ function renderList(reset){
   const todayOnly=!!(cond&&cond.today);
   const LR=lastRevMap(), tk=todayKey();
   let rows=DATA.filter(c=>{
-    if(showRet!==retired(c))return false;
+    if((forceRet || !todayOnly) && showRet!==retired(c))return false;
     if(todayOnly && !(LR[c.id] && dayKey(new Date(LR[c.id][0]))===tk))return false;
     if(cond&&cond.f&&!cond.f(c))return false;
     for(const f of preds){ if(!f(c))return false; }
@@ -16861,6 +16893,7 @@ function dailyStats(){
   }
   if (remoteStudyStats && remoteStudyStats.daily) {
     for (const [k, v] of Object.entries(remoteStudyStats.daily)) {
+      if (!/^20\d{2}-\d{2}-\d{2}$/.test(k)) continue;
       const d = by[k] || (by[k] = emptyDay());
       if ((v.total || 0) > d.n) {
         d.n = v.total;
@@ -16983,6 +17016,7 @@ function retentionSplit(days, keyFn){
   const seen=new Set(), out={};
   const cut=days?Date.now()-days*86400000:0;
   for(const e of state.log){
+    if(!RATING[e[2]]) continue;
     if(e[3] && e[3].re) continue;                    // 🔴 재출은 유지율 모수 밖 — 같은 카드를 같은 날 두 번 세면 기준선이 갈린다(메타가 따로 잰다)
     const first=!seen.has(e[0]); seen.add(e[0]);      // 🔴 cut 밖이어도 seen은 채운다 (첫 대면 판정의 정본)
     if(first) continue;
@@ -17117,7 +17151,8 @@ function statInputs(){
     if(isRestDay(k)) continue; const e=by[k]; if(e&&e.n>0) nw.push(e.nw); }
   const cut=Date.now()-30*86400000, seen=new Set();
   let fN=0,fOK=0,rN=0,rOK=0; const mix=[0,0,0,0,0];
-  for(const e of state.log){ const first=!seen.has(e[0]); seen.add(e[0]);
+  for(const e of state.log){ if(!RATING[e[2]]) continue;
+    const first=!seen.has(e[0]); seen.add(e[0]);
     if(logTs(e)<cut) continue;                 // 🔴 logTs는 이미 ms다 — `*1000`을 곱하면 30일 창이 통째로 무력화된다
     if(e[3]&&e[3].re) continue;                // 재출 제외 — 통계의 다른 유지율(retentionSplit)과 정의를 맞춘다(리뷰 09-25 L4-7 · R22 잔존 · seen 갱신 뒤)
     if(!BYID[e[0]]) continue;                  // 없어진 카드도 retentionSplit처럼 뺀다 — 둘이 같은 수가 되게(실측 재출만 빼면 0.846 vs 0.860)
@@ -17142,7 +17177,7 @@ function maturityHistory(){
     if(cur!==null && k!==cur){ snap(cur); /* 빈 날은 앞 값을 그대로 잇는다 */
       for(let g=dkAdd(cur,1); g<k; g=dkAdd(g,1)){ const p=out[out.length-1]; out.push({k:g, hard:p.hard, soft:p.soft, unseen:p.unseen}); } }
     cur=k;
-    if(!BYID[e[0]]) continue;
+    if(!BYID[e[0]] || !RATING[e[2]]) continue;
     const sx=cards[e[0]]||(cards[e[0]]={fsrs:null,miss:0,d:''});
     seen.add(e[0]); applyLogEntry(sx,e);
   }
@@ -17527,7 +17562,8 @@ function renderStats(){
   adv+='<div class="cap" style="margin-top:8px"><b>최근 4주 풀이량</b> — 총 '+tot28.toLocaleString()+'회 · 푼 날 '+act+'일 · 하루 평균 '+(act?Math.round(tot28/act):0)+'회</div>'+barChart(acols,{h:90});
   const seen=new Set(); const R=[0,0,0,0,0]; let msSum=0,msN=0;
   const cut=Date.now()-30*86400000;
-  for(const e of state.log){ const isFirst=!seen.has(e[0]); seen.add(e[0]);
+  for(const e of state.log){ if(!RATING[e[2]]) continue;
+    const isFirst=!seen.has(e[0]); seen.add(e[0]);
     if(logTs(e)<cut||isFirst) continue;        // 🔴 logTs는 이미 ms (위와 같은 함정)
     if(e[3]&&e[3].re) continue;                 // 재출 제외 — 같은 화면의 다른 유지율과 정의를 맞춘다(리뷰 09-23 R22)
     R[e[2]]=(R[e[2]]||0)+1;
