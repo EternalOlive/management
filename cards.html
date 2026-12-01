@@ -6356,7 +6356,7 @@ let MAIN_FALLBACK=false;
 const ORPH_DAYS=3;                        // 카드가 사라져 보여도 이 날수만큼은 마크·되짚기를 지우지 않는다 (재생성 일시 부재 대비)
 const K_REST=nsKey('cards_rest_v1'), K_CFG=nsKey('cards_cfg_v1'), K_DIRTY=nsKey('cards_dirty_v1'), K_ORPH=nsKey('cards_orph_v1'),
       K_THEME='cards_theme_v1', K_PRESETS=nsKey('cards_presets_v1'),
-      K_DATA=nsKey('cards_data_cache_v1'), K_SWIPE='cards_swipe_v1', K_INTAKE=nsKey('cards_intake_v1'),
+      K_DATA=nsKey('cards_data_cache_v1'), K_DATA_ETAG=nsKey('cards_data_etag_v1'), K_SWIPE='cards_swipe_v1', K_INTAKE=nsKey('cards_intake_v1'),
       K_ZTAP='cards_zonetap_v1',          // 카드 마당 전체 탭 (기본 켜짐 · 09-07 동하 요청)
       K_RESHOW='cards_reshow_v1',         // 「다시」 당일 재출 (기본 꺼짐 — 동하가 09-11 인강 끝나고 켠다)
       K_RESUME=nsKey('cards_resume_v1'),        // 회독본 갔다 돌아올 자리 (세션·카드·답면 · 오늘 것만)
@@ -8745,22 +8745,41 @@ async function dataChanged(){
     if(e && dataEtag && e===dataEtag && dataFresh){ dataAt=Date.now(); dataDay=todayKey(); return false; } }catch(e){}
   return true; }
 async function loadData(){
-  try{
-    const r=await fetch(DATA_PATH+'?t='+Date.now(),{cache:'no-store'});
-    if(!r.ok)throw 0;
-    dataEtag=r.headers.get('ETag')||'';
-    const j=await r.json();
-    DATA=j.cards||[];
-    dataFresh=true;                 // 원격 = 최신 카드 ID 전량을 안다
-    dataAt=Date.now(); dataDay=todayKey();
-    /* 🔴 IDB에 담고, **성공했을 때만** 옛 `localStorage` 사본을 지운다 — 그것이 이 이사의 실익이다
-       (4.27MB가 한 번에 빈다). IDB가 막힌 기기에서는 예전대로 `localStorage`에 담는다. */
-    const raw=JSON.stringify(j);
-    if(await idbSet(K_DATA, raw)) lsDel(K_DATA); else lsSet(K_DATA, raw);
-  }catch(e){
-    dataFresh=false;                // 캐시 폴백 = 밤새 재생성된 새 ID를 모른다
-    const c=(await idbGet(K_DATA)) || lsGet(K_DATA);   // IDB 먼저 · 아직 안 옮긴 기기는 옛 사본
-    if(c){ try{ DATA=(JSON.parse(c).cards)||[]; toast('오프라인 — 캐시 카드로 진행'); }catch(e2){} }
+  const savedEtag=lsGet(K_DATA_ETAG)||'';
+  const [cachedRaw, headInfo] = await Promise.all([
+    (async()=>{ try{ return (await idbGet(K_DATA)) || lsGet(K_DATA); }catch(e){ return lsGet(K_DATA); } })(),
+    (async()=>{ try{ const r=await fetch(DATA_PATH+'?t='+Date.now(),{method:'HEAD',cache:'no-store'}); return {ok:r.ok, etag:r.ok?(r.headers.get('ETag')||''):''}; }catch(e){ return {ok:false, etag:''}; } })()
+  ]);
+  let usedCache=false;
+  if(cachedRaw && (!headInfo.ok || (headInfo.etag && savedEtag && headInfo.etag===savedEtag))){
+    try{
+      DATA=(JSON.parse(cachedRaw).cards)||[];
+      usedCache=true;
+      if(headInfo.ok && headInfo.etag){
+        dataEtag=headInfo.etag; dataFresh=true; dataAt=Date.now(); dataDay=todayKey();
+      } else {
+        dataFresh=false;
+        if(!headInfo.ok) toast('오프라인 — 캐시 카드로 진행');
+      }
+    }catch(e){}
+  }
+  if(!usedCache){
+    try{
+      const r=await fetch(DATA_PATH+'?t='+Date.now(),{cache:'no-store'});
+      if(!r.ok)throw 0;
+      dataEtag=r.headers.get('ETag')||'';
+      const raw=await r.text();
+      DATA=(JSON.parse(raw).cards)||[];
+      dataFresh=true;                 // 원격 = 최신 카드 ID 전량을 안다
+      dataAt=Date.now(); dataDay=todayKey();
+      if(dataEtag) lsSet(K_DATA_ETAG, dataEtag); else lsDel(K_DATA_ETAG);
+      /* 🔴 IDB에 담고, **성공했을 때만** 옛 `localStorage` 사본을 지운다 — 그것이 이 이사의 실익이다
+         (4.27MB가 한 번에 빈다). IDB가 막힌 기기에서는 예전대로 `localStorage`에 담는다. */
+      if(await idbSet(K_DATA, raw)) lsDel(K_DATA); else lsSet(K_DATA, raw);
+    }catch(e){
+      dataFresh=false;                // 캐시 폴백 = 밤새 재생성된 새 ID를 모른다
+      if(cachedRaw){ try{ DATA=(JSON.parse(cachedRaw).cards)||[]; toast('오프라인 — 캐시 카드로 진행'); }catch(e2){} }
+    }
   }
   applyCustomEditsToData();
   restoreSavedOxCards();
@@ -10578,12 +10597,15 @@ function showHoedokLink(c){
     return;
   }
   const probHref = getPdfUrl('prob', pages);
-  let html = `<a href="${probHref}" target="_blank" class="prob-pdf-link" onclick="openPdf('prob', pages, event)">문제 PDF (p.${pages.probPage}) ↗</a>`;
+  let html = `<a href="${probHref}" target="_blank" class="prob-pdf-link">문제 PDF (p.${pages.probPage}) ↗</a>`;
   if(revealed && pages.ansPage){
     const ansHref = getPdfUrl('ans', pages);
-    html += `<a href="${ansHref}" target="_blank" class="ans-pdf-link" onclick="openPdf('ans', pages, event)">답지 PDF (p.${pages.ansPage}) ↗</a>`;
+    html += `<a href="${ansHref}" target="_blank" class="ans-pdf-link">답지 PDF (p.${pages.ansPage}) ↗</a>`;
   }
   el.innerHTML = html;
+  const pL=el.querySelector('.prob-pdf-link'), aL=el.querySelector('.ans-pdf-link');
+  if(pL) pL.onclick=(ev)=>openPdf('prob', pages, ev);
+  if(aL) aL.onclick=(ev)=>openPdf('ans', pages, ev);
   el.classList.add('on');
 }
 
@@ -12835,8 +12857,8 @@ if(btnCopyB){
     if(c){ copyCardToClipboard(c, false); flashCopyBtn(btnCopyB); }
   };
 }
-$('rInfo').onclick=()=>{ const c=cur(); if(!c) return;
-  openCardSheet(c, ()=>{ const k=cur(); if(k && (offed(k)||buried(k)||retired(k))) showCard(); else syncRail(); }); };
+$('rInfo').onclick=()=>{ const c=cur(); if(!c) return; const origId=c.id;
+  openCardSheet(c, ()=>{ const k=cur(); if(!k || k.id!==origId || offed(k)||buried(k)||retired(k)) showCard(); else syncRail(); }); };
 $('railScrim').onclick=()=>{ $('rail').classList.remove('open'); $('railScrim').classList.remove('show'); };
 
 /* ═══════════════ 카드 탭·스와이프 ═══════════════ */
@@ -16493,6 +16515,9 @@ function renderCardSheet(){
   if(isLeech(c)) facts.push('<span class="f warn">⚠ 누수</span>');
   if(s.retired) facts.push('<span class="f warn">끔</span>');
   if(buried(c)) facts.push('<span class="f warn">내일로 뺌</span>');
+  { const elims=(typeof getCardEliminated==='function')?getCardEliminated(c.id):[]; if(elims.length) facts.push(`<span class="f">소거 ${esc(elims.join('·'))}번</span>`); }
+  if(Array.isArray(s.oxSaved) && s.oxSaved.length) facts.push(`<span class="f">OX ${s.oxSaved.length}건</span>`);
+  if(Array.isArray(s.highlights) && s.highlights.length) facts.push(`<span class="f">형광펜 ${s.highlights.length}</span>`);
   const tags=[...(c.tags||[]).map(t=>`<span class="tg">${esc(t)}</span>`),
     ...userTags(c.id).map(t=>`<button class="utag" data-untag="${esc(t)}">#${esc(t)} ✕</button>`),
     ...((s.ann||[]).map(t=>`<button class="utag ann" data-unann="${esc(t)}">@${esc(t)} ✕</button>`))];
@@ -16511,10 +16536,10 @@ function renderCardSheet(){
       const pages = getCardPdfPages(c);
       if (pages && pages.probPage) {
         const probHref = getPdfUrl('prob', pages);
-        let h = `<div class="cs-hoedok"><a href="${probHref}" target="_blank" onclick="openPdf('prob', pages, event)">문제 PDF (p.${pages.probPage}) ↗</a>`;
+        let h = `<div class="cs-hoedok"><a href="${probHref}" target="_blank" class="cs-prob-pdf">문제 PDF (p.${pages.probPage}) ↗</a>`;
         if (pages.ansPage) {
           const ansHref = getPdfUrl('ans', pages);
-          h += ` <a href="${ansHref}" target="_blank" onclick="openPdf('ans', pages, event)" style="margin-left:8px; color:var(--c-green, #34C759);">답지 PDF (p.${pages.ansPage}) ↗</a>`;
+          h += ` <a href="${ansHref}" target="_blank" class="cs-ans-pdf" style="margin-left:8px; color:var(--c-green, #34C759);">답지 PDF (p.${pages.ansPage}) ↗</a>`;
         }
         h += `</div>`;
         return h;
@@ -16554,6 +16579,10 @@ function renderCardSheet(){
       <button class="cs-act" id="csClose">닫기</button>
     </div>`;
   if(c.correct) $('csSheet').querySelectorAll('.mcq-option[data-original="'+c.correct+'"]').forEach(b=>b.classList.add('cs-correct'));
+  { const pages=getCardPdfPages(c);
+    const pL=$('csSheet').querySelector('.cs-prob-pdf'), aL=$('csSheet').querySelector('.cs-ans-pdf');
+    if(pL) pL.onclick=(ev)=>openPdf('prob', pages, ev);
+    if(aL) aL.onclick=(ev)=>openPdf('ans', pages, ev); }
   $('csSheet').scrollTop=keepScroll;
   const rr=()=>renderCardSheet();
   $('csSheet').querySelectorAll('[data-untag]').forEach(b=>b.onclick=()=>{
@@ -16570,7 +16599,22 @@ function renderCardSheet(){
   });
   const mb=$('csMemoSave'); if(mb)mb.onclick=()=>{ setFlag(c,$('csMemo').value); toast('메모 저장'); };
   $('csBury').onclick=()=>{ buried(c)?unburyCard(c):buryCard(c); rr(); };
-  $('csRetire').onclick=()=>{ offCard(c, !(state.cards[c.id]||{}).retired); rr(); };
+  $('csRetire').onclick=()=>{
+    const turningOff = !(state.cards[c.id]||{}).retired;
+    if(turningOff && $('scrSolve').classList.contains('on') && cur() && cur().id===c.id){
+      const act = { label: '끄기', btn: 'Off', color: 'var(--c-sec, #8e8e93)', num: null };
+      const sn = dropSnap(c, act);
+      lastAction = act;
+      recordOffStudy(c, sn);
+      offCard(c, true); dropFromQueue(c.id);
+      queue.splice(qPos, 1); undoSnap=null; undoPush(sn); updateUndo(); syncSessQueue();
+      if(ratedSincePush>=PUSH_EVERY_N) push();
+      closeCardSheet();
+      toast('껐어요 — 오늘 학습 카운트에 반영했어요 (되돌리기 가능)');
+      return;
+    }
+    offCard(c, turningOff); rr();
+  };
   $('csSolve').onclick=()=>{ closeCardSheet(); startAdHoc([c], '카드 1장', null, true); };
   const csCopyEl = $('csCopy'); if(csCopyEl) csCopyEl.onclick=()=>copyCardToClipboard(c);
   $('csDueSet').onclick=()=>{ const n=+$('csDueN').value;
@@ -18511,8 +18555,10 @@ function fixScopeKeys(){
     applyTheme();
     loadCfg(); loadSessions(); loadIntake(); loadRest(); loadIv();
     hoedokLoadCache();         // 회독본 제목 색인 — 캐시부터 써서 pill이 처음부터 맞게 뜬다
-    try { await loadPlan(); } catch(e) { console.warn('[부트] loadPlan 에러', e); }
-    try { await ymLoadBase(); } catch(e) { console.warn('[부트] ymLoadBase 에러', e); }
+    await Promise.all([
+      loadPlan().catch(e=>{ console.warn('[부트] loadPlan 에러', e); }),
+      ymLoadBase().catch(e=>{ console.warn('[부트] ymLoadBase 에러', e); })
+    ]);
     await loadData();
     if(!DATA.length){
       { const s=document.querySelector('#loading .ld-s'); if(s) s.textContent='카드 데이터를 못 불러왔어요 — 네트워크 확인 후 새로고침'; else $('loading').textContent='카드 데이터를 못 불러왔어요 — 네트워크 확인 후 새로고침'; }
