@@ -1,7 +1,7 @@
 {
   "streak": 5,
-  "last_study_date": "2026-12-29",
-  "total_reviewed": 9445,
+  "last_study_date": "2026-12-30",
+  "total_reviewed": 9465,
   "daily": {
     "2026-09-30": {
       "total": 64,
@@ -352,6 +352,13 @@
       "hard": 0,
       "good": 0,
       "easy": 0
+    },
+    "2026-12-30": {
+      "total": 20,
+      "again": 15,
+      "hard": 0,
+      "good": 3,
+      "easy": 2
     }
   }
 }
