@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T13:27:19.118Z",
+  "updated_at": "2027-01-02T13:28:29.591Z",
   "device": "Onyx Boox Note",
   "typoCount": 0,
   "typos": [],
@@ -30739,7 +30739,7 @@
     {
       "id": "mgmt_0403",
       "grade": 1,
-      "flag": true,
+      "flag": false,
       "retired": false,
       "eliminated": [],
       "oxSaved": [
@@ -31303,7 +31303,7 @@
     {
       "id": "mgmt_0419",
       "grade": 3,
-      "flag": true,
+      "flag": false,
       "retired": false,
       "eliminated": [],
       "oxSaved": [],
@@ -32254,7 +32254,7 @@
     {
       "id": "mgmt_0432",
       "grade": 1,
-      "flag": true,
+      "flag": false,
       "retired": false,
       "eliminated": [],
       "oxSaved": [],
@@ -32291,7 +32291,7 @@
     {
       "id": "mgmt_0433",
       "grade": 1,
-      "flag": true,
+      "flag": false,
       "retired": false,
       "eliminated": [],
       "oxSaved": [],
@@ -34002,7 +34002,7 @@
     {
       "id": "mgmt_0437",
       "grade": 3,
-      "flag": true,
+      "flag": false,
       "retired": false,
       "eliminated": [],
       "oxSaved": [],
