@@ -4352,10 +4352,10 @@
     "ans_pdf_page": 4
   },
   "0545": {
-    "prob_page": 171,
+    "prob_page": 170,
     "ans_page": 63,
     "prob_pdf": "prob_03.pdf",
-    "prob_pdf_page": 8,
+    "prob_pdf_page": 7,
     "ans_pdf": "ans_03.pdf",
     "ans_pdf_page": 4
   },
@@ -4552,10 +4552,10 @@
     "ans_pdf_page": 7
   },
   "0570": {
-    "prob_page": 176,
+    "prob_page": 175,
     "ans_page": 66,
     "prob_pdf": "prob_03.pdf",
-    "prob_pdf_page": 13,
+    "prob_pdf_page": 12,
     "ans_pdf": "ans_03.pdf",
     "ans_pdf_page": 7
   },
@@ -7376,10 +7376,10 @@
     "ans_pdf_page": 7
   },
   "0923": {
-    "prob_page": 291,
+    "prob_page": 294,
     "ans_page": 116,
     "prob_pdf": "prob_05.pdf",
-    "prob_pdf_page": 12,
+    "prob_pdf_page": 15,
     "ans_pdf": "ans_05.pdf",
     "ans_pdf_page": 7
   },
@@ -7464,10 +7464,10 @@
     "ans_pdf_page": 8
   },
   "0934": {
-    "prob_page": 293,
+    "prob_page": 296,
     "ans_page": 117,
     "prob_pdf": "prob_05.pdf",
-    "prob_pdf_page": 14,
+    "prob_pdf_page": 16,
     "ans_pdf": "ans_05.pdf",
     "ans_pdf_page": 8
   },
@@ -7568,10 +7568,10 @@
     "ans_pdf_page": 9
   },
   "0947": {
-    "prob_page": 296,
+    "prob_page": 298,
     "ans_page": 118,
     "prob_pdf": "prob_05.pdf",
-    "prob_pdf_page": 16,
+    "prob_pdf_page": 18,
     "ans_pdf": "ans_05.pdf",
     "ans_pdf_page": 9
   },
@@ -8272,10 +8272,10 @@
     "ans_pdf_page": 14
   },
   "1035": {
-    "prob_page": 310,
+    "prob_page": 313,
     "ans_page": 123,
     "prob_pdf": "prob_05.pdf",
-    "prob_pdf_page": 30,
+    "prob_pdf_page": 33,
     "ans_pdf": "ans_05.pdf",
     "ans_pdf_page": 14
   },
@@ -8408,10 +8408,10 @@
     "ans_pdf_page": 15
   },
   "1052": {
-    "prob_page": 314,
+    "prob_page": 316,
     "ans_page": 124,
     "prob_pdf": "prob_05.pdf",
-    "prob_pdf_page": 34,
+    "prob_pdf_page": 36,
     "ans_pdf": "ans_05.pdf",
     "ans_pdf_page": 15
   },
@@ -10448,10 +10448,10 @@
     "ans_pdf_page": 6
   },
   "1307": {
-    "prob_page": 379,
+    "prob_page": 382,
     "ans_page": 144,
     "prob_pdf": "prob_06.pdf",
-    "prob_pdf_page": 27,
+    "prob_pdf_page": 30,
     "ans_pdf": "ans_06.pdf",
     "ans_pdf_page": 6
   },
@@ -10648,10 +10648,10 @@
     "ans_pdf_page": 8
   },
   "1332": {
-    "prob_page": 386,
+    "prob_page": 389,
     "ans_page": 146,
-    "prob_pdf": "prob_06.pdf",
-    "prob_pdf_page": 34,
+    "prob_pdf": "prob_1332.pdf",
+    "prob_pdf_page": 1,
     "ans_pdf": "ans_06.pdf",
     "ans_pdf_page": 8
   },
@@ -11016,10 +11016,10 @@
     "ans_pdf_page": 1
   },
   "1378": {
-    "prob_page": 407,
+    "prob_page": 410,
     "ans_page": 150,
     "prob_pdf": "prob_07.pdf",
-    "prob_pdf_page": 3,
+    "prob_pdf_page": 6,
     "ans_pdf": "ans_07.pdf",
     "ans_pdf_page": 1
   },
