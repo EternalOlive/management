@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T12:39:10.722Z",
+  "updated_at": "2027-01-02T12:52:51.080Z",
   "device": "Onyx Boox Note",
   "typoCount": 0,
   "typos": [],
@@ -3930,7 +3930,7 @@
     {
       "id": "mgmt_0096",
       "grade": 3,
-      "flag": true,
+      "flag": false,
       "retired": false,
       "eliminated": [],
       "oxSaved": [],
@@ -4307,7 +4307,7 @@
     {
       "id": "mgmt_0117",
       "grade": 1,
-      "flag": true,
+      "flag": false,
       "retired": false,
       "eliminated": [
         2
@@ -4956,7 +4956,7 @@
     {
       "id": "mgmt_0125",
       "grade": 1,
-      "flag": true,
+      "flag": false,
       "retired": false,
       "eliminated": [
         2
@@ -6043,7 +6043,7 @@
     {
       "id": "mgmt_0193",
       "grade": 1,
-      "flag": true,
+      "flag": false,
       "retired": false,
       "eliminated": [
         1
@@ -6371,7 +6371,7 @@
     {
       "id": "mgmt_0186",
       "grade": 2,
-      "flag": true,
+      "flag": false,
       "retired": false,
       "eliminated": [
         2,
@@ -6425,7 +6425,7 @@
     {
       "id": "mgmt_0199",
       "grade": 1,
-      "flag": true,
+      "flag": false,
       "retired": false,
       "eliminated": [
         2
@@ -6813,7 +6813,7 @@
     {
       "id": "mgmt_0190",
       "grade": 3,
-      "flag": true,
+      "flag": false,
       "retired": false,
       "eliminated": [],
       "oxSaved": [],
@@ -7289,7 +7289,7 @@
     {
       "id": "mgmt_0169",
       "grade": 1,
-      "flag": true,
+      "flag": false,
       "retired": false,
       "eliminated": [
         3
@@ -11571,7 +11571,7 @@
     {
       "id": "mgmt_0923",
       "grade": 3,
-      "flag": true,
+      "flag": false,
       "retired": false,
       "eliminated": [
         1,
@@ -11932,7 +11932,7 @@
     {
       "id": "mgmt_0934",
       "grade": 1,
-      "flag": true,
+      "flag": false,
       "retired": false,
       "eliminated": [],
       "oxSaved": [],
@@ -12469,7 +12469,7 @@
     {
       "id": "mgmt_0947",
       "grade": 3,
-      "flag": true,
+      "flag": false,
       "retired": false,
       "eliminated": [],
       "oxSaved": [],
@@ -15336,7 +15336,7 @@
     {
       "id": "mgmt_1035",
       "grade": 1,
-      "flag": true,
+      "flag": false,
       "retired": false,
       "eliminated": [],
       "oxSaved": [],
@@ -15894,7 +15894,7 @@
     {
       "id": "mgmt_1052",
       "grade": 0,
-      "flag": true,
+      "flag": false,
       "retired": false,
       "eliminated": [],
       "oxSaved": [],
@@ -19899,7 +19899,7 @@
     {
       "id": "mgmt_1307",
       "grade": 1,
-      "flag": true,
+      "flag": false,
       "retired": false,
       "eliminated": [],
       "oxSaved": [],
@@ -20358,7 +20358,7 @@
     {
       "id": "mgmt_0288",
       "grade": 1,
-      "flag": true,
+      "flag": false,
       "retired": true,
       "eliminated": [
         4,
@@ -20452,7 +20452,7 @@
     {
       "id": "mgmt_0290",
       "grade": 0,
-      "flag": true,
+      "flag": false,
       "retired": false,
       "eliminated": [
         3
@@ -20484,7 +20484,7 @@
     {
       "id": "mgmt_0292",
       "grade": 1,
-      "flag": true,
+      "flag": false,
       "retired": false,
       "eliminated": [],
       "oxSaved": [
@@ -20886,7 +20886,7 @@
     {
       "id": "mgmt_1332",
       "grade": 0,
-      "flag": true,
+      "flag": false,
       "retired": false,
       "eliminated": [],
       "oxSaved": [],
@@ -22293,7 +22293,7 @@
     {
       "id": "mgmt_1378",
       "grade": 0,
-      "flag": true,
+      "flag": false,
       "retired": false,
       "eliminated": [],
       "oxSaved": [],
@@ -23784,7 +23784,7 @@
     {
       "id": "mgmt_0319",
       "grade": 1,
-      "flag": true,
+      "flag": false,
       "retired": false,
       "eliminated": [],
       "oxSaved": [],
@@ -24875,7 +24875,7 @@
     {
       "id": "mgmt_0570",
       "grade": 1,
-      "flag": true,
+      "flag": false,
       "retired": false,
       "eliminated": [],
       "oxSaved": [],
@@ -25224,7 +25224,7 @@
     {
       "id": "mgmt_0545",
       "grade": 1,
-      "flag": true,
+      "flag": false,
       "retired": false,
       "eliminated": [],
       "oxSaved": [],
@@ -26089,7 +26089,7 @@
     {
       "id": "mgmt_0133",
       "grade": 1,
-      "flag": true,
+      "flag": false,
       "retired": false,
       "eliminated": [],
       "oxSaved": [],
@@ -26846,7 +26846,7 @@
     {
       "id": "mgmt_0156",
       "grade": 1,
-      "flag": true,
+      "flag": false,
       "retired": false,
       "eliminated": [
         5
@@ -28622,7 +28622,7 @@
     {
       "id": "mgmt_0294",
       "grade": 1,
-      "flag": true,
+      "flag": false,
       "retired": false,
       "eliminated": [
         2
@@ -29623,7 +29623,7 @@
     {
       "id": "mgmt_0337",
       "grade": 1,
-      "flag": true,
+      "flag": false,
       "retired": false,
       "eliminated": [
         2,
@@ -29711,7 +29711,7 @@
     {
       "id": "mgmt_0340",
       "grade": 2,
-      "flag": true,
+      "flag": false,
       "retired": true,
       "eliminated": [
         2,
@@ -29751,7 +29751,7 @@
     {
       "id": "mgmt_0341",
       "grade": 1,
-      "flag": true,
+      "flag": false,
       "retired": true,
       "eliminated": [],
       "oxSaved": [],
@@ -29894,7 +29894,7 @@
     {
       "id": "mgmt_0349",
       "grade": 1,
-      "flag": true,
+      "flag": false,
       "retired": false,
       "eliminated": [],
       "oxSaved": [],
@@ -30028,7 +30028,7 @@
     {
       "id": "mgmt_0357",
       "grade": 1,
-      "flag": true,
+      "flag": false,
       "retired": false,
       "eliminated": [
         5
@@ -31785,7 +31785,7 @@
     {
       "id": "mgmt_0421",
       "grade": 0,
-      "flag": true,
+      "flag": false,
       "retired": false,
       "eliminated": [],
       "oxSaved": [],
@@ -31835,7 +31835,7 @@
     {
       "id": "mgmt_0423",
       "grade": 0,
-      "flag": true,
+      "flag": false,
       "retired": false,
       "eliminated": [],
       "oxSaved": [],
@@ -31959,7 +31959,7 @@
     {
       "id": "mgmt_0427",
       "grade": 0,
-      "flag": true,
+      "flag": false,
       "retired": false,
       "eliminated": [],
       "oxSaved": [],
@@ -32049,7 +32049,7 @@
     {
       "id": "mgmt_0430",
       "grade": 1,
-      "flag": true,
+      "flag": false,
       "retired": false,
       "eliminated": [],
       "oxSaved": [],
