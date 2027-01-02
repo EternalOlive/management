@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T12:08:50.511Z",
+  "updated_at": "2027-01-02T12:36:07.981Z",
   "device": "Onyx Boox Note",
   "typoCount": 0,
   "typos": [],
@@ -126,7 +126,7 @@
     },
     {
       "id": "mgmt_0012",
-      "grade": 2,
+      "grade": 1,
       "flag": false,
       "retired": false,
       "eliminated": [],
@@ -135,14 +135,14 @@
       "isTypo": false,
       "tags": [],
       "fsrs": {
-        "state": 2,
-        "stability": 0.4660882,
-        "difficulty": 8.37863212,
-        "reps": 2,
-        "lapses": 1,
-        "due": "2026-12-02",
-        "interval": 1,
-        "lastReview": "2026-11-30T19:40:04.000Z"
+        "state": 1,
+        "stability": 0.82,
+        "difficulty": 10,
+        "reps": 3,
+        "lapses": 2,
+        "due": "2027-01-02",
+        "interval": 0,
+        "lastReview": "2027-01-02T12:34:06.267Z"
       },
       "history": [
         {
@@ -172,6 +172,13 @@
           "interval": 1,
           "stability": 0.47,
           "difficulty": 8.38
+        },
+        {
+          "grade": 1,
+          "timestamp": 1798893246267,
+          "interval": 0,
+          "stability": 0.82,
+          "difficulty": 10
         }
       ]
     },
@@ -224,14 +231,14 @@
       "isTypo": false,
       "tags": [],
       "fsrs": {
-        "state": 2,
-        "stability": 0.0906496,
-        "difficulty": 9.91907311,
-        "reps": 6,
-        "lapses": 4,
-        "due": "2026-12-31",
-        "interval": 1,
-        "lastReview": "2026-12-30T16:47:04.000Z"
+        "state": 1,
+        "stability": 0.15,
+        "difficulty": 10,
+        "reps": 7,
+        "lapses": 5,
+        "due": "2027-01-02",
+        "interval": 0,
+        "lastReview": "2027-01-02T12:18:16.075Z"
       },
       "history": [
         {
@@ -296,6 +303,13 @@
           "interval": 1,
           "stability": 0.09,
           "difficulty": 9.92
+        },
+        {
+          "grade": 1,
+          "timestamp": 1798892296075,
+          "interval": 0,
+          "stability": 0.15,
+          "difficulty": 10
         }
       ]
     },
@@ -615,7 +629,7 @@
     },
     {
       "id": "mgmt_0039",
-      "grade": 1,
+      "grade": 3,
       "flag": false,
       "retired": false,
       "eliminated": [],
@@ -625,13 +639,13 @@
       "tags": [],
       "fsrs": {
         "state": 2,
-        "stability": 0.11569065,
-        "difficulty": 9.59286876,
-        "reps": 3,
+        "stability": 1.11,
+        "difficulty": 9.55,
+        "reps": 4,
         "lapses": 2,
-        "due": "2026-12-31",
+        "due": "2027-01-03",
         "interval": 1,
-        "lastReview": "2026-12-30T17:10:54.000Z"
+        "lastReview": "2027-01-02T12:20:55.631Z"
       },
       "history": [
         {
@@ -675,6 +689,13 @@
           "interval": 1,
           "stability": 0.12,
           "difficulty": 9.59
+        },
+        {
+          "grade": 3,
+          "timestamp": 1798892455631,
+          "interval": 1,
+          "stability": 1.11,
+          "difficulty": 9.55
         }
       ]
     },
@@ -749,7 +770,7 @@
     },
     {
       "id": "mgmt_0037",
-      "grade": 2,
+      "grade": 1,
       "flag": false,
       "retired": false,
       "eliminated": [
@@ -763,14 +784,14 @@
       "isTypo": false,
       "tags": [],
       "fsrs": {
-        "state": 2,
-        "stability": 1.04881265,
-        "difficulty": 9.19279765,
-        "reps": 3,
-        "lapses": 1,
-        "due": "2027-01-01",
-        "interval": 2,
-        "lastReview": "2026-12-30T16:56:02.000Z"
+        "state": 1,
+        "stability": 0.72,
+        "difficulty": 10,
+        "reps": 4,
+        "lapses": 2,
+        "due": "2027-01-02",
+        "interval": 0,
+        "lastReview": "2027-01-02T12:20:35.562Z"
       },
       "history": [
         {
@@ -800,6 +821,13 @@
           "interval": 2,
           "stability": 1.05,
           "difficulty": 9.19
+        },
+        {
+          "grade": 1,
+          "timestamp": 1798892435562,
+          "interval": 0,
+          "stability": 0.72,
+          "difficulty": 10
         }
       ]
     },
@@ -1072,13 +1100,13 @@
       "tags": [],
       "fsrs": {
         "state": 1,
-        "stability": 0.25,
+        "stability": 0.49,
         "difficulty": 10,
-        "reps": 3,
-        "lapses": 2,
-        "due": "2026-12-09",
+        "reps": 4,
+        "lapses": 3,
+        "due": "2027-01-02",
         "interval": 0,
-        "lastReview": "2026-12-09T06:43:48.372Z"
+        "lastReview": "2027-01-02T12:18:30.071Z"
       },
       "history": [
         {
@@ -1114,6 +1142,13 @@
           "timestamp": 1796798628372,
           "interval": 0,
           "stability": 0.25,
+          "difficulty": 10
+        },
+        {
+          "grade": 1,
+          "timestamp": 1798892310072,
+          "interval": 0,
+          "stability": 0.49,
           "difficulty": 10
         }
       ]
@@ -1300,14 +1335,14 @@
       "isTypo": false,
       "tags": [],
       "fsrs": {
-        "state": 2,
-        "stability": 0.9637759,
-        "difficulty": 8.92632296,
-        "reps": 4,
-        "lapses": 1,
-        "due": "2026-12-02",
-        "interval": 1,
-        "lastReview": "2026-12-01T02:38:47.000Z"
+        "state": 1,
+        "stability": 1.35,
+        "difficulty": 10,
+        "reps": 5,
+        "lapses": 2,
+        "due": "2027-01-02",
+        "interval": 0,
+        "lastReview": "2027-01-02T12:34:38.073Z"
       },
       "history": [
         {
@@ -1344,6 +1379,13 @@
           "interval": 1,
           "stability": 0.96,
           "difficulty": 8.93
+        },
+        {
+          "grade": 1,
+          "timestamp": 1798893278073,
+          "interval": 0,
+          "stability": 1.35,
+          "difficulty": 10
         }
       ]
     },
@@ -3888,7 +3930,7 @@
     {
       "id": "mgmt_0096",
       "grade": 3,
-      "flag": false,
+      "flag": true,
       "retired": false,
       "eliminated": [],
       "oxSaved": [],
@@ -5333,14 +5375,14 @@
       "isTypo": false,
       "tags": [],
       "fsrs": {
-        "state": 2,
-        "stability": 0.15917283,
-        "difficulty": 8.80630447,
-        "reps": 2,
-        "lapses": 1,
-        "due": "2026-12-19",
-        "interval": 1,
-        "lastReview": "2026-12-17T19:29:34.000Z"
+        "state": 1,
+        "stability": 0.32,
+        "difficulty": 10,
+        "reps": 3,
+        "lapses": 2,
+        "due": "2027-01-02",
+        "interval": 0,
+        "lastReview": "2027-01-02T12:27:16.439Z"
       },
       "history": [
         {
@@ -5363,6 +5405,13 @@
           "interval": 1,
           "stability": 0.16,
           "difficulty": 8.81
+        },
+        {
+          "grade": 1,
+          "timestamp": 1798892836439,
+          "interval": 0,
+          "stability": 0.32,
+          "difficulty": 10
         }
       ]
     },
@@ -5769,14 +5818,14 @@
       "isTypo": false,
       "tags": [],
       "fsrs": {
-        "state": 2,
-        "stability": 0.15917283,
-        "difficulty": 8.80630447,
-        "reps": 2,
-        "lapses": 1,
-        "due": "2026-12-19",
-        "interval": 1,
-        "lastReview": "2026-12-17T19:28:45.000Z"
+        "state": 1,
+        "stability": 0.32,
+        "difficulty": 10,
+        "reps": 3,
+        "lapses": 2,
+        "due": "2027-01-02",
+        "interval": 0,
+        "lastReview": "2027-01-02T12:27:02.283Z"
       },
       "history": [
         {
@@ -5799,6 +5848,13 @@
           "interval": 1,
           "stability": 0.16,
           "difficulty": 8.81
+        },
+        {
+          "grade": 1,
+          "timestamp": 1798892822284,
+          "interval": 0,
+          "stability": 0.32,
+          "difficulty": 10
         }
       ]
     },
@@ -5936,20 +5992,22 @@
       "grade": 3,
       "flag": false,
       "retired": false,
-      "eliminated": [],
+      "eliminated": [
+        1
+      ],
       "oxSaved": [],
       "highlights": [],
       "isTypo": false,
       "tags": [],
       "fsrs": {
         "state": 2,
-        "stability": 0.15917283,
-        "difficulty": 8.80630447,
-        "reps": 2,
+        "stability": 2.95,
+        "difficulty": 8.77,
+        "reps": 3,
         "lapses": 1,
-        "due": "2026-12-19",
-        "interval": 1,
-        "lastReview": "2026-12-17T19:18:28.000Z"
+        "due": "2027-01-05",
+        "interval": 3,
+        "lastReview": "2027-01-02T12:23:53.668Z"
       },
       "history": [
         {
@@ -5972,28 +6030,37 @@
           "interval": 1,
           "stability": 0.16,
           "difficulty": 8.81
+        },
+        {
+          "grade": 3,
+          "timestamp": 1798892633668,
+          "interval": 3,
+          "stability": 2.95,
+          "difficulty": 8.77
         }
       ]
     },
     {
       "id": "mgmt_0193",
       "grade": 1,
-      "flag": false,
+      "flag": true,
       "retired": false,
-      "eliminated": [],
+      "eliminated": [
+        1
+      ],
       "oxSaved": [],
       "highlights": [],
       "isTypo": false,
       "tags": [],
       "fsrs": {
-        "state": 2,
-        "stability": 0.15917283,
-        "difficulty": 8.80630447,
-        "reps": 2,
-        "lapses": 1,
-        "due": "2026-12-19",
-        "interval": 1,
-        "lastReview": "2026-12-17T19:27:17.000Z"
+        "state": 1,
+        "stability": 0.32,
+        "difficulty": 10,
+        "reps": 3,
+        "lapses": 2,
+        "due": "2027-01-02",
+        "interval": 0,
+        "lastReview": "2027-01-02T12:25:54.070Z"
       },
       "history": [
         {
@@ -6016,6 +6083,13 @@
           "interval": 1,
           "stability": 0.16,
           "difficulty": 8.81
+        },
+        {
+          "grade": 1,
+          "timestamp": 1798892754070,
+          "interval": 0,
+          "stability": 0.32,
+          "difficulty": 10
         }
       ]
     },
@@ -6351,7 +6425,7 @@
     {
       "id": "mgmt_0199",
       "grade": 1,
-      "flag": false,
+      "flag": true,
       "retired": false,
       "eliminated": [
         2
@@ -6361,14 +6435,14 @@
       "isTypo": false,
       "tags": [],
       "fsrs": {
-        "state": 2,
-        "stability": 0.15917283,
-        "difficulty": 8.80630447,
-        "reps": 2,
-        "lapses": 1,
-        "due": "2026-12-19",
-        "interval": 1,
-        "lastReview": "2026-12-17T19:30:20.000Z"
+        "state": 1,
+        "stability": 0.32,
+        "difficulty": 10,
+        "reps": 3,
+        "lapses": 2,
+        "due": "2027-01-02",
+        "interval": 0,
+        "lastReview": "2027-01-02T12:27:29.970Z"
       },
       "history": [
         {
@@ -6391,6 +6465,13 @@
           "interval": 1,
           "stability": 0.16,
           "difficulty": 8.81
+        },
+        {
+          "grade": 1,
+          "timestamp": 1798892849970,
+          "interval": 0,
+          "stability": 0.32,
+          "difficulty": 10
         }
       ]
     },
@@ -6449,7 +6530,7 @@
       "id": "mgmt_0194",
       "grade": 1,
       "flag": false,
-      "retired": false,
+      "retired": true,
       "eliminated": [
         3
       ],
@@ -6741,13 +6822,13 @@
       "tags": [],
       "fsrs": {
         "state": 2,
-        "stability": 0.15917283,
-        "difficulty": 8.80630447,
-        "reps": 2,
+        "stability": 2.95,
+        "difficulty": 8.77,
+        "reps": 3,
         "lapses": 1,
-        "due": "2026-12-19",
-        "interval": 1,
-        "lastReview": "2026-12-17T19:15:20.000Z"
+        "due": "2027-01-05",
+        "interval": 3,
+        "lastReview": "2027-01-02T12:23:36.194Z"
       },
       "history": [
         {
@@ -6777,6 +6858,13 @@
           "interval": 1,
           "stability": 0.16,
           "difficulty": 8.81
+        },
+        {
+          "grade": 3,
+          "timestamp": 1798892616194,
+          "interval": 3,
+          "stability": 2.95,
+          "difficulty": 8.77
         }
       ]
     },
@@ -6890,14 +6978,14 @@
       "isTypo": false,
       "tags": [],
       "fsrs": {
-        "state": 2,
-        "stability": 0.15523013,
-        "difficulty": 8.80630447,
-        "reps": 2,
-        "lapses": 1,
-        "due": "2026-12-19",
-        "interval": 1,
-        "lastReview": "2026-12-17T19:36:38.000Z"
+        "state": 1,
+        "stability": 0.31,
+        "difficulty": 10,
+        "reps": 3,
+        "lapses": 2,
+        "due": "2027-01-02",
+        "interval": 0,
+        "lastReview": "2027-01-02T12:19:45.072Z"
       },
       "history": [
         {
@@ -6920,6 +7008,13 @@
           "interval": 1,
           "stability": 0.16,
           "difficulty": 8.81
+        },
+        {
+          "grade": 1,
+          "timestamp": 1798892385072,
+          "interval": 0,
+          "stability": 0.31,
+          "difficulty": 10
         }
       ]
     },
@@ -8145,14 +8240,14 @@
       "isTypo": false,
       "tags": [],
       "fsrs": {
-        "state": 2,
-        "stability": 0.15917283,
-        "difficulty": 8.80630447,
-        "reps": 2,
-        "lapses": 1,
-        "due": "2026-12-19",
-        "interval": 1,
-        "lastReview": "2026-12-17T19:19:14.000Z"
+        "state": 1,
+        "stability": 0.32,
+        "difficulty": 10,
+        "reps": 3,
+        "lapses": 2,
+        "due": "2027-01-02",
+        "interval": 0,
+        "lastReview": "2027-01-02T12:24:06.337Z"
       },
       "history": [
         {
@@ -8168,6 +8263,13 @@
           "interval": 1,
           "stability": 0.16,
           "difficulty": 8.81
+        },
+        {
+          "grade": 1,
+          "timestamp": 1798892646337,
+          "interval": 0,
+          "stability": 0.32,
+          "difficulty": 10
         }
       ]
     },
@@ -23043,19 +23145,21 @@
       "flag": false,
       "retired": false,
       "eliminated": [],
-      "oxSaved": [],
+      "oxSaved": [
+        1
+      ],
       "highlights": [],
       "isTypo": false,
       "tags": [],
       "fsrs": {
-        "state": 2,
-        "stability": 0.212,
-        "difficulty": 6.4133,
-        "reps": 1,
-        "lapses": 0,
-        "due": "2026-12-19",
-        "interval": 1,
-        "lastReview": "2026-12-17T20:18:34.000Z"
+        "state": 1,
+        "stability": 0.41,
+        "difficulty": 8.1,
+        "reps": 2,
+        "lapses": 1,
+        "due": "2027-01-02",
+        "interval": 0,
+        "lastReview": "2027-01-02T12:33:14.544Z"
       },
       "history": [
         {
@@ -23064,6 +23168,13 @@
           "interval": 1,
           "stability": 0.21,
           "difficulty": 6.41
+        },
+        {
+          "grade": 1,
+          "timestamp": 1798893194544,
+          "interval": 0,
+          "stability": 0.41,
+          "difficulty": 8.1
         }
       ]
     },
@@ -23078,14 +23189,14 @@
       "isTypo": false,
       "tags": [],
       "fsrs": {
-        "state": 2,
-        "stability": 0.212,
-        "difficulty": 6.4133,
-        "reps": 1,
-        "lapses": 0,
-        "due": "2026-12-19",
-        "interval": 1,
-        "lastReview": "2026-12-17T20:18:42.000Z"
+        "state": 1,
+        "stability": 0.41,
+        "difficulty": 8.1,
+        "reps": 2,
+        "lapses": 1,
+        "due": "2027-01-02",
+        "interval": 0,
+        "lastReview": "2027-01-02T12:33:22.203Z"
       },
       "history": [
         {
@@ -23094,6 +23205,13 @@
           "interval": 1,
           "stability": 0.21,
           "difficulty": 6.41
+        },
+        {
+          "grade": 1,
+          "timestamp": 1798893202203,
+          "interval": 0,
+          "stability": 0.41,
+          "difficulty": 8.1
         }
       ]
     },
@@ -23171,20 +23289,22 @@
       "grade": 1,
       "flag": false,
       "retired": false,
-      "eliminated": [],
+      "eliminated": [
+        1
+      ],
       "oxSaved": [],
       "highlights": [],
       "isTypo": false,
       "tags": [],
       "fsrs": {
-        "state": 2,
-        "stability": 0.212,
-        "difficulty": 6.4133,
-        "reps": 1,
-        "lapses": 0,
-        "due": "2026-12-19",
-        "interval": 1,
-        "lastReview": "2026-12-17T20:26:10.000Z"
+        "state": 1,
+        "stability": 0.41,
+        "difficulty": 8.1,
+        "reps": 2,
+        "lapses": 1,
+        "due": "2027-01-02",
+        "interval": 0,
+        "lastReview": "2027-01-02T12:33:55.565Z"
       },
       "history": [
         {
@@ -23193,6 +23313,13 @@
           "interval": 1,
           "stability": 0.21,
           "difficulty": 6.41
+        },
+        {
+          "grade": 1,
+          "timestamp": 1798893235565,
+          "interval": 0,
+          "stability": 0.41,
+          "difficulty": 8.1
         }
       ]
     },
@@ -25336,7 +25463,7 @@
     },
     {
       "id": "mgmt_0271",
-      "grade": 1,
+      "grade": 2,
       "flag": false,
       "retired": false,
       "eliminated": [
@@ -25348,13 +25475,13 @@
       "tags": [],
       "fsrs": {
         "state": 2,
-        "stability": 0.212,
-        "difficulty": 6.4133,
-        "reps": 1,
+        "stability": 2.03,
+        "difficulty": 7.25,
+        "reps": 2,
         "lapses": 0,
-        "due": "2026-12-01",
-        "interval": 1,
-        "lastReview": "2026-11-30T00:28:55.000Z"
+        "due": "2027-01-04",
+        "interval": 2,
+        "lastReview": "2027-01-02T12:10:59.345Z"
       },
       "history": [
         {
@@ -25363,6 +25490,13 @@
           "interval": 1,
           "stability": 0.21,
           "difficulty": 6.41
+        },
+        {
+          "grade": 2,
+          "timestamp": 1798891859346,
+          "interval": 2,
+          "stability": 2.03,
+          "difficulty": 7.25
         }
       ]
     },
@@ -26565,7 +26699,7 @@
     },
     {
       "id": "mgmt_0153",
-      "grade": 3,
+      "grade": 1,
       "flag": false,
       "retired": false,
       "eliminated": [],
@@ -26574,14 +26708,14 @@
       "isTypo": false,
       "tags": [],
       "fsrs": {
-        "state": 2,
-        "stability": 0.16708733,
-        "difficulty": 8.80630447,
-        "reps": 2,
-        "lapses": 1,
-        "due": "2026-12-30",
-        "interval": 1,
-        "lastReview": "2026-12-28T19:47:52.000Z"
+        "state": 1,
+        "stability": 0.27,
+        "difficulty": 10,
+        "reps": 3,
+        "lapses": 2,
+        "due": "2027-01-02",
+        "interval": 0,
+        "lastReview": "2027-01-02T12:35:17.491Z"
       },
       "history": [
         {
@@ -26597,6 +26731,13 @@
           "interval": 1,
           "stability": 0.17,
           "difficulty": 8.81
+        },
+        {
+          "grade": 1,
+          "timestamp": 1798893317491,
+          "interval": 0,
+          "stability": 0.27,
+          "difficulty": 10
         }
       ]
     },
@@ -26705,7 +26846,7 @@
     {
       "id": "mgmt_0156",
       "grade": 1,
-      "flag": false,
+      "flag": true,
       "retired": false,
       "eliminated": [
         5
@@ -26955,7 +27096,7 @@
     },
     {
       "id": "mgmt_0162",
-      "grade": 1,
+      "grade": 3,
       "flag": false,
       "retired": false,
       "eliminated": [],
@@ -26964,14 +27105,14 @@
       "isTypo": false,
       "tags": [],
       "fsrs": {
-        "state": 1,
-        "stability": 0.11,
-        "difficulty": 10,
-        "reps": 4,
+        "state": 2,
+        "stability": 0.85,
+        "difficulty": 9.95,
+        "reps": 5,
         "lapses": 3,
-        "due": "2026-12-30",
-        "interval": 0,
-        "lastReview": "2026-12-30T05:54:48.029Z"
+        "due": "2027-01-03",
+        "interval": 1,
+        "lastReview": "2027-01-02T12:34:47.179Z"
       },
       "history": [
         {
@@ -27001,6 +27142,13 @@
           "interval": 0,
           "stability": 0.11,
           "difficulty": 10
+        },
+        {
+          "grade": 3,
+          "timestamp": 1798893287179,
+          "interval": 1,
+          "stability": 0.85,
+          "difficulty": 9.95
         }
       ]
     },
@@ -27157,21 +27305,22 @@
       "retired": false,
       "eliminated": [
         1,
-        2
+        2,
+        4
       ],
       "oxSaved": [],
       "highlights": [],
       "isTypo": false,
       "tags": [],
       "fsrs": {
-        "state": 2,
-        "stability": 0.15917283,
-        "difficulty": 8.80630447,
-        "reps": 2,
-        "lapses": 1,
-        "due": "2026-12-19",
-        "interval": 1,
-        "lastReview": "2026-12-17T19:03:46.000Z"
+        "state": 1,
+        "stability": 0.32,
+        "difficulty": 10,
+        "reps": 3,
+        "lapses": 2,
+        "due": "2027-01-02",
+        "interval": 0,
+        "lastReview": "2027-01-02T12:23:26.501Z"
       },
       "history": [
         {
@@ -27187,6 +27336,13 @@
           "interval": 1,
           "stability": 0.16,
           "difficulty": 8.81
+        },
+        {
+          "grade": 1,
+          "timestamp": 1798892606501,
+          "interval": 0,
+          "stability": 0.32,
+          "difficulty": 10
         }
       ]
     },
@@ -27271,12 +27427,13 @@
     },
     {
       "id": "mgmt_0231",
-      "grade": 3,
+      "grade": 4,
       "flag": false,
       "retired": false,
       "eliminated": [
+        1,
         2,
-        1
+        5
       ],
       "oxSaved": [],
       "highlights": [],
@@ -27284,13 +27441,13 @@
       "tags": [],
       "fsrs": {
         "state": 2,
-        "stability": 0.15523013,
-        "difficulty": 8.80630447,
-        "reps": 2,
+        "stability": 10.02,
+        "difficulty": 7.92,
+        "reps": 3,
         "lapses": 1,
-        "due": "2026-12-19",
-        "interval": 1,
-        "lastReview": "2026-12-17T19:52:56.000Z"
+        "due": "2027-01-12",
+        "interval": 10,
+        "lastReview": "2027-01-02T12:19:59.071Z"
       },
       "history": [
         {
@@ -27306,6 +27463,13 @@
           "interval": 1,
           "stability": 0.16,
           "difficulty": 8.81
+        },
+        {
+          "grade": 4,
+          "timestamp": 1798892399071,
+          "interval": 10,
+          "stability": 10.02,
+          "difficulty": 7.92
         }
       ]
     },
@@ -27387,27 +27551,27 @@
     },
     {
       "id": "mgmt_0237",
-      "grade": 3,
+      "grade": 1,
       "flag": false,
       "retired": false,
       "eliminated": [
-        5,
         2,
-        1
+        1,
+        5
       ],
       "oxSaved": [],
       "highlights": [],
       "isTypo": false,
       "tags": [],
       "fsrs": {
-        "state": 2,
-        "stability": 0.15523013,
-        "difficulty": 8.80630447,
-        "reps": 2,
-        "lapses": 1,
-        "due": "2026-12-19",
-        "interval": 1,
-        "lastReview": "2026-12-17T20:03:02.000Z"
+        "state": 1,
+        "stability": 0.31,
+        "difficulty": 10,
+        "reps": 3,
+        "lapses": 2,
+        "due": "2027-01-02",
+        "interval": 0,
+        "lastReview": "2027-01-02T12:20:10.936Z"
       },
       "history": [
         {
@@ -27423,6 +27587,13 @@
           "interval": 1,
           "stability": 0.16,
           "difficulty": 8.81
+        },
+        {
+          "grade": 1,
+          "timestamp": 1798892410937,
+          "interval": 0,
+          "stability": 0.31,
+          "difficulty": 10
         }
       ]
     },
@@ -27620,7 +27791,7 @@
     },
     {
       "id": "mgmt_0249",
-      "grade": 1,
+      "grade": 4,
       "flag": false,
       "retired": false,
       "eliminated": [],
@@ -27630,13 +27801,13 @@
       "tags": [],
       "fsrs": {
         "state": 2,
-        "stability": 0.15523013,
-        "difficulty": 8.80630447,
-        "reps": 2,
+        "stability": 10.02,
+        "difficulty": 7.92,
+        "reps": 3,
         "lapses": 1,
-        "due": "2026-12-19",
-        "interval": 1,
-        "lastReview": "2026-12-17T20:12:00.000Z"
+        "due": "2027-01-12",
+        "interval": 10,
+        "lastReview": "2027-01-02T12:20:18.404Z"
       },
       "history": [
         {
@@ -27652,6 +27823,13 @@
           "interval": 1,
           "stability": 0.16,
           "difficulty": 8.81
+        },
+        {
+          "grade": 4,
+          "timestamp": 1798892418404,
+          "interval": 10,
+          "stability": 10.02,
+          "difficulty": 7.92
         }
       ]
     },
@@ -27961,7 +28139,7 @@
     },
     {
       "id": "mgmt_0262",
-      "grade": 1,
+      "grade": 3,
       "flag": false,
       "retired": false,
       "eliminated": [
@@ -27973,13 +28151,13 @@
       "tags": [],
       "fsrs": {
         "state": 2,
-        "stability": 0.1541049,
-        "difficulty": 8.80630447,
-        "reps": 2,
+        "stability": 2.87,
+        "difficulty": 8.77,
+        "reps": 3,
         "lapses": 1,
-        "due": "2026-12-19",
-        "interval": 1,
-        "lastReview": "2026-12-17T20:19:01.000Z"
+        "due": "2027-01-05",
+        "interval": 3,
+        "lastReview": "2027-01-02T12:18:43.345Z"
       },
       "history": [
         {
@@ -27995,6 +28173,13 @@
           "interval": 1,
           "stability": 0.15,
           "difficulty": 8.81
+        },
+        {
+          "grade": 3,
+          "timestamp": 1798892323345,
+          "interval": 3,
+          "stability": 2.87,
+          "difficulty": 8.77
         }
       ]
     },
@@ -28102,23 +28287,32 @@
     },
     {
       "id": "mgmt_0265",
-      "grade": 1,
+      "grade": 2,
       "flag": false,
       "retired": false,
-      "eliminated": [],
+      "eliminated": [
+        2,
+        4,
+        5
+      ],
       "oxSaved": [],
-      "highlights": [],
+      "highlights": [
+        "expl:0:1:가(부품",
+        "expl:0:2:표준화와",
+        "expl:0:3:동시관리)는",
+        "expl:0:4:포드시스템의"
+      ],
       "isTypo": false,
       "tags": [],
       "fsrs": {
         "state": 2,
-        "stability": 0.212,
-        "difficulty": 6.4133,
-        "reps": 1,
+        "stability": 2.03,
+        "difficulty": 7.25,
+        "reps": 2,
         "lapses": 0,
-        "due": "2026-12-01",
-        "interval": 1,
-        "lastReview": "2026-11-30T00:22:32.000Z"
+        "due": "2027-01-04",
+        "interval": 2,
+        "lastReview": "2027-01-02T12:10:10.118Z"
       },
       "history": [
         {
@@ -28127,12 +28321,19 @@
           "interval": 1,
           "stability": 0.21,
           "difficulty": 6.41
+        },
+        {
+          "grade": 2,
+          "timestamp": 1798891810118,
+          "interval": 2,
+          "stability": 2.03,
+          "difficulty": 7.25
         }
       ]
     },
     {
       "id": "mgmt_0267",
-      "grade": 1,
+      "grade": 3,
       "flag": false,
       "retired": false,
       "eliminated": [
@@ -28145,13 +28346,13 @@
       "tags": [],
       "fsrs": {
         "state": 2,
-        "stability": 0.1541049,
-        "difficulty": 8.80630447,
-        "reps": 2,
+        "stability": 2.87,
+        "difficulty": 8.77,
+        "reps": 3,
         "lapses": 1,
-        "due": "2026-12-19",
-        "interval": 1,
-        "lastReview": "2026-12-17T20:19:35.000Z"
+        "due": "2027-01-05",
+        "interval": 3,
+        "lastReview": "2027-01-02T12:18:59.891Z"
       },
       "history": [
         {
@@ -28167,6 +28368,13 @@
           "interval": 1,
           "stability": 0.15,
           "difficulty": 8.81
+        },
+        {
+          "grade": 3,
+          "timestamp": 1798892339891,
+          "interval": 3,
+          "stability": 2.87,
+          "difficulty": 8.77
         }
       ]
     },
@@ -28181,14 +28389,14 @@
       "isTypo": false,
       "tags": [],
       "fsrs": {
-        "state": 2,
-        "stability": 0.212,
-        "difficulty": 6.4133,
-        "reps": 1,
-        "lapses": 0,
-        "due": "2026-12-01",
-        "interval": 1,
-        "lastReview": "2026-11-30T00:23:52.000Z"
+        "state": 1,
+        "stability": 0.44,
+        "difficulty": 8.1,
+        "reps": 2,
+        "lapses": 1,
+        "due": "2027-01-02",
+        "interval": 0,
+        "lastReview": "2027-01-02T12:10:46.071Z"
       },
       "history": [
         {
@@ -28197,6 +28405,13 @@
           "interval": 1,
           "stability": 0.21,
           "difficulty": 6.41
+        },
+        {
+          "grade": 1,
+          "timestamp": 1798891846071,
+          "interval": 0,
+          "stability": 0.44,
+          "difficulty": 8.1
         }
       ]
     },
@@ -28284,20 +28499,23 @@
       "grade": 1,
       "flag": false,
       "retired": false,
-      "eliminated": [],
+      "eliminated": [
+        2,
+        4
+      ],
       "oxSaved": [],
       "highlights": [],
       "isTypo": false,
       "tags": [],
       "fsrs": {
-        "state": 2,
-        "stability": 0.212,
-        "difficulty": 6.4133,
-        "reps": 1,
-        "lapses": 0,
-        "due": "2026-12-01",
-        "interval": 1,
-        "lastReview": "2026-11-30T00:32:30.000Z"
+        "state": 1,
+        "stability": 0.44,
+        "difficulty": 8.1,
+        "reps": 2,
+        "lapses": 1,
+        "due": "2027-01-02",
+        "interval": 0,
+        "lastReview": "2027-01-02T12:12:04.120Z"
       },
       "history": [
         {
@@ -28306,6 +28524,13 @@
           "interval": 1,
           "stability": 0.21,
           "difficulty": 6.41
+        },
+        {
+          "grade": 1,
+          "timestamp": 1798891924120,
+          "interval": 0,
+          "stability": 0.44,
+          "difficulty": 8.1
         }
       ]
     },
@@ -28314,7 +28539,11 @@
       "grade": 1,
       "flag": false,
       "retired": false,
-      "eliminated": [],
+      "eliminated": [
+        1,
+        2,
+        4
+      ],
       "oxSaved": [
         3
       ],
@@ -28322,14 +28551,14 @@
       "isTypo": false,
       "tags": [],
       "fsrs": {
-        "state": 2,
-        "stability": 0.212,
-        "difficulty": 6.4133,
-        "reps": 1,
-        "lapses": 0,
-        "due": "2026-12-01",
-        "interval": 1,
-        "lastReview": "2026-11-30T00:33:02.000Z"
+        "state": 1,
+        "stability": 0.44,
+        "difficulty": 8.1,
+        "reps": 2,
+        "lapses": 1,
+        "due": "2027-01-02",
+        "interval": 0,
+        "lastReview": "2027-01-02T12:12:26.126Z"
       },
       "history": [
         {
@@ -28338,6 +28567,13 @@
           "interval": 1,
           "stability": 0.21,
           "difficulty": 6.41
+        },
+        {
+          "grade": 1,
+          "timestamp": 1798891946126,
+          "interval": 0,
+          "stability": 0.44,
+          "difficulty": 8.1
         }
       ]
     },
@@ -28347,23 +28583,24 @@
       "flag": false,
       "retired": false,
       "eliminated": [
+        2,
         3,
-        4,
-        5
+        5,
+        4
       ],
       "oxSaved": [],
       "highlights": [],
       "isTypo": false,
       "tags": [],
       "fsrs": {
-        "state": 2,
-        "stability": 0.212,
-        "difficulty": 6.4133,
-        "reps": 1,
-        "lapses": 0,
-        "due": "2026-12-01",
-        "interval": 1,
-        "lastReview": "2026-11-30T00:37:41.000Z"
+        "state": 1,
+        "stability": 0.44,
+        "difficulty": 8.1,
+        "reps": 2,
+        "lapses": 1,
+        "due": "2027-01-02",
+        "interval": 0,
+        "lastReview": "2027-01-02T12:18:06.072Z"
       },
       "history": [
         {
@@ -28372,6 +28609,13 @@
           "interval": 1,
           "stability": 0.21,
           "difficulty": 6.41
+        },
+        {
+          "grade": 1,
+          "timestamp": 1798892286072,
+          "interval": 0,
+          "stability": 0.44,
+          "difficulty": 8.1
         }
       ]
     },
